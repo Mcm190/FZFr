@@ -3,7 +3,7 @@
   <h1>FZFr</h1>
   <p><strong>A native PC static recompilation of FAST Fusion</strong></p>
   <p>
-    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/github/v/release/Mcm190/FZFr?style=flat-square&color=ff4d6d" alt="Latest Release"></a>
+    <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-ff4d6d?style=flat-square" alt="Release v1.0.0"></a>
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
     <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
