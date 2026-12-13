@@ -1,2 +1,2 @@
 # FZFr
-F-Zer Fast Fusion Static Recompilation Windows/Linux
+F-Zero Fast Fusion Static Recompilation Windows/Linux
