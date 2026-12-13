@@ -1,0 +1,1667 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "Jugador"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "D'acord"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "Esborra"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "Configuració"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "Pantalla"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "General"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "So"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Controls"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "Gràfics"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "Filtratge de textures"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr ""
+"Nitidesa de les textures vistes de lluny o amb un angle baix, com l'asfalt de davant. «Joc» fa "
+"servir el que demana cada textura. Impacte en els fps: baix."
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "Joc"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "Baixa"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "Mitjana"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "Alta"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "Molt alta"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "Continuar"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "Sortir del joc"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "Reinicia el joc"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "Sí"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "No"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "per defecte"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "en reiniciar"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "fixat per una variable d'entorn"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "no s'ha pogut desar la configuració"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s, joc %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "El joc ocupa tota la pantalla; F11 l'activa o la treu."
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Mida de la finestra"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "Mida de la finestra del joc fora de la pantalla completa."
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "Qualitat"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr ""
+"Ajusta d'un cop les files de sota. Consola es veu com la Switch 2; Baixa i Mitjana són més "
+"lleugeres per a la targeta gràfica, Alta i Molt alta més nítides. Tocar una fila la deixa en "
+"Personalitzada. El que més canvia els fps és la resolució interna."
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "Resolució interna"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr ""
+"Línies a les quals el joc dibuixa les escenes, després escalades a la finestra. Menys és més "
+"ràpid: 720p va bé amb gràfics integrats. Original és la de la consola (fins a 1440p)."
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "Presentació"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "Com arriben a la pantalla els fotogrames acabats."
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Immediata"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "en ús: %s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "Targeta gràfica"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "El dispositiu Vulkan que dibuixa el joc."
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "Automàtica"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "Indicador de rendiment"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr ""
+"Fotogrames per segon a dalt a la dreta. «Complet» afegeix els temps de fotograma amb un gràfic, "
+"la càrrega de CPU, GPU i memòria, les temperatures i les esperes del fil de dibuix. F10 canvia de "
+"mode."
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "No"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "Complet"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f fps"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "Fotogrames per segon"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"Els fotogrames per segon als quals va el joc. «Automàtic» baixa de 60 a 30, 20 o 15 quan un "
+"fotograma triga massa, perquè la cursa vagi sempre a la seva velocitat real. A 20 o 15, la "
+"generació de fotogrames pot mostrar els fotogrames intermedis. 20 i 15 només s'apliquen a les "
+"curses: els menús, els vídeos i les pantalles de càrrega van com a màxim a 30, com a la consola."
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "Automàtic"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "Freqüència de la lògica"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "Generació de fotogrames"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr ""
+"Mostra fotogrames fets entre els del joc: 2x converteix 30 fps en 60. «Automàtic» només fa els "
+"que divideixen la freqüència del monitor en parts iguals. Afegeix fins a un fotograma de retard i "
+"el moviment ràpid es pot emborronar. La consola no ho fa."
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr ""
+"Amb els fps del joc ara, aquest factor no divideix la freqüència de la pantalla en parts iguals: "
+"el moviment fa salts. «Automàtic» ho evita."
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr ""
+"La memòria de la targeta gràfica és plena i el joc s'alenteix. Una resolució interna més baixa en "
+"necessita menys."
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "Escalat amb IA"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "No disponible en aquest PC: es manté la imatge original del joc."
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "S'està baixant %s de la seva font oficial: %d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr "No s'ha pogut baixar %s (%s). Torna a triar-lo per tornar-ho a provar."
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s baixat: funciona després de reiniciar."
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMD no publica FSR 4 per a Linux. Una versió Vulkan de la seva biblioteca anomenada "
+"amd_fidelityfx_upscaler_vk.so va a la carpeta del joc i s'usa des del proper inici; fins llavors "
+"FSR 3.1 funciona en el seu lloc."
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr ""
+"Renderitza la cursa a una resolució més baixa i la reconstrueix a partir de diversos fotogrames: "
+"NVIDIA DLSS (GPU RTX) o AMD FSR 3.1 (qualsevol GPU). Vores més nítides i estables que amb "
+"l'escalat del joc; el HUD es manté nítid."
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "Qualitat de l'escalat"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr ""
+"La part de la resolució de la pantalla a què es renderitza la cursa: Natiu (DLAA) 100 %, Qualitat "
+"67 %, Equilibrat 58 %, Rendiment 50 %, Rendiment ultra 33 %. S'aplica en el pròxim inici."
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "Natiu (DLAA)"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "Qualitat"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "Equilibrat"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "Rendiment"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "Rendiment ultra"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "AA nadiu"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "Model de DLSS"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr ""
+"El model que fa servir NVIDIA DLSS: el predeterminat de la versió de DLSS al costat del joc, o "
+"els preajustos J, K, L, M."
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "Predeterminat"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "Nitidesa CAS"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr ""
+"La nitidesa adaptativa al contrast d'AMD, aplicada a la cursa després de DLSS o FSR 3.1 i abans "
+"de dibuixar el HUD. Necessita l'escalat amb IA activat."
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "Intensitat de CAS"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "Quant augmenta CAS la nitidesa: 0 és el més suau, 100 el més fort."
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "Escalat a la finestra"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr ""
+"Com s'escala la imatge quan la finestra és més gran que la resolució del joc. FSR manté les vores "
+"i el detall més nítids que el bilineal."
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "Bilineal"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "Proporció de la imatge"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr ""
+"Quan la forma de la finestra no és la de la resolució del joc (un joc 16:9 a la pantalla 16:10 de "
+"la Steam Deck), mantenir la proporció amb franges negres o estirar la imatge a tota la finestra."
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "Mantenir (franges)"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "Estirar"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "Nitidesa de FSR"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "Enfocament després de l'escalat FSR; 0 el treu."
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "Resolució"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "Rendiment"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "Volum"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "Volum general del joc."
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "Silencia en segon pla"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "Sense so mentre la finestra del joc no és al davant."
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "Silencia"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr ""
+"Sense so. La tecla Activa/desactiva el so (\\ per defecte, a la pestanya Controls) el commuta en "
+"qualsevol moment."
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "Disposició de botons"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"Quin botó és A. Nintendo: el de la dreta, com a la Switch. Xbox: el de baix, com en un "
+"comandament d'Xbox (la creu en un de PlayStation). Automàtic tria Nintendo per als comandaments "
+"amb rètols de Nintendo i Xbox per als altres."
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "Automàtica"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo (A a la dreta)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox (A a baix)"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "en ús: %s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "Zona morta del joystick"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr ""
+"Quant cal inclinar un joystick perquè compti. Puja-la si el kart es mou amb el joystick deixat "
+"anar."
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "Drecera del menú"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr ""
+"Tria quina entrada del comandament obre aquest menú (Start + Select o el botó Guia). El teclat "
+"usa F1 o Esc."
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Botó Guia"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"Nota: si fas servir el botó Guia, desactiva 'Guide button focuses Steam' a Steam (Paràmetres -> "
+"Comandament -> Paràmetres avançats).\n\nAl Windows, desactiva també 'Allow your controller to "
+"open Game Bar' (Paràmetres -> Jocs -> Game Bar)."
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "El touchpad obre el menú"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr ""
+"Activat: prémer el touchpad d'un DualShock 4 o DualSense obre o tanca aquest menú. Desactivat: el "
+"touchpad no fa res."
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr ""
+"Tria una casella i prem A o Intro, i després la tecla, el botó del ratolí o el del comandament. "
+"Supr o X buiden la casella. Una tecla ja usada es mou aquí; un botó del comandament s'intercanvia "
+"amb el que substitueix."
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "Tecla 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "Tecla 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "Comandament"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "Botons"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "Moviment"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "Prem una tecla o un botó del ratolí per a %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "Prem un botó del comandament per a %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "Esc cancel·la, o espera %d s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s s'ha tret de %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s intercanviat amb %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr ""
+"%d jugadors necessiten un comandament cadascun: n'hi ha %d. El teclat només compta per al jugador "
+"1: per jugar-hi amb un comandament, activa Teclat + un comandament (F1, Controls)."
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "Comandaments"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "Jugador %d: %s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"La bateria del comandament de cada jugador, tal com la indica el comandament. Alguns comandaments "
+"no la indiquen. Un comandament de Switch 2 per Bluetooth indica una tensió i un comandament de "
+"Xbox a Linux amb el driver xone un nivell, cadascun mostrat com a alt, mitjà o baix."
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "Cap comandament connectat"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr ""
+"Prem-lo per canviar el lloc amb el jugador anterior: aquest comandament passa a ser el seu i el "
+"seu passa a ser aquest. El comandament del jugador 1 mou el menú. L'ordre dura fins que es tanca "
+"el joc. A la dreta, la bateria que indica el comandament, si n'indica."
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "Baixa"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "Mitjana"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "Alta"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "Carregant"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "Carregat"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "Amb cable"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "Bateria no indicada"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "Al comandament del jugador %d se li acaba la bateria (%s)"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "Restablir tots els botons"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr ""
+"Tornen les tecles i els botons del comandament per defecte. La disposició de botons de dalt torna "
+"a valer: els botons del comandament reassignats es queden on els vas posar fins a aquest "
+"restabliment."
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "Prémer palanca esquerra"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "Prémer palanca dreta"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "Més"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "Menys"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "Creueta esquerra"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "Creueta amunt"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "Creueta dreta"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "Creueta avall"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "Girar a l'esquerra"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "Palanca amunt"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "Girar a la dreta"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "Palanca avall"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "Càmera a l'esquerra"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "Càmera amunt"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "Càmera a la dreta"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "Càmera avall"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "Activa/desactiva el so"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "Sacsejar el comandament"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "Accelerar; acceptar als menús."
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "Frenar, marxa enrere; tornar als menús."
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "Vista del darrere."
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "Mapa del món (mode lliure)."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "Sense acció a la llista de controls del joc."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "Sense acció a la llista de controls del joc."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "Fer servir un objecte."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "Saltet, derrapatge, salt carregat, truc."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "Fer servir un objecte."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "Saltet, derrapatge, salt carregat, truc."
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "Pausa, configuració."
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "Mode fotos."
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "Avall rebobina; les quatre mouen pels menús."
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "Gira com la palanca esquerra. La palanca esquerra del comandament també funciona sempre."
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr ""
+"Gira la càmera com la palanca dreta. El ratolí i la palanca dreta del comandament també funcionen "
+"sempre."
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr ""
+"Activa i desactiva el so en qualsevol moment, com Silencia de la pestanya So. Una tecla o un botó "
+"del comandament, que llavors ja no arriba al joc; no es poden fer servir els botons del ratolí ni "
+"de F2 a F5."
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"Mentre el mantens premut, el joc llegeix el comandament com si el sacsegessis, per als "
+"comandaments sense sensors de moviment. Els que en tenen (DualSense, DualShock 4, comandaments de "
+"Switch) també es poden sacsejar i prou. Una tecla, un botó del ratolí o un botó del comandament, "
+"que llavors ja no arriba al joc; no es poden fer servir de F2 a F5."
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "Espai"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "Maj esquerra"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "Ctrl esquerre"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "Fletxa amunt"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "Fletxa avall"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "Fletxa esquerra"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "Fletxa dreta"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "Ratolí esquerre"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "Ratolí dret"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "Ratolí central"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "Ratolí 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "Ratolí 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Intro"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Retrocés"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "Maj dreta"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "Ctrl dret"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Bloq Maj"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Supr"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Inici"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "Fi"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Re Pàg"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Av Pàg"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "Num %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "Botó de baix"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "Botó de la dreta"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "Botó de l'esquerra"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "Botó de dalt"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "Palanca esquerra"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "Palanca dreta"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "Botó superior esquerre"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "Botó superior dret"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "Back"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Creueta esquerra"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "Creueta amunt"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Creueta dreta"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Creueta avall"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "Gallet esquerre"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "Gallet dret"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "Creu"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "Cercle"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "Quadrat"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "Triangle"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "Idioma del menú"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "Idioma d'aquest menú i de l'indicador."
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "Automàtic (del sistema)"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "Obrir la carpeta del registre"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "Mostra la carpeta amb els fitxers de registre."
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "Copiar dades del sistema"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "Copia al porta-retalls la GPU, el controlador, la CPU, la RAM i els ajustos canviats."
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "Copiat"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "no ha funcionat"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "Tornar als valors per defecte"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "Val per a totes les pestanyes."
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "Tornar tots els ajustos al seu valor per defecte?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "Restablir"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "Cancel·lar"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "joc %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "màx. %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "Preparació a la GPU"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "GPU ocupada per fotograma"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "Esperes de pipeline"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "Pujades de textures"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "CPU del fil principal"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "CPU del fil de dibuix"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "Fotogrames de més de 33 ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "%.0f l'últim minut"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "joc %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "%.1f per fotograma"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "Finestra"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "Imatge del joc"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "Resolució interna"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "Escalat"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "Presentació"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, nitidesa %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "cap (1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "bilineal"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "Escalat amb IA"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "per defecte"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "demanat"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "Recompilació estàtica per a PC"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "Jugar"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "Falten les eines de preparació: la carpeta setup/ que ve amb el programa."
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "La teva còpia"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "Triar carpeta"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "Cancel·lar"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "La preparació ha fallat: %s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "no hi ha cap preparació anterior en aquesta carpeta: tria la carpeta de la teva còpia"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "no hi ha exefs/main ni romfs/ a %s: tria la carpeta de la teva còpia del joc"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s està xifrat: l'exefs del joc ha d'estar desxifrat"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr ""
+"el joc no és Mario Kart World 1.0.0/1.8.0/1.9.0 (build id %s): només s'admet la 1.0.0/1.8.0/1.9.0"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "el RomFS només té %s fitxers: la còpia és incompleta, copia-la de nou"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s (més a logs/setup.log)"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "error de fitxer: %s (més a logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "la preparació s'ha aturat (més a logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "cancel·lada"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "falten les eines de preparació (setup/ al costat del programa): extreu de nou la versió"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr ""
+"els fitxers del joc ja no són a %s: si has mogut o canviat el nom d'aquesta carpeta, torna-la a "
+"triar"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr ""
+"els fitxers del joc i el programa són de versions diferents (%s): agafa exefs i romfs del mateix "
+"bolcat, amb l'actualització aplicada a tots dos"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "Comprovar la còpia"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "Copiar exefs"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "Generar el codi del joc"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "Compilar el codi del joc"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "Traduir els shaders"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "Escalfar els gràfics (un minut)"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Accés directe a l'escriptori"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Accés directe creat: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "No s'ha pogut crear l'accés directe"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "Encara no has triat la teva còpia"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "Obre la carpeta"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "La teva pròpia còpia del joc · No inclou dades del joc"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr ""
+"no hi ha prou espai lliure: la configuració necessita %s. Allibera espai o tria «Usar-lo on és» "
+"per al RomFS, que no necessita còpia"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "Cercant la teva còpia als llocs habituals..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Cap targeta gràfica d'aquest equip pot executar el joc"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"El joc necessita Vulkan 1.3. A AMD i Intel això és Mesa 22.0 o posterior, més recent que el que "
+"porten Debian 11 i Ubuntu 20.04; a NVIDIA, el seu controlador 510 o posterior. Algunes targetes "
+"gràfiques antigues no el poden tenir. La preparació es pot fer ara: el joc arrencarà quan el "
+"controlador estigui actualitzat."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"El joc necessita Vulkan 1.3: instal·la el controlador més recent del fabricant de la teva targeta "
+"gràfica (AMD, Intel o NVIDIA; a NVIDIA, el 510 o posterior). Algunes targetes gràfiques antigues "
+"no el poden tenir. La preparació es pot fer ara: el joc arrencarà quan el controlador estigui "
+"actualitzat."
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "Fes servir aquesta carpeta"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "No hi ha res per triar en aquesta carpeta"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "No es pot llegir aquesta carpeta"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

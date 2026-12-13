@@ -1,0 +1,1615 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: ko\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "플레이어"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "확인"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "취소"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "삭제"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "설정"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "화면"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "일반"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "사운드"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "조작"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "그래픽"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "텍스처 필터링"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr "멀리 있거나 비스듬히 보이는 텍스처(앞쪽 도로 등)의 선명도입니다. 게임은 각 텍스처가 요구하는 값을 사용합니다. 프레임 레이트에 미치는 영향: 적음."
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "게임"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "낮음"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "보통"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "높음"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "매우 높음"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "계속하기"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "게임 그만두기"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "게임 다시 시작"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "ON"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "기본값"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "재시작 후 적용"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "환경 변수로 설정됨"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "설정을 저장하지 못했습니다"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s, 게임 %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "전체 화면"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "게임을 화면 전체에 표시합니다. F11로 전환할 수 있습니다."
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "창 크기"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "전체 화면이 아닐 때의 게임 창 크기입니다."
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "품질"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr ""
+"아래 항목을 한 번에 설정합니다. 「콘솔」은 Switch 2와 같은 화질이며, 낮음·보통은 그래픽 카드 부담이 적고 높음·매우 높음은 더 선명합니다. 항목을 바꾸면 「사용자 "
+"설정」이 됩니다. 프레임 레이트에 가장 크게 영향을 주는 것은 내부 해상도입니다."
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "내부 해상도"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr ""
+"게임이 장면을 그리는 라인 수이며, 이후 창 크기에 맞게 확대·축소됩니다. 낮을수록 빠릅니다. 내장 그래픽에는 720p가 적합합니다. 「원본」은 콘솔의 해상도입니다(최대 "
+"1440p)."
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "화면 출력"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "완성된 프레임을 화면에 내보내는 방식입니다."
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Immediate"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "사용 중: %s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "그래픽 카드"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "게임을 그리는 Vulkan 장치입니다."
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "자동"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "성능 오버레이"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr ""
+"오른쪽 위에 프레임 레이트를 표시합니다. 「전체」는 프레임 시간(그래프 포함), CPU·GPU·메모리 사용량, 온도, 렌더 스레드의 대기 시간을 더해 표시합니다. F10으로 "
+"모드를 전환합니다."
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "전체"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f fps"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "프레임 레이트"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"게임이 목표로 하는 초당 프레임 수입니다. 「자동」은 한 프레임이 너무 오래 걸리면 60에서 30, 20 또는 15로 낮추어 레이스가 항상 실제 속도로 진행되게 합니다. 20 "
+"또는 15에서는 프레임 생성으로 중간 프레임을 표시할 수 있습니다. 20과 15는 레이스에서만 적용됩니다. 메뉴, 동영상, 로딩 화면은 콘솔과 같이 최대 30으로 실행됩니다."
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "자동"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "로직 갱신 빈도"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "프레임 생성"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr ""
+"게임 프레임 사이에 만든 프레임을 보여 줍니다. 2x는 30 fps를 60으로 만듭니다. 자동은 모니터 주사율을 균등하게 나누는 만큼만 만듭니다. 최대 1프레임의 지연이 "
+"생기고 빠른 움직임은 번질 수 있습니다. 콘솔에는 없는 기능입니다."
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr "지금 게임 프레임 속도에서는 이 배율이 화면 주사율을 균등하게 나누지 못해 움직임이 끊깁니다. 자동은 이를 피합니다."
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr "그래픽 카드 메모리가 가득 차서 게임이 느려집니다. 내부 해상도를 낮추면 메모리를 덜 사용합니다."
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "AI 업스케일링"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "이 PC에서는 사용할 수 없습니다: 게임 본래 화면이 유지됩니다."
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "%s을(를) 공식 배포처에서 다운로드하는 중: %d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr "%s을(를) 다운로드하지 못했습니다(%s). 다시 선택하면 한 번 더 시도합니다."
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s 다운로드 완료: 다시 시작하면 적용됩니다."
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMD는 Linux용 FSR 4를 배포하지 않습니다. amd_fidelityfx_upscaler_vk.so 이름의 Vulkan 빌드 라이브러리를 게임 폴더에 넣으면 다음 "
+"실행부터 사용됩니다. 그 전까지는 FSR 3.1이 대신 동작합니다."
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr ""
+"레이스를 더 낮은 해상도로 렌더링하고 여러 프레임으로 다시 구성합니다. NVIDIA DLSS(RTX GPU) 또는 AMD FSR 3.1(모든 GPU). 게임 자체 확대보다 "
+"가장자리가 더 선명하고 안정적이며, HUD는 선명하게 유지됩니다."
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "업스케일링 품질"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr ""
+"화면 해상도 대비 레이스를 렌더링하는 비율입니다: 네이티브(DLAA) 100 %, 품질 67 %, 균형 58 %, 성능 50 %, 울트라 성능 33 %. 다음 시작 때 "
+"적용됩니다."
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "네이티브(DLAA)"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "품질"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "균형"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "성능"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "울트라 성능"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "네이티브 AA"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "DLSS 모델"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr "NVIDIA DLSS가 사용하는 모델입니다. 게임 옆에 있는 DLSS 버전의 기본값 또는 프리셋 J, K, L, M."
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "기본값"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "CAS 샤프닝"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr "DLSS 또는 FSR 3.1 후, HUD를 그리기 전에 레이스 화면에 AMD의 대비 적응형 샤프닝을 적용합니다. AI 업스케일링을 켜야 합니다."
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "CAS 강도"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "CAS가 얼마나 강하게 선명하게 할지 정합니다. 0이 가장 약하고 100이 가장 강합니다."
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "창 크기에 맞춘 확대"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr "창이 게임 해상도보다 클 때 화면을 확대하는 방식입니다. FSR은 바이리니어보다 윤곽과 디테일이 더 선명하게 유지됩니다."
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "바이리니어"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "화면 형태"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr ""
+"창의 비율이 게임 해상도의 비율과 다를 때(예: Steam Deck의 16:10 화면에서 16:9 게임), 검은 띠를 두어 화면 비율을 유지하거나 창 전체로 늘립니다."
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "유지(띠 표시)"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "늘리기"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "FSR 선명도"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "FSR 확대 후의 샤프닝 정도입니다. 0이면 사용하지 않습니다."
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "해상도"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "성능"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "음량"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "게임의 전체 음량입니다."
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "백그라운드에서 음소거"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "게임 창이 앞에 있지 않을 때는 소리가 나지 않습니다."
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "음소거"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr "소리를 끕니다. 음소거 전환 키(기본값 \\, 조작 탭)로 언제든지 켜고 끌 수 있습니다."
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "버튼 배치"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"A 버튼이 어느 것인지 정합니다. Nintendo: Switch처럼 오른쪽 버튼. Xbox: Xbox 컨트롤러에 표시된 대로 아래쪽 버튼(PlayStation 컨트롤러에서는 "
+"×). 「자동」은 Nintendo 표기의 컨트롤러에는 Nintendo를, 그 외에는 Xbox를 선택합니다."
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "자동"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo(A 오른쪽)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox(A 아래쪽)"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "사용 중: %s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "스틱 데드존"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr "스틱을 얼마나 기울여야 입력으로 인식되는지입니다. 스틱을 놓아도 카트가 움직이면 올리세요."
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "메뉴 단축키"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr "이 메뉴를 여는 컨트롤러 입력을 선택하세요(Start + Select 또는 Guide 버튼). 키보드는 기본적으로 F1 또는 Esc입니다."
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Guide 버튼"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"참고: Guide 버튼을 사용하는 경우 Steam의 'Guide button focuses Steam'(설정 -> 컨트롤러 -> 고급 설정)을 "
+"끄세요.\n\nWindows에서는 'Allow your controller to open Game Bar'(설정 -> 게임 -> Game Bar)도 끄세요."
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "터치패드로 메뉴 열기"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr "켜짐: DualShock 4 또는 DualSense의 터치패드를 누르면 이 메뉴가 열리거나 닫힙니다. 꺼짐: 터치패드는 아무 동작도 하지 않습니다."
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr ""
+"칸을 선택하고 A 또는 Enter를 누른 뒤, 키·마우스 버튼·컨트롤러 버튼을 누르세요. Delete 또는 X로 칸을 비웁니다. 이미 사용 중인 키는 이쪽으로 옮겨지고, "
+"컨트롤러 버튼은 바뀌는 버튼과 서로 교체됩니다."
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "키 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "키 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "컨트롤러"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "버튼"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "이동"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "%s에 사용할 키 또는 마우스 버튼을 누르세요"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "%s에 사용할 컨트롤러 버튼을 누르세요"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "Esc로 취소하거나 %d초 기다리세요"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s이(가) %s에서 가져와졌습니다"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s와(과) %s을(를) 교체했습니다"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr ""
+"%d명의 플레이어에게 각각 컨트롤러가 필요합니다: %d개 연결됨. 키보드는 플레이어 1만 사용합니다. 키보드와 컨트롤러 하나로 하려면 '키보드 + 컨트롤러 1개'를 켜세요 "
+"(F1, 조작)."
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "컨트롤러"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "플레이어 %d: %s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"각 플레이어 컨트롤러의 배터리로, 컨트롤러가 알려주는 값입니다. 알려주지 않는 컨트롤러도 있습니다. 블루투스로 연결한 Switch 2 컨트롤러는 전압을, Linux의 xone "
+"드라이버로 연결한 Xbox 컨트롤러는 단계를 알려주며 높음, 보통, 낮음으로 표시합니다."
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "연결된 컨트롤러가 없습니다"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr ""
+"누르면 이전 플레이어와 자리를 바꿉니다. 이 컨트롤러는 그 플레이어의 것이 되고, 그 플레이어의 것은 이것이 됩니다. 메뉴는 플레이어 1의 컨트롤러로 조작합니다. 순서는 "
+"게임을 닫을 때까지 유지됩니다. 오른쪽은 컨트롤러가 알려 주는 배터리 잔량입니다(있는 경우)."
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "낮음"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "보통"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "높음"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "충전 중"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "충전 완료"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "유선"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "배터리 정보 없음"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "플레이어 %d의 컨트롤러 배터리가 얼마 남지 않았습니다 (%s)"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "모든 버튼 초기화"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr "기본 키와 컨트롤러 버튼으로 되돌립니다. 위의 버튼 배치가 다시 적용되며, 변경한 컨트롤러 버튼은 이 초기화를 하기 전까지 설정한 위치에 그대로 남습니다."
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "왼쪽 스틱 누르기"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "오른쪽 스틱 누르기"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "+"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "-"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "십자 버튼 왼쪽"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "십자 버튼 위"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "십자 버튼 오른쪽"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "십자 버튼 아래"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "왼쪽으로 핸들"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "스틱 위"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "오른쪽으로 핸들"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "스틱 아래"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "카메라 왼쪽"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "카메라 위"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "카메라 오른쪽"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "카메라 아래"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "음소거 전환"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "컨트롤러 흔들기"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "액셀. 메뉴에서는 결정."
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "브레이크, 후진. 메뉴에서는 뒤로."
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "뒤쪽 보기."
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "월드 맵(프리 런)."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "게임의 조작 목록에는 동작이 없습니다."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "게임의 조작 목록에는 동작이 없습니다."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "아이템 사용."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "점프 액션, 드리프트, 차지 점프, 트릭."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "아이템 사용."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "점프 액션, 드리프트, 차지 점프, 트릭."
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "일시 정지, 설정."
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "카메라 모드."
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "아래로 리와인드. 메뉴에서는 네 방향 모두 이동에 사용."
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "왼쪽 스틱처럼 핸들을 조작합니다. 컨트롤러의 왼쪽 스틱도 항상 사용할 수 있습니다."
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr "오른쪽 스틱처럼 카메라를 돌립니다. 마우스와 컨트롤러의 오른쪽 스틱도 항상 사용할 수 있습니다."
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr ""
+"사운드 탭의 음소거처럼 언제든지 소리를 켜고 끕니다. 키 또는 컨트롤러 버튼을 쓸 수 있으며, 지정한 버튼은 게임에 전달되지 않습니다. 마우스 버튼과 F2~F5는 사용할 수 "
+"없습니다."
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"누르고 있는 동안 게임은 컨트롤러를 흔드는 것으로 읽습니다. 모션 센서가 없는 컨트롤러용입니다. 센서가 있는 컨트롤러(DualSense, DualShock 4, Switch "
+"컨트롤러)는 그냥 흔들어도 됩니다. 키, 마우스 버튼 또는 컨트롤러 버튼이며, 그 버튼은 더 이상 게임에 전달되지 않습니다. F2~F5는 사용할 수 없습니다."
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "스페이스"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "왼쪽 Shift"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "왼쪽 Ctrl"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "위쪽 화살표"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "아래쪽 화살표"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "왼쪽 화살표"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "오른쪽 화살표"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "마우스 왼쪽"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "마우스 오른쪽"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "마우스 가운데"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "마우스 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "마우스 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Backspace"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "오른쪽 Shift"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "오른쪽 Ctrl"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "End"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Page Up"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Page Down"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "숫자패드 %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "아래쪽 버튼"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "오른쪽 버튼"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "왼쪽 버튼"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "위쪽 버튼"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "왼쪽 스틱"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "오른쪽 스틱"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "왼쪽 범퍼"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "오른쪽 범퍼"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "스타트"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "백"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "십자 버튼 왼쪽"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "십자 버튼 위"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "십자 버튼 오른쪽"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "십자 버튼 아래"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "왼쪽 트리거"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "오른쪽 트리거"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "×"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "○"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "□"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "△"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "메뉴 언어"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "이 메뉴와 오버레이에 사용하는 언어입니다."
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "자동(시스템 설정)"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "로그 폴더 열기"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "로그 파일이 있는 폴더를 표시합니다."
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "시스템 정보 복사"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "GPU, 드라이버, CPU, RAM, 변경한 설정을 클립보드에 복사합니다."
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "복사했습니다"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "실패했습니다"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "모든 설정을 기본값으로 되돌리기"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "모든 탭에 적용됩니다."
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "모든 설정을 기본값으로 되돌리시겠습니까?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "되돌리기"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "취소"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "게임 %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "최대 %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "GPU 프레임 준비"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "프레임당 GPU 사용 시간"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "파이프라인 대기"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "텍스처 업로드"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "게임 메인 스레드 CPU"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "렌더 스레드 CPU"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "33 ms 초과 프레임"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "최근 1분 %.0f"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "게임 %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "프레임당 %.1f"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "창"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "게임 화면"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "내부 해상도"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "확대"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "화면 출력"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, 선명도 %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "없음(1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "바이리니어"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "AI 업스케일링"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "기본값"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "요청"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "PC용 정적 리컴파일"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "플레이"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "설정 도구가 없습니다. 프로그램과 함께 제공되는 setup/ 폴더가 필요합니다."
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "내 사본"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "폴더 선택"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "취소"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "설정 실패: %s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "이 폴더에는 이전 설정이 없습니다. 내 사본의 폴더를 선택하세요"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "%s: exefs/main과 romfs/가 없습니다. 게임 사본의 폴더를 선택하세요"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s 파일이 암호화되어 있습니다. 게임의 exefs를 복호화해야 합니다"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr "게임이 Mario Kart World 1.0.0/1.8.0/1.9.0이 아닙니다 (빌드 ID %s). 1.0.0/1.8.0/1.9.0만 지원됩니다"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "RomFS의 파일이 %s개뿐입니다. 사본이 불완전하니 다시 복사하세요"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s (자세한 내용은 logs/setup.log)"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "파일 오류: %s (자세한 내용은 logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "설정이 중단되었습니다 (자세한 내용은 logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "취소됨"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "설정 도구가 없습니다 (프로그램 옆의 setup/ 폴더). 릴리스를 다시 압축 해제하세요"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr "게임 파일이 더 이상 %s에 없습니다. 그 폴더를 옮기거나 이름을 바꿨다면 다시 선택하세요"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr "게임 파일과 프로그램의 버전이 다릅니다(%s): 업데이트를 둘 다에 적용한 같은 덤프에서 exefs와 romfs를 가져오세요"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "사본 확인"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "exefs 복사"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "게임 코드 생성"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "게임 코드 컴파일"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "셰이더 변환"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "그래픽 워밍업(1분)"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "바탕 화면 바로 가기"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "바로 가기를 만들었습니다: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "바로 가기를 만들 수 없습니다"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "아직 사본을 선택하지 않았습니다"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "폴더 열기"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "직접 소유한 게임 사본 · 게임 데이터는 포함되어 있지 않습니다"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr "여유 공간이 부족합니다: 설정에 %s이(가) 필요합니다. 공간을 확보하거나, 복사가 필요 없는 RomFS는 “현재 위치에서 사용”을 선택하세요"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "일반적인 위치에서 사본을 찾는 중..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "이 PC의 그래픽 카드로는 게임을 실행할 수 없습니다"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"게임에는 Vulkan 1.3이 필요합니다. AMD와 Intel에서는 Mesa 22.0 이상으로, Debian 11과 Ubuntu 20.04에 포함된 것보다 새 버전입니다. "
+"NVIDIA에서는 드라이버 510 이상입니다. 일부 오래된 그래픽 카드는 아예 지원하지 않습니다. 설정은 지금 진행할 수 있으며, 드라이버를 업데이트하면 게임이 시작됩니다."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"게임에는 Vulkan 1.3이 필요합니다. 그래픽 카드 제조사(AMD, Intel 또는 NVIDIA)의 최신 드라이버를 설치하세요(NVIDIA는 510 이상). 일부 오래된 "
+"그래픽 카드는 아예 지원하지 않습니다. 설정은 지금 진행할 수 있으며, 드라이버를 업데이트하면 게임이 시작됩니다."
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "이 폴더 사용"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "이 폴더에는 선택할 항목이 없습니다"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "이 폴더를 읽을 수 없습니다"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

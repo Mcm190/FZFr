@@ -1,80 +1,142 @@
-# FZFr
+<div align="center">
+  <img src="docs/images/logo.svg" width="128" alt="FZFr logo">
+  <h1>FZFr</h1>
+  <p><strong>A native PC static recompilation of FAST Fusion</strong></p>
+  <p>
+    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/github/v/release/Mcm190/FZFr?style=flat-square&color=ff4d6d" alt="Latest Release"></a>
+    <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
+    <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
+  </p>
+</div>
 
-Static recompilation of FAST Fusion for Windows and Linux
+**FZFr** builds a native x86-64 PC executable of **FAST Fusion** on your own computer from your own copy of the game.
+The game's ARM64 code is statically recompiled to C and compiled directly to native machine code, with its graphics
+translated to SPIR-V and rendered on **Vulkan 1.3**. There is no emulator and no JIT.
 
-**You need your own legally dumped copy of Fast Fusion v0.** Supply an already readable NUP locally. This project includes no game code, assets, console keys, firmware or official SDK. It does not download games or decrypt protected packages. Keep your dump and generated executables private.
+> [!IMPORTANT]
+> **You need your own, legally dumped copy of FAST Fusion.** Nothing from the game is in this repository or in the
+> downloads: no code, no art, no music, no keys. FZFr does not download games or decrypt them, and will not work without
+> a copy you made yourself.
 
-This is an independent project, unaffiliated with Nintendo or Shin’en Multimedia. Game names identify the supported title.
+![FAST Fusion running natively on PC at 4K through FZFr](docs/images/gameplay.png)
 
-FZFr is an experimental x86-64 recompiler for a **Fast Fusion v0** NUP, title ID `040041E0212AE000`. The Linux build with the runtime starts the game using precompiled CPU blocks, with Lichii and Dynarmic providing the rest of the CPU and console environment. A race has not been verified.
+## Features
 
-**This version is a hybrid, not yet a full static recompilation.** It still relies on an emulator runtime and its JIT for part of the game. The project is moving to lifting the whole game to C and compiling it natively, with no JIT. See [the plan](recomp/PLAN.md).
+- **Native performance**: Static ARM64-to-C recompilation with native Vulkan 1.3 rendering — up to native **4K 60 fps**.
+- **Modern upscaling & display options**: Built-in **AMD FSR 3.1** on every GPU, plus **AMD FSR 4** and **NVIDIA DLSS**
+  where supported, frame generation, CAS sharpening, anisotropic filtering, HDR, VSync, and frame rate limits.
+- **Seamless in-game PC menu**: Open the PC settings at any time with **F1**, **Esc**, or **both sticks**, or straight
+  from the game's own *Options → Graphics* row.
+- **Full PC input**: Plug-and-play controller support plus full keyboard, mouse, and button remapping, stick dead zones,
+  and localized menus.
+- **Self-contained one-click setup**: The release downloads bundle Clang, Zig, Python, shaderc, and every runtime
+  library — nothing extra to install.
 
-## Run a generated Linux build
+## Download and play
 
-After generating the executable, keep your source NUP available. For example, if you chose the local folder, launch it with
+1. Download the setup for your system from [**Releases**](../../releases/latest):
+   - **Windows**: `FZFr-Setup-1.0.0-windows.exe`
+   - **Linux**: `FZFr-Setup-1.0.0-x86_64.AppImage` (`chmod +x` first)
+2. Open it, pick your copy of the game (`.nup` or `exefs/` + `romfs/` folders) and a destination folder, then click **Build**.
+3. When it finishes, click **Play**, or **Desktop shortcut** to add a launcher icon. From then on, run `FZFr` (`FZFr.exe`
+   on Windows) directly from that folder — the setup is no longer needed.
 
-```
-./local/FastFusion
-```
+Building takes under 3 minutes on a fast 8-core PC (longer on slower hardware). The setup needs an internet connection
+once on first build so it can fetch NVIDIA's shader disassembler specification directly from NVIDIA (which cannot be
+redistributed).
 
-On a fresh keyboard profile press **F + H** together for L + R. **A** confirms, **S** goes back, and **M** is Plus. The runtime uses SDL and Vulkan. It creates a portable `user/` folder beside the game for configuration, shader caches and saves. Pick separate output folders for independent profiles. If you move the source, pass its new location to the executable or put it beside the executable with its original filename.
+<p align="center">
+  <img src="docs/images/setup.png" width="760" alt="The FZFr 1.0.0 setup window">
+</p>
 
-## Generate a new binary
+### Requirements
 
-Open `dist/FZFr-with-host-x86_64.AppImage` and select the NUP. The default output for the picker is beside the AppImage. The command line also accepts a path and an optional output filename. Use a new filename for each build.
+| | |
+|---|---|
+| **Game** | FAST Fusion for Nintendo Switch 2, version 1.0.0 (title ID `040041E0212AE000`), as a decrypted `.nup` package or `exefs/` and `romfs/` folders |
+| **OS** | 64-bit Windows 10 / 11, or Linux with glibc 2.31 or newer |
+| **CPU** | x86-64 with AVX2 (Intel Haswell 2013+ / AMD Excavator 2015+) |
+| **GPU** | AMD, NVIDIA, or Intel with a Vulkan 1.3 driver |
+| **Memory & disk** | 16 GB RAM recommended for building; 8 GB free disk space during build (4 GB once built) |
 
-```
-./dist/FZFr-with-host-x86_64.AppImage "/path/to/Fast Fusion.nup" -o ./FastFusion
-./FastFusion --verify
-./FastFusion
-```
+## Options & screenshots
 
-If FUSE is unavailable, add `--appimage-extract-and-run` immediately after the AppImage filename. On Linux the picker uses Zenity or KDialog. The command line works without either. The local runtime links against the libraries on this Fedora machine, including SDL3, FFmpeg, Boost, OpenSSL, fmt and Vulkan. Check missing libraries with `ldd local/FastFusion` when moving to another PC.
+Press **F1** or **Esc**, or click **both sticks** in, to open the PC options at any time. The game's own *Options →
+Graphics* row displays your active PC render settings and opens the menu directly.
 
-| Artifact | What it does |
-| --- | --- |
-| `dist/FZFr-with-host-x86_64.AppImage` | Builds the Linux game with the local Lichii runtime. Use this one to play. |
-| `dist/FZFr-x86_64.AppImage` | Standalone Linux compiler and native verification tool. |
-| `dist/FZFr-x86_64.exe` | Windows compiler and native verification tool with a file picker. |
-| `local/FastFusion.exe` | Windows-format output built with the compiler-only template. Supports verification, lacks gameplay services. |
-| `local/FastFusion` | Generated Linux game for the supplied NUP. |
-| `local/verification/` | Linux and Microsoft ABI test records and the raw title frame. |
+| In-game Options integration | PC Graphics settings |
+| :---: | :---: |
+| ![FAST Fusion Options screen showing PC Settings](docs/images/ingame-options.png) | ![The FZFr PC graphics options menu](docs/images/options.png) |
 
-The compiler-only loaders generate executables that verify the embedded code and execute the translated entry branch. A normal launch exits with status 2 when the gameplay runtime is absent. An FZFr-enabled runtime named `fzfr-host` or `fzfr-host.exe` beside a compiler will be used as its output template. Only use templates built from trusted source. A stock emulator executable does not implement this interface.
+| Starting grid at native 4K | High-speed action |
+| :---: | :---: |
+| ![FAST Fusion starting grid at native 4K](docs/images/race-grid.png) | ![High-speed racing through the track overpass](docs/images/gameplay-speed.png) |
 
-## Translation and startup
+- Output resolution up to 4K, full screen, window size, VSync, and frame rate limit
+- **AMD FSR 3.1** on every graphics card, **FSR 4** and **NVIDIA DLSS** where supported, with Native AA and quality modes
+- Frame generation, sharpening, anisotropic filtering, and HDR
+- Key and controller button remapping, stick dead zone, audio volume, and menu language
 
-1. The loader checks the package header, title, version, directory bounds, file paths and TOC digest. It decodes Zstandard data, verifies ExeFS content and decodes the NSO segments with raw LZ4 and SHA-256 checks. The optional `--check game.nup` reads and verifies **every** member.
-2. The emitter identifies direct branch targets, breaks runs at unsupported operations and emits relocatable x86-64 functions with Xbyak. It covers integer ALU, flags, branches, bitfields and a range of integer and SIMD memory operations. Floating-point arithmetic, many NEON instructions, system instructions and missing entries use Dynarmic at runtime.
-3. The new ELF or PE file contains a digest-protected overlay holding the module words, block tables, machine code and path to the original NUP. RomFS assets stay in that NUP. The loader maps writable pages, fills them, then switches them to read/execute for use by the runtime.
-4. The Linux runtime binds each module at its actual load address. At block emission it checks the live guest words, calls the matching native function through a small bridge and returns to the dispatcher. Memory access uses runtime callbacks. Single stepping, cycle-counting mode, changed instructions and unsupported entry points use the original JIT. The dispatcher still performs guest decoding and IR optimization on initial lookup. This hybrid design carries runtime overhead.
-5. Lichii handles loading, system services, graphics, shader translation, audio and input. Its shader cache warms during play. There is no separate offline shader conversion or prewarming step in this version.
+## Controls
 
-## Build and test
+Controllers work as soon as they are connected with their standard layout. On the title screen, press **Q** and **R**
+together for **L + R**. Every key and button can be remapped under *Options → Controls*.
 
-The C++17 compiler needs an x86-64 toolchain, CMake, Ninja and zstd development files. Xbyak is included under `vendor/` with its copyright notice.
+| Key | Switch button | In a race |
+|---|---|---|
+| **W A S D** | Left stick | Steer; move in menus |
+| **Space**, **Enter**, or **E** | A | Accelerate; confirm in menus |
+| **Left Shift** or **Backspace** | B | Back in menus |
+| **V** | X | Switch phase (blue or orange) |
+| **R** | R | Boost |
+| **Q** | L | Jump |
+| **Z** or **Right mouse** | ZL | Lean left |
+| **F** or **X** | ZR | Lean right |
+| **1 2 3 4** | D-pad left, up, right, down | Change camera; move in menus |
+| **Tab** | + | Pause |
+| **Arrow keys** or **Mouse** | Right stick | |
+| **Left mouse** | Y | Not used in a race |
+| **M** | − | Not used in a race |
+| **Left Ctrl** + **C** | Both sticks pressed | Open the PC options |
 
-```
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-ctest --test-dir build --output-on-failure
-python3 tests/integration.py build/fzfr "/path/to/game.nup"
-```
+| Key | PC shortcut |
+|---|---|
+| **F1** or **Esc** | Open or close the PC options |
+| **F5** | Pause |
+| **F10** | Cycle performance overlay |
+| **F11** | Toggle full screen |
 
-To add the local Linux runtime, use an existing matching Lichii Ninja build with `compile_commands.json`, the CLI objects and its static libraries.
+## Saves and settings
 
-```
-export LICHII="$HOME/GitStuff/Lichii"
-python3 runtime/build_host.py "$LICHII/build"
-tests/differential.sh "/path/to/game.nup" 0
-FF_WIN64=1 tests/differential.sh "/path/to/game.nup" 0
-```
+Both live inside your built game folder: `profile/` holds your saves and `fzfr.ini` holds your settings. Rebuilding into
+the same folder keeps them intact.
 
-The runtime adapter was built against Lichii commit `42783bc7dcb82d8d2bbcd16e8d386d820858f23d`. It compiles edited copies into `build/` and relinks the CLI. The original checkout stays untouched. `tests/boot.sh local/FastFusion` runs an isolated offscreen Vulkan smoke test using the supplied executable and a fresh profile. It needs a driver with `VK_EXT_headless_surface`. The script prints the temporary directory retained for inspection. See [verification notes](VERIFICATION.md) for test scope.
+## Troubleshooting
 
-[Build instructions](tools/README.md) describe standalone packaging, cross-compilation and staging the runtime source.
+- Logs are saved inside your game folder: `logs/setup.log` for the build step and `logs/fzfr.log` for the game.
+- **Known limits:** only version `1.0.0` of FAST Fusion is supported.
+- Please do not attach game files, built executables, or extracted assets to issues.
 
-## Local files and distribution
+## Build from source
 
-The loaders are packaged without game data. Treat everything under `local/` and any generated output executable as private game content. Keep them out of release archives. The host-enabled AppImage is a machine-specific test build. Before distributing it, prepare the corresponding Lichii and adapter sources, dependency notices and platform libraries. `dist/LICHII-LICENSE.txt` contains Lichii's GPL license. The compiler's dependency notices are in `dist/THIRD_PARTY_NOTICES.txt`.
+See [docs/building.md](docs/building.md) for instructions on building the release packages or a development build from source.
+
+## Credits
+
+**FZFr is built on [mkw-recomp](https://github.com/adriadam10/mkw-recomp) by Adrià
+([@adriadam10](https://github.com/adriadam10)).** The recompiler, the Switch 2 runtime, the shader translator, and the PC
+options menu all come from that project, adapted here to FAST Fusion. Thank you for making it and sharing it under the
+MIT licence (kept in [LICENSE.mkw-recomp](LICENSE.mkw-recomp)).
+
+mkw-recomp itself builds on [totk-pc-recomp](https://github.com/valentderah/totk-pc-recomp) and many other projects —
+the full list is in [CREDITS.md](CREDITS.md).
+
+## Legal
+
+FZFr is an independent fan project. It is not made, endorsed, or supported by Nintendo or Shin'en Multimedia. FAST Fusion
+and Nintendo Switch are trademarks of their respective owners and are named only to identify compatibility. Use FZFr only
+with a game you legally own, and do not share your copy or the program built from it.
+
+The code is licensed under the [GNU GPL v3](LICENSE), except for the third-party components listed in
+[CREDITS.md](CREDITS.md), which retain their respective licences.

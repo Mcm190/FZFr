@@ -1,0 +1,1668 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "Spieler"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "OK"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "Löschen"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "Bildschirm"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "Ton"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Steuerung"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "Grafik"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "Texturfilter"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr ""
+"Schärfe von Texturen, die weit weg oder in flachem Winkel zu sehen sind, z. B. die Straße vor "
+"dir. „Spiel“ nutzt, was jede Textur verlangt. Einfluss auf die Bildrate: gering."
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "Spiel"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "Niedrig"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "Mittel"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "Hoch"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "Sehr hoch"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "Weiter"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "Spiel beenden"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "Spiel neu starten"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "Ein"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "Aus"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "Standard"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "nach Neustart"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "per Umgebungsvariable gesetzt"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "Einstellungen konnten nicht gespeichert werden"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s, Spiel %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Vollbild"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "Füllt den Bildschirm mit dem Spiel; F11 schaltet um."
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Fenstergröße"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "Größe des Spielfensters, wenn nicht im Vollbild."
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "Qualität"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr ""
+"Stellt die Zeilen darunter auf einmal ein. Konsole sieht aus wie die Switch 2; Niedrig und Mittel "
+"schonen die Grafikkarte, Hoch und Sehr hoch sind schärfer. Wird eine Zeile geändert, wechselt es "
+"auf Benutzerdefiniert. Die interne Auflösung beeinflusst die Bildrate am meisten."
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "Interne Auflösung"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr ""
+"Zeilen, in denen das Spiel seine Szenen berechnet, danach auf das Fenster skaliert. Niedriger ist "
+"schneller: 720p passt zu integrierter Grafik. Original ist die der Konsole (bis zu 1440p)."
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "Anzeige"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "Wie fertige Bilder auf den Bildschirm gelangen."
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Sofort"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "in Verwendung: %s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "Grafikkarte"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "Das Vulkan-Gerät, das das Spiel zeichnet."
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "Leistungsanzeige"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr ""
+"Bildrate oben rechts. Voll zeigt zusätzlich Frame-Zeiten mit Diagramm, CPU-, GPU- und "
+"Speicherauslastung, Temperaturen und die Wartezeiten des Render-Threads. F10 schaltet die Modi "
+"durch."
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "Aus"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "Voll"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f FPS"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "Bildrate"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"Bilder pro Sekunde, die das Spiel anstrebt. Automatisch senkt sie von 60 auf 30, 20 oder 15, wenn "
+"ein Bild zu lange braucht, damit das Rennen immer in echter Geschwindigkeit läuft. Bei 20 oder 15 "
+"kann die Bildgenerierung die Zwischenbilder anzeigen. 20 und 15 gelten nur im Rennen: Menüs, "
+"Videos und Ladebildschirme laufen höchstens mit 30, wie auf der Konsole."
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "Logikrate"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "Bildgenerierung"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr ""
+"Zeigt zwischen den Bildern des Spiels erzeugte Bilder: 2x macht aus 30 fps 60. „Automatisch“ "
+"erzeugt nur so viele, dass sie die Bildwiederholrate deines Monitors gleichmäßig teilen. Bis zu "
+"einem Bild mehr Verzögerung, schnelle Bewegung kann verschmieren. Die Konsole macht das nicht."
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr ""
+"Bei der aktuellen Bildrate des Spiels teilt dieser Faktor die Bildwiederholrate deines "
+"Bildschirms nicht gleichmäßig: Bewegungen ruckeln. „Automatisch“ vermeidet das."
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr ""
+"Der Grafikspeicher ist voll, deshalb wird das Spiel langsamer. Eine niedrigere interne Auflösung "
+"braucht weniger."
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "KI-Hochskalierung"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "Auf diesem PC nicht verfügbar: Das Spiel behält sein eigenes Bild."
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "%s wird von der offiziellen Quelle heruntergeladen: %d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr ""
+"%s konnte nicht heruntergeladen werden (%s). Wähle es erneut, um es noch einmal zu versuchen."
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s heruntergeladen: Es wirkt nach einem Neustart."
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMD veröffentlicht kein FSR 4 für Linux. Ein Vulkan-Build seiner Bibliothek namens "
+"amd_fidelityfx_upscaler_vk.so kommt in den Spielordner und wird ab dem nächsten Start verwendet; "
+"bis dahin läuft FSR 3.1 an seiner Stelle."
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr ""
+"Berechnet das Rennen in niedrigerer Auflösung und setzt es aus mehreren Bildern neu zusammen: "
+"NVIDIA DLSS (RTX-GPUs) oder AMD FSR 3.1 (jede GPU). Schärfere und ruhigere Kanten als die "
+"Skalierung des Spiels; das HUD bleibt scharf."
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "Hochskalierungsqualität"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr ""
+"Der Anteil der Bildschirmauflösung, in dem das Rennen berechnet wird: Nativ (DLAA) 100 %, "
+"Qualität 67 %, Ausgewogen 58 %, Leistung 50 %, Ultra-Leistung 33 %. Gilt ab dem nächsten Start."
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "Nativ (DLAA)"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "Qualität"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "Ausgewogen"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "Leistung"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "Ultra-Leistung"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "Natives AA"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "DLSS-Modell"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr ""
+"Das Modell, das NVIDIA DLSS nutzt: der Standard der DLSS-Version neben dem Spiel oder die Presets "
+"J, K, L, M."
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "Standard"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "CAS-Schärfung"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr ""
+"AMDs kontrastadaptive Schärfung des Rennens nach DLSS oder FSR 3.1, bevor das HUD gezeichnet "
+"wird. Braucht KI-Hochskalierung."
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "CAS-Stärke"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "Wie stark CAS schärft: 0 ist am sanftesten, 100 am stärksten."
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "Skalierung aufs Fenster"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr ""
+"Wie das Bild skaliert wird, wenn das Fenster größer als die Spielauflösung ist. FSR hält Kanten "
+"und Details schärfer als bilinear."
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "Bilinear"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "Bildform"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr ""
+"Wenn die Form des Fensters von der der Spielauflösung abweicht (ein 16:9-Spiel auf dem "
+"16:10-Bildschirm des Steam Deck), bleiben die Proportionen mit schwarzen Balken erhalten, oder "
+"das Bild wird über das ganze Fenster gedehnt."
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "Behalten (Balken)"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "Dehnen"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "FSR-Schärfe"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "Nachschärfen nach der FSR-Skalierung; 0 schaltet es aus."
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "Auflösung"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "Leistung"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "Gesamtlautstärke des Spiels."
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "Im Hintergrund stumm"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "Kein Ton, solange das Spielfenster nicht im Vordergrund ist."
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "Stumm"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr ""
+"Kein Ton. Die Taste Ton an/aus (standardmäßig \\, im Tab Steuerung) schaltet ihn jederzeit um."
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "Tastenbelegung"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"Welche Taste A ist. Nintendo: die rechte, wie bei der Switch. Xbox: die untere, wie auf einem "
+"Xbox-Controller beschriftet (Kreuz bei einem PlayStation-Controller). Automatisch wählt Nintendo "
+"bei Controllern mit Nintendo-Beschriftung und Xbox bei allen anderen."
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo (A rechts)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox (A unten)"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "in Verwendung: %s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "Stick-Totzone"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr ""
+"Wie weit ein Stick geneigt werden muss, bevor er zählt. Erhöhen, wenn sich das Kart bei "
+"losgelassenem Stick bewegt."
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "Menü-Shortcut"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr ""
+"Wähle, welche Controller-Eingabe dieses Menü öffnet (Start + Select oder die Guide-Taste). "
+"Tastatur: standardmäßig F1 oder Esc."
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Guide-Taste"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"Hinweis: Bei Verwendung der Guide-Taste 'Guide button focuses Steam' in Steam deaktivieren "
+"(Einstellungen -> Controller -> Erweiterte Einstellungen).\n\nUnter Windows zusätzlich 'Allow "
+"your controller to open Game Bar' deaktivieren (Einstellungen -> Gaming -> Game Bar)."
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "Touchpad öffnet das Menü"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr ""
+"An: Ein Druck auf das Touchpad eines DualShock 4 oder DualSense öffnet oder schließt dieses Menü. "
+"Aus: Das Touchpad tut nichts."
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr ""
+"Wähle ein Feld und drücke A oder Enter, dann die Taste, Maustaste oder Controller-Taste. Entf "
+"oder X leert ein Feld. Eine bereits belegte Taste wandert hierher; eine Controller-Taste tauscht "
+"mit der, die sie ersetzt."
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "Taste 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "Taste 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "Controller"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "Tasten"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "Bewegung"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "Drücke eine Taste oder Maustaste für %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "Drücke eine Controller-Taste für %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "Esc bricht ab, oder warte %d s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s wurde von %s übernommen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s mit %s getauscht"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr ""
+"%d Spieler brauchen je einen Controller: %d verbunden. Die Tastatur zählt nur für Spieler 1: Um "
+"mit ihr und einem Controller zu spielen, schalte Tastatur + ein Controller ein (F1, Steuerung)."
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "Controller"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "Spieler %d: %s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"Der Akku des Controllers jedes Spielers, wie der Controller ihn meldet. Manche Controller melden "
+"keinen. Ein Switch 2-Controller über Bluetooth meldet eine Spannung und ein Xbox-Controller unter "
+"Linux mit dem xone-Treiber einen Ladestand, jeweils angezeigt als hoch, mittel oder niedrig."
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "Kein Controller angeschlossen"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr ""
+"Drücken, um mit dem vorherigen Spieler den Platz zu tauschen: Dieser Controller wird seiner und "
+"seiner wird dieser. Der Controller von Spieler 1 steuert das Menü. Die Reihenfolge gilt, bis das "
+"Spiel geschlossen wird. Rechts der Akkustand, den der Controller meldet, falls vorhanden."
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "Niedrig"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "Mittel"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "Hoch"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "Lädt"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "Geladen"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "Kabelgebunden"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "Akku nicht gemeldet"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "Der Akku des Controllers von Spieler %d ist fast leer (%s)"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "Alle Tasten zurücksetzen"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr ""
+"Zurück zu den Standardtasten und Controller-Tasten. Die Tastenbelegung oben gilt wieder: "
+"geänderte Controller-Tasten bleiben, wo du sie hingelegt hast, bis zu diesem Zurücksetzen."
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "Linker Stick (Klick)"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "Rechter Stick (Klick)"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "Plus"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "Minus"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "Steuerkreuz links"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "Steuerkreuz oben"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "Steuerkreuz rechts"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "Steuerkreuz unten"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "Links lenken"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "Stick hoch"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "Rechts lenken"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "Stick runter"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "Kamera links"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "Kamera hoch"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "Kamera rechts"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "Kamera runter"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "Ton an/aus"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "Controller schütteln"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "Beschleunigen; in Menüs bestätigen."
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "Bremsen, rückwärts; in Menüs zurück."
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "Blick nach hinten."
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "Weltkarte (Freies Fahren)."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "Keine Aktion in der Steuerungsliste des Spiels."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "Keine Aktion in der Steuerungsliste des Spiels."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "Item benutzen."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "Hüpfen, Driften, Powersprung, Trick."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "Item benutzen."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "Hüpfen, Driften, Powersprung, Trick."
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "Pause, Einstellungen."
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "Fotomodus."
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "Unten spult zurück; alle vier bewegen in Menüs."
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "Lenkt wie der linke Stick. Der linke Stick des Controllers funktioniert immer auch."
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr ""
+"Dreht die Kamera wie der rechte Stick. Die Maus und der rechte Stick des Controllers "
+"funktionieren immer auch."
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr ""
+"Schaltet den Ton jederzeit an und aus, wie Stumm im Tab Ton. Eine Taste oder eine "
+"Controller-Taste, die dann nicht mehr beim Spiel ankommt; Maustasten und F2 bis F5 sind nicht "
+"möglich."
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"Solange gedrückt, liest das Spiel deinen Controller, als würde er geschüttelt – für Controller "
+"ohne Bewegungssensoren. Controller mit Sensoren (DualSense, DualShock 4, Switch-Controller) "
+"kannst du auch einfach schütteln. Eine Taste, eine Maustaste oder eine Controllertaste, die dann "
+"nicht mehr beim Spiel ankommt; F2 bis F5 sind nicht möglich."
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "Leertaste"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "Umschalt links"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "Strg links"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "Pfeil hoch"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "Pfeil runter"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "Pfeil links"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "Pfeil rechts"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "Linke Maustaste"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "Rechte Maustaste"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "Mittlere Maustaste"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "Maus 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "Maus 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Rücktaste"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "Umschalt rechts"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "Strg rechts"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Feststelltaste"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Einfg"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Entf"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Pos1"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "Ende"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Bild auf"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Bild ab"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "Ziffernblock %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "Untere Taste"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "Rechte Taste"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "Linke Taste"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "Obere Taste"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "Linker Stick"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "Rechter Stick"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "Linke Schultertaste"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "Rechte Schultertaste"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "Zurück"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Steuerkreuz links"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "Steuerkreuz oben"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Steuerkreuz rechts"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Steuerkreuz unten"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "Linker Trigger"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "Rechter Trigger"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "Kreuz"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "Kreis"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "Quadrat"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "Dreieck"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "Menüsprache"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "Sprache dieses Menüs und der Anzeige."
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "Automatisch (vom System)"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "Log-Ordner öffnen"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "Zeigt den Ordner mit den Log-Dateien."
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "Systeminfo kopieren"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "Kopiert GPU, Treiber, CPU, RAM und geänderte Einstellungen in die Zwischenablage."
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "Kopiert"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "hat nicht geklappt"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "Alle Einstellungen zurücksetzen"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "Gilt für jeden Tab."
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "Alle Einstellungen auf Standard zurücksetzen?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "Spiel %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "max. %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "GPU-Vorbereitung"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "GPU-Auslastung pro Bild"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "Pipeline-Wartezeiten"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "Textur-Uploads"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "CPU Spiel-Hauptthread"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "CPU Render-Thread"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "Bilder über 33 ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "%.0f letzte Minute"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "Spiel %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "%.1f pro Bild"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "Fenster"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "Spielbild"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "Interne Auflösung"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "Skalierung"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "Anzeige"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, Schärfe %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "keine (1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "bilinear"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "KI-Hochskalierung"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "Standard"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "angefordert"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "Statische Rekompilierung für PC"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "Spielen"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "Die Einrichtungs-Tools fehlen: der Ordner setup/, der mit dem Programm kommt."
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "Deine Kopie"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "Ordner wählen"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "Einrichtung fehlgeschlagen: %s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "in diesem Ordner gibt es keine frühere Einrichtung: wähle den Ordner deiner Kopie"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "kein exefs/main und romfs/ in %s: wähle den Ordner deiner Spielkopie"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s ist verschlüsselt: das exefs des Spiels muss entschlüsselt sein"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr ""
+"das Spiel ist nicht Mario Kart World 1.0.0/1.8.0/1.9.0 (Build-ID %s): nur 1.0.0/1.8.0/1.9.0 wird "
+"unterstützt"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "das RomFS hat nur %s Dateien: die Kopie ist unvollständig, kopiere sie erneut"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s (mehr in logs/setup.log)"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "Dateifehler: %s (mehr in logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "die Einrichtung wurde angehalten (mehr in logs/setup.log)"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "abgebrochen"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "die Einrichtungs-Tools fehlen (setup/ neben dem Programm): entpacke das Release erneut"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr ""
+"deine Spieldateien liegen nicht mehr in %s: Wenn du den Ordner verschoben oder umbenannt hast, "
+"wähle ihn erneut"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr ""
+"Spieldateien und Programm stammen aus verschiedenen Versionen (%s): Nimm exefs und romfs aus "
+"demselben Dump, mit dem Update auf beide angewendet"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "Kopie prüfen"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "exefs kopieren"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "Spielcode erzeugen"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "Spielcode kompilieren"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "Shader übersetzen"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "Grafik aufwärmen (eine Minute)"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Desktop-Verknüpfung"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Verknüpfung erstellt: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Verknüpfung konnte nicht erstellt werden"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "Du hast noch keine Kopie gewählt"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Deine eigene Kopie des Spiels · Keine Spieldaten enthalten"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr ""
+"nicht genug freier Speicherplatz: Die Einrichtung benötigt %s. Gib Speicher frei oder wähle für "
+"das RomFS „Am aktuellen Ort verwenden“, das keine Kopie braucht"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "Suche deine Kopie an den üblichen Orten..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Keine Grafikkarte in diesem Rechner kann das Spiel ausführen"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"Das Spiel braucht Vulkan 1.3. Bei AMD und Intel ist das Mesa 22.0 oder neuer, neuer als das, was "
+"Debian 11 und Ubuntu 20.04 mitbringen; bei NVIDIA der Treiber 510 oder neuer. Manche ältere "
+"Grafikkarten können es gar nicht haben. Die Einrichtung kann schon jetzt laufen: Das Spiel "
+"startet, sobald der Treiber aktualisiert ist."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"Das Spiel braucht Vulkan 1.3: Installiere den neuesten Treiber des Herstellers deiner Grafikkarte "
+"(AMD, Intel oder NVIDIA; bei NVIDIA 510 oder neuer). Manche ältere Grafikkarten können es gar "
+"nicht haben. Die Einrichtung kann schon jetzt laufen: Das Spiel startet, sobald der Treiber "
+"aktualisiert ist."
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "Diesen Ordner verwenden"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "In diesem Ordner gibt es nichts zur Auswahl"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "Dieser Ordner kann nicht gelesen werden"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

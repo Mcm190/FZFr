@@ -1,0 +1,1671 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: eu\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "Jokalaria"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "Ados"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "Utzi"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "Ezabatu"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "Pantaila"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "Orokorra"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "Soinua"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "Aginteak"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "Grafikoak"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "Testura-iragazketa"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr ""
+"Urrutitik edo angelu txikiz ikusten diren testuren zorroztasuna, aurrean duzun bidea bezala. "
+"Jokoak testura bakoitzak eskatzen duena erabiltzen du. Fotograma-maiztasunean eragina: txikia."
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "Jokoa"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "Baxua"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "Ertaina"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "Altua"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "Oso altua"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "Jarraitu"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "Irten jokotik"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "Berrabiarazi jokoa"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "Piztuta"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "Itzalita"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "lehenetsia"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "berrabiarazi ondoren"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "ingurune-aldagai batek ezarria"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "ezin izan dira ezarpenak gorde"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s, jokoa %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "Pantaila osoa"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "Pantaila jokoarekin betetzen du; F11k aktibatu eta desaktibatzen du."
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "Leihoaren tamaina"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "Jokoaren leihoaren tamaina, pantaila osoan ez dagoenean."
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "Kalitatea"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr ""
+"Beheko lerroak aldi berean ezartzen ditu. Kontsolak Switch 2 bezala ematen du; Baxua eta Ertaina "
+"arinagoak dira txartel grafikoarentzat, Altua eta Oso altua zorrotzagoak. Lerro bat aldatzean "
+"Pertsonalizatua bihurtzen da. Barne-bereizmenak eragiten du gehien fotograma-maiztasunean."
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "Barne-bereizmena"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr ""
+"Jokoak eszenak errenderizatzen dituen lerro kopurua, gero leihora eskalatua. Baxuagoa azkarragoa "
+"da: 720p grafiko integratuentzat egokia da. Jatorrizkoa kontsolarena da (1440p arte)."
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "Aurkezpena"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "Amaitutako fotogramak pantailara nola iristen diren."
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Berehalakoa"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "erabiltzen: %s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "Txartel grafikoa"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "Jokoa marrazten duen Vulkan gailua."
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "Errendimendu-geruza"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr ""
+"Fotograma-maiztasuna goiko eskuineko izkinan. Osoak fotogramen denborak gehitzen ditu "
+"grafikoarekin, CPU, GPU eta memoriaren karga, tenperaturak eta errenderizazio-harien "
+"itxaronaldiak. F10ek moduak txandakatzen ditu."
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "Itzalita"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "Osoa"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f fps"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "Fotograma-maiztasuna"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"Jokoak lortu nahi duen segundoko fotograma kopurua. Automatikoak 60tik 30era, 20ra edo 15era "
+"jaisten du fotograma batek luze irauten duenean, lasterketa beti benetako abiaduran joan dadin. "
+"20 edo 15ean, Fotograma-sorrerak tarteko fotogramak erakutsi ditzake. 20 eta 15 lasterketetan "
+"bakarrik aplikatzen dira: menuak, bideoak eta karga-pantailak gehienez 30ean doaz, kontsolan "
+"bezala."
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "Logikaren maiztasuna"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "Fotograma-sorrera"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr ""
+"Jokoaren fotogramen artean egindakoak erakusten ditu: 2x-ek 30 fps 60 bihurtzen ditu. "
+"«Automatikoa»-k monitorearen maiztasuna zati berdinetan banatzen dutenak bakarrik egiten ditu. "
+"Fotograma bateko atzerapena gehi dezake, eta mugimendu azkarra lausotu daiteke. Kontsolak ez du "
+"egiten."
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr ""
+"Jokoaren oraingo fps-ekin, faktore honek ez du pantailaren maiztasuna zati berdinetan banatzen: "
+"mugimenduak saltoak egiten ditu. «Automatikoa»-k saihesten du."
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr ""
+"Txartel grafikoaren memoria beteta dago, eta jokoa moteldu egiten da. Barne-bereizmen txikiago "
+"batek gutxiago behar du."
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "AA bidezko eskalatzea"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "Ez dago erabilgarri PC honetan: jokoaren jatorrizko irudia mantentzen da."
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "%s deskargatzen iturri ofizialetik: %d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr "Ezin izan da %s deskargatu (%s). Hautatu berriro beste behin saiatzeko."
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s deskargatuta: berrabiarazi ondoren dabil."
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMDk ez du FSR 4 argitaratzen Linuxerako. Bere liburutegiaren Vulkan bertsio bat, "
+"amd_fidelityfx_upscaler_vk.so izenekoa, jokoaren karpetan jartzen da eta hurrengo abiaraztetik "
+"erabiltzen da; bitartean FSR 3.1 dabil haren ordez."
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr ""
+"Lasterketa bereizmen txikiagoan errendatzen du eta hainbat fotogramatatik berreraikitzen du: "
+"NVIDIA DLSS (RTX GPUak) edo AMD FSR 3.1 (edozein GPU). Jokoaren eskalatzeak baino ertz "
+"zorrotzagoak eta egonkorragoak; HUDa zorrotz geratzen da."
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "Eskalatzearen kalitatea"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr ""
+"Lasterketa errendatzen den pantaila-bereizmenaren zatia: Jatorrizkoa (DLAA) % 100, Kalitatea % "
+"67, Orekatua % 58, Errendimendua % 50, Ultra errendimendua % 33. Hurrengo abiaraztean aplikatzen "
+"da."
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "Jatorrizkoa (DLAA)"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "Kalitatea"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "Orekatua"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "Errendimendua"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "Ultra errendimendua"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "Jatorrizko AA"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "DLSS eredua"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr ""
+"NVIDIA DLSSek erabiltzen duen eredua: jokoaren ondoko DLSS bertsioaren lehenetsia, edo J, K, L, M "
+"aurrezarpenak."
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "Lehenetsia"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "CAS zorroztzea"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr ""
+"AMDren kontrastearen araberako zorroztze moldagarria, lasterketari DLSS edo FSR 3.1en ondoren "
+"aplikatua, HUDa marraztu aurretik. AA bidezko eskalatzea piztuta behar du."
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "CAS indarra"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "CASek zenbat zorrozten duen: 0 leunena da, 100 indartsuena."
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "Leihora eskalatzea"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr ""
+"Irudia nola eskalatzen den leihoa jokoaren bereizmena baino handiagoa denean. FSRk ertzak eta "
+"xehetasunak bilineala baino zorrotzago mantentzen ditu."
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "Bilineala"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "Irudiaren forma"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr ""
+"Leihoaren forma jokoaren bereizmenarena ez denean (16:9ko jokoa Steam Deck-aren 16:10 pantailan), "
+"irudiaren proportzioak mantentzen ditu barra beltzekin, edo leiho osora luzatzen du."
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "Mantendu (barrak)"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "Luzatu"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "FSR zorroztasuna"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "FSR eskalatzearen ondoko zorroztea; 0k desaktibatzen du."
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "Bereizmena"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "Rendimendua"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "Bolumena"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "Jokoaren bolumen nagusia."
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "Isilarazi bigarren planoan"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "Soinurik ez jokoaren leihoa aurrean ez dagoen bitartean."
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "Isilarazi"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr ""
+"Soinurik ez. Soinua piztu/itzali teklak (\\ lehenespenez, Aginteak fitxan) edozein unetan "
+"aldatzen du."
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "Botoien antolaketa"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"Zein botoi den A. Nintendo: eskuinekoa, Switch-ean bezala. Xbox: behekoa, Xbox agintean markatuta "
+"dagoen bezala (PlayStation agintean gurutzea). Automatikoak Nintendo aukeratzen du Nintendo "
+"etiketak dituzten aginteentzat eta Xbox besteentzat."
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo (A eskuinean)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox (A behean)"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "erabiltzen: %s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "Joystickaren zona hila"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr ""
+"Joysticka zenbat makurtu behar den kontuan har dadin. Igo ezazu kartak joysticka askatuta "
+"mugitzen bada."
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "Menu-lasterbidea"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr ""
+"Aukeratu kontrolagailuaren zein sarrerak irekitzen duen menu hau (Start + Select edo Guide "
+"botoia). Teklatuak F1 edo Esc erabiltzen ditu."
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Guide botoia"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"Oharra: Guide botoia erabiltzen baduzu, desaktibatu 'Guide button focuses Steam' Steam-en "
+"(Ezarpenak -> Agintea -> Ezarpen aurreratuak).\n\nWindows-en, desaktibatu 'Allow your controller "
+"to open Game Bar' ere (Ezarpenak -> Jokoak -> Game Bar)."
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "Ukipen-panelak menua irekitzen du"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr ""
+"Piztuta: DualShock 4 edo DualSense baten ukipen-panela sakatzeak menu hau ireki edo ixten du. "
+"Itzalita: ukipen-panelak ez du ezer egiten."
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr ""
+"Hautatu gelaxka bat eta sakatu A edo Enter, gero tekla, saguaren botoia edo aginteko botoia. "
+"Delete edo X gelaxka garbitzen du. Erabiltzen ari den tekla hona mugitzen da; aginteko botoi bat "
+"ordezkatzen duenarekin trukatzen da."
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "1. tekla"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "2. tekla"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "Agintea"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "Botoiak"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "Mugimendua"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "Sakatu tekla bat edo saguaren botoi bat hauetarako: %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "Sakatu aginteko botoi bat hauetarako: %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "Esc-ek bertan behera uzten du, edo itxaron %d s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s hemendik hartu da: %s"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s eta %s trukatu dira"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr ""
+"%d jokalarik aginte bana behar dute: %d daude. Teklatuak 1. jokalariarentzat bakarrik balio du: "
+"harekin eta aginte batekin jokatzeko, aktibatu Teklatua + aginte bat (F1, Aginteak)."
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "Mandoak"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "%d. jokalaria: %s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"Jokalari bakoitzaren mandoaren bateria, mandoak adierazten duen bezala. Mando batzuek ez dute "
+"adierazten. Bluetooth bidezko Switch 2 mando batek tentsioa adierazten du, eta Linuxen xone "
+"kontrolatzailea duen Xbox mando batek maila; biak altua, ertaina edo baxua gisa erakutsita."
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "Ez dago mandurik konektatuta"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr ""
+"Sakatu aurreko jokalariarekin lekua trukatzeko: aginte hau harena bihurtzen da eta harena hau. 1. "
+"jokalariaren aginteak mugitzen du menua. Ordenak jokoa itxi arte irauten du. Eskuinean, "
+"agintearen bateria, adierazten badu."
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "Baxua"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "Ertaina"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "Altua"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "Kargatzen"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "Kargatuta"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "Kable bidez"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "Bateria ez da adierazi"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "%d. jokalariaren mandoari bateria agortzen ari zaio (%s)"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "Berrezarri botoi guztiak"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr ""
+"Teklak eta aginteko botoiak lehenetsietara itzultzen ditu. Goiko botoi-antolaketa berriro "
+"aplikatzen da: birdoitutako aginteko botoiak jarri dituzun tokian geratzen dira berrezarpen hau "
+"egin arte."
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "Ezkerreko palanka sakatzea"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "Eskuineko palanka sakatzea"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "Plus"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "Minus"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "Gurutze-botoia ezkerrera"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "Gurutze-botoia gora"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "Gurutze-botoia eskuinera"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "Gurutze-botoia behera"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "Biratu ezkerrera"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "Palanka gora"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "Biratu eskuinera"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "Palanka behera"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "Kamera ezkerrera"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "Kamera gora"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "Kamera eskuinera"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "Kamera behera"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "Soinua piztu/itzali"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "Agintea astindu"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "Azeleratu; menuetan baieztatu."
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "Balaztatu, atzera egin; menuetan atzera."
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "Atzeko ikuspegia."
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "Munduko mapa (ibilaldi librea)."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "Ez dago ekintzarik jokoaren aginte-zerrendan."
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "Ez dago ekintzarik jokoaren aginte-zerrendan."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "Objektu bat erabili."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "Salto txikia, drifta, salto kargatua, trikimailua."
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "Objektu bat erabili."
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "Salto txikia, drifta, salto kargatua, trikimailua."
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "Pausa, ezarpenak."
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "Argazki modua."
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "Behekoak atzera bobinatzen du; lauek menuetan mugitzen dute."
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "Ezkerreko palankak bezala gidatzen du. Aginteko ezkerreko palanka ere beti dabil."
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr ""
+"Kamera eskuineko palankak bezala biratzen du. Sagua eta aginteko eskuineko palanka ere beti "
+"dabiltza."
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr ""
+"Soinua edozein unetan pizten eta itzaltzen du, Soinua fitxako Isilarazi bezala. Tekla bat edo "
+"mandoaren botoi bat, eta orduan jokoak ez du jasotzen; ezin dira saguaren botoiak ez F2tik F5era "
+"erabili."
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"Sakatuta duzun bitartean, jokoak zure agintea astintzen ari bazina bezala irakurtzen du, "
+"mugimendu-sentsorerik gabeko aginteentzat. Sentsoreak dituztenak (DualSense, DualShock 4, "
+"Switch-eko aginteak) astindu ere egin daitezke. Tekla bat, saguaren botoi bat edo agintearen "
+"botoi bat, jokora iristen ez dena gero; F2tik F5era ezin dira erabili."
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "Zuriunea"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "Ezkerreko Shift"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "Ezkerreko Ctrl"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "Gora gezia"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "Behera gezia"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "Ezkerrera gezia"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "Eskuinera gezia"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "Ezkerreko sagua"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "Eskuineko sagua"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "Erdiko sagua"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "Sagua 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "Sagua 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Backspace"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "Eskuineko Shift"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "Eskuineko Ctrl"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "End"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Page Up"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Page Down"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "Num %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "Beheko botoia"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "Eskuineko botoia"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "Ezkerreko botoia"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "Goiko botoia"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "Ezkerreko palanka"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "Eskuineko palanka"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "Ezkerreko bumper-a"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "Eskuineko bumper-a"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "Atzera"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "Gurutze-botoia ezkerrera"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "Gurutze-botoia gora"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "Gurutze-botoia eskuinera"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "Gurutze-botoia behera"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "Ezkerreko aktibagailua"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "Eskuineko aktibagailua"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "Gurutzea"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "Zirkulua"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "Karratua"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "Triangelua"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "Menuaren hizkuntza"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "Menu honen eta geruzaren hizkuntza."
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "Automatikoa (sistematik)"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "Ireki erregistro-karpeta"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "Erregistro-fitxategien karpeta erakusten du."
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "Kopiatu sistemaren informazioa"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "GPUa, kontrolatzailea, CPUa, RAMa eta aldatutako ezarpenak arbelera kopiatzen ditu."
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "Kopiatuta"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "ez du funtzionatu"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "Berrezarri ezarpen guztiak lehenetsietara"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "Fitxa guztiei aplikatzen zaie."
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "Ezarpen guztiak lehenetsietara berrezarri?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "Berrezarri"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "Utzi"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "jokoa %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "gehienez %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "GPU fotogramen prestaketa"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "GPUa lanpetuta fotogramako"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "Kanalizazio-itxaronaldiak"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "Testura-igoerak"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "Jokoaren hari nagusiaren CPUa"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "Errenderizazio-hariaren CPUa"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "33 ms baino gehiagoko fotogramak"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "%.0f azken minutuan"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "jokoa %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "%.1f fotogramako"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "Leihoa"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "Jokoaren irudia"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "Barne-bereizmena"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "Eskalatzea"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "Aurkezpena"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, zorroztasuna %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "bat ere ez (1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "bilineala"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "AA bidezko eskalatzea"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "lehenetsia"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "eskatua"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "PCrako birkonpilazio estatikoa"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "Jolastu"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "Konfigurazio-tresnak falta dira: programarekin datorren setup/ karpeta."
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "Zure kopia"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "Aukeratu karpeta"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "Utzi"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "Konfigurazioak huts egin du: %s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "karpeta honetan ez dago aurreko konfiguraziorik: aukeratu zure kopiaren karpeta"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "%s karpetan ez dago exefs/main eta romfs/: aukeratu zure jokoaren kopiaren karpeta"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s enkriptatuta dago: jokoaren exefs desenkriptatuta egon behar da"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr ""
+"jokoa ez da Mario Kart World 1.0.0/1.8.0/1.9.0 (build id %s): 1.0.0/1.8.0/1.9.0 bertsioa soilik "
+"onartzen da"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "RomFS-k %s fitxategi baino ez ditu: kopia osatugabea da, kopiatu berriro"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s (informazio gehiago logs/setup.log fitxategian)"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "fitxategi-errorea: %s (informazio gehiago logs/setup.log fitxategian)"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "konfigurazioa gelditu da (informazio gehiago logs/setup.log fitxategian)"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "bertan behera utzita"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "konfigurazio-tresnak falta dira (setup/ programaren ondoan): erauzi berriro bertsioa"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr ""
+"jokoaren fitxategiak ez daude jada %s karpetan: karpeta hori mugitu edo izenez aldatu baduzu, "
+"aukeratu berriro"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr ""
+"jokoaren fitxategiak eta programa bertsio desberdinetakoak dira (%s): hartu exefs eta romfs "
+"irauli beretik, eguneraketa bietan aplikatuta"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "Egiaztatu kopia"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "Kopiatu exefs"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "Sortu jokoaren kodea"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "Konpilatu jokoaren kodea"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "Itzuli shaderrak"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "Berotu grafikoak (minutu bat)"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "Mahaigaineko lasterbidea"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "Lasterbidea sortuta: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "Ezin izan da lasterbidea sortu"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "Oraindik ez duzu zure kopia aukeratu"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "Ireki karpeta"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "Jokoaren zure kopia propioa · Ez dago jokoaren daturik"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr ""
+"ez dago nahikoa toki libre: konfigurazioak %s behar ditu. Libratu tokia, edo aukeratu «Erabili "
+"dagoen tokian» RomFS-rako, kopiarik behar ez duena"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "Zure kopia ohiko lekuetan bilatzen..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "Ekipo honetako txartel grafiko batek ere ezin du jokoa exekutatu"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"Jokoak Vulkan 1.3 behar du. AMD eta Intel-en Mesa 22.0 edo berriagoa da hori, Debian 11k eta "
+"Ubuntu 20.04k dakartena baino berriagoa; NVIDIAn, bere 510 kontrolatzailea edo berriagoa. Txartel "
+"grafiko zahar batzuek ezin dute izan. Konfigurazioa orain egin daiteke: jokoa kontrolatzailea "
+"eguneratzen denean abiaraziko da."
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"Jokoak Vulkan 1.3 behar du: instalatu zure txartel grafikoaren fabrikatzailearen kontrolatzaile "
+"berriena (AMD, Intel edo NVIDIA; NVIDIAn, 510 edo berriagoa). Txartel grafiko zahar batzuek ezin "
+"dute izan. Konfigurazioa orain egin daiteke: jokoa kontrolatzailea eguneratzen denean abiaraziko "
+"da."
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "Erabili karpeta hau"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "Karpeta honetan ez dago ezer aukeratzeko"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "Ezin da karpeta hau irakurri"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

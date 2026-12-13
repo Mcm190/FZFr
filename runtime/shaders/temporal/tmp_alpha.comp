@@ -1,0 +1,23 @@
+#version 450
+// The alpha of the game's picture under the upscaler's (gfx/vk/exec/vk_temporal.c vk_tmp_game_upscale): FSR and DLSS
+// write an opaque one, and FAST Fusion lays its menus' 3D scene over the menu by it. Read at the output pixel's place in
+// the input, moved by the frame's jitter, between the four nearest pixels.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(binding = 3) uniform sampler2D src;
+layout(binding = 1, rgba16f) uniform image2D dst;
+layout(push_constant) uniform P {
+    vec4 a;          // input size, output size in pixels
+    vec4 b;          // xy: the jitter in input pixels
+} p;
+
+void main() {
+    ivec2 px = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(px, ivec2(p.a.zw)))) return;
+    vec2 at = (vec2(px) + 0.5) * p.a.xy / p.a.zw - 0.5 + p.b.xy;
+    if (p.a.xy == p.a.zw) at = vec2(px);
+    ivec2 i = ivec2(floor(at)), hi = ivec2(p.a.xy) - 1;
+    vec2 f = at - vec2(i);
+#define A(x, y) texelFetch(src, clamp(i + ivec2(x, y), ivec2(0), hi), 0).a
+    float alpha = mix(mix(A(0, 0), A(1, 0), f.x), mix(A(0, 1), A(1, 1), f.x), f.y);
+    imageStore(dst, px, vec4(imageLoad(dst, px).rgb, alpha));
+}

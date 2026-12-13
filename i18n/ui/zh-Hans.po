@@ -1,0 +1,1593 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: zh_Hans\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "玩家"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "确定"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "取消"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "画面"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "常规"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "声音"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "操作"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "图形"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "纹理过滤"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr "远处或斜视角度的纹理（如前方的道路）的清晰度。游戏使用各纹理自身要求的值。对帧率的影响：小。"
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "游戏"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "低"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "高"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "极高"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "继续"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "退出游戏"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "重新启动游戏"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "ON"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "默认"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "重启后生效"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "由环境变量设定"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "无法保存设置"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s，游戏 %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "让游戏占满整个屏幕；F11 可切换。"
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "窗口大小"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "非全屏时的游戏窗口大小。"
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "画质"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr "一次性设定下面各项。「主机」的画面与 Switch 2 相同；「低」和「中」对显卡更轻松，「高」和「极高」更清晰。修改任一项会变为「自定义」。对帧率影响最大的是内部分辨率。"
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "内部分辨率"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr "游戏渲染画面所用的行数，之后会缩放到窗口大小。越低越快：集成显卡适合 720p。「原始」为主机的分辨率（最高 1440p）。"
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "呈现方式"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "渲染完成的帧送到屏幕上的方式。"
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "Immediate"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "正在使用：%s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "显卡"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "绘制游戏画面的 Vulkan 设备。"
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "性能显示"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr "在右上角显示帧率。「完整」还会加上帧时间（附图表）、CPU、GPU 和内存负载、温度以及渲染线程的等待时间。F10 可切换模式。"
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "OFF"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "完整"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f fps"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "帧率"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"游戏的目标每秒帧数。「自动」会在帧耗时过长时把它从 60 降到 30、20 或 15，以保证比赛始终以真实速度进行。在 20 或 15 时，帧生成可以显示中间的帧。20 和 15 "
+"仅在比赛中生效：菜单、影片和加载画面与主机上一样最多为 30。"
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "逻辑频率"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "帧生成"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr "在游戏的帧之间生成新帧：2x 把 30 fps 变成 60。“自动”只生成能均匀整除显示器刷新率的数量。最多增加一帧延迟，快速运动可能出现拖影。主机上没有此功能。"
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr "按游戏当前的帧率，这个倍数无法均匀整除屏幕刷新率：画面会顿挫。“自动”可以避免。"
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr "显卡显存已满，游戏因此变慢。较低的内部分辨率占用更少显存。"
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "AI 超分辨率"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "此电脑不支持：保持游戏原有画面。"
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "正在从官方来源下载 %s：%d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr "无法下载 %s（%s）。再次选择即可重试。"
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s 已下载：重启后生效。"
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMD 未发布 Linux 版 FSR 4。将其库的 Vulkan 版本（文件名 amd_fidelityfx_upscaler_vk.so）放入游戏文件夹，下次启动时生效；在此之前由 FSR "
+"3.1 代替运行。"
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr "以较低分辨率渲染比赛画面，再用多帧重建：NVIDIA DLSS（RTX GPU）或 AMD FSR 3.1（任何 GPU）。边缘比游戏自带的缩放更锐利、更稳定；HUD 保持清晰。"
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "超分辨率质量"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr "比赛画面渲染分辨率占屏幕分辨率的比例：原生（DLAA） 100 %、质量 67 %、平衡 58 %、性能 50 %、超级性能 33 %。下次启动时生效。"
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "原生（DLAA）"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "质量"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "平衡"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "性能"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "超级性能"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "原生抗锯齿"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "DLSS 模型"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr "NVIDIA DLSS 使用的模型：游戏旁边 DLSS 版本的默认模型，或预设 J、K、L、M。"
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "默认"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "CAS 锐化"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr "在 DLSS 或 FSR 3.1 之后、绘制 HUD 之前，对比赛画面应用 AMD 的对比度自适应锐化。需要开启 AI 超分辨率。"
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "CAS 强度"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "CAS 的锐化强度：0 最轻，100 最强。"
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "缩放到窗口"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr "窗口大于游戏分辨率时画面的缩放方式。FSR 比双线性更能保持边缘和细节的清晰。"
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "双线性"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "画面形状"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr "窗口的比例与游戏分辨率不同时（例如 Steam Deck 的 16:10 屏幕上运行 16:9 的游戏），可以加黑边保持画面比例，或拉伸铺满整个窗口。"
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "保持（黑边）"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "拉伸"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "FSR 锐度"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "FSR 缩放后的锐化程度；0 为关闭。"
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "分辨率"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "性能"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "音量"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "游戏的总音量。"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "后台时静音"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "游戏窗口不在前台时不发出声音。"
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "静音"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr "不输出声音。切换静音键（默认为 \\，在“操作”标签页）可随时开关。"
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "按键布局"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"决定哪个键是 A。Nintendo：右侧的键，与 Switch 相同。Xbox：下方的键，与 Xbox 手柄上的标注一致（PlayStation 手柄上为叉键）。「自动」会为带有 "
+"Nintendo 标注的手柄选择 Nintendo，其他手柄选择 Xbox。"
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo（A 在右）"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox（A 在下）"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "正在使用：%s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "摇杆死区"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr "摇杆需要倾斜多少才算输入。松开摇杆时卡丁车仍在移动的话请调高。"
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "菜单快捷键"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr "选择哪个手柄输入打开此菜单(Start + Select 或 Guide 键)。键盘默认为 F1 或 Esc。"
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Guide 键"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"注意:如果使用 Guide 键,请关闭 Steam 中的 'Guide button focuses Steam'(设置 -> 控制器 -> 高级设置)。\n\n在 Windows 上,另请关闭 "
+"'Allow your controller to open Game Bar'(设置 -> 游戏 -> Game Bar)。"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "触摸板打开菜单"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr "开：按下 DualShock 4 或 DualSense 的触摸板可打开或关闭此菜单。关：触摸板不起作用。"
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr "选择一个格子并按 A 或 Enter，然后按下键盘按键、鼠标按键或手柄按键。Delete 或 X 可清空格子。已被占用的按键会移到这里；手柄按键则与被替换的按键互换。"
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "按键 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "按键 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "手柄"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "按键"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "移动"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "请按下用于 %s 的键盘或鼠标按键"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "请按下用于 %s 的手柄按键"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "按 Esc 取消，或等待 %d 秒"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s 已从 %s 夺来"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s 与 %s 已互换"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr "%d 名玩家各需一个手柄：已连接 %d 个。键盘只算玩家 1：要用键盘和一个手柄游玩，请打开“键盘 + 一个手柄”（F1，操作）。"
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "手柄"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "玩家%d：%s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"每位玩家手柄的电量，以手柄报告的为准。有些手柄不报告电量。通过蓝牙连接的 Switch 2 手柄报告的是电压，Linux 上使用 xone 驱动的 Xbox 手柄报告的是等级，均显示为高、中、低。"
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "未连接手柄"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr "按下即可与前一位玩家交换位置：这个手柄变成对方的，对方的变成这个。菜单由玩家 1 的手柄操作。此顺序一直保持到关闭游戏。右侧为手柄报告的电量（如有）。"
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "低"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "高"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "充电中"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "已充满"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "有线"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "未报告电量"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "玩家%d的手柄电量不足（%s）"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "重置所有按键"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr "恢复为默认的键盘按键和手柄按键。上面的按键布局会重新生效：已重新分配的手柄按键会保持在你设定的位置，直到进行此重置。"
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "左摇杆按下"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "右摇杆按下"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "+"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "-"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "方向键 左"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "方向键 上"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "方向键 右"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "方向键 下"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "向左驾驶"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "摇杆 上"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "向右驾驶"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "摇杆 下"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "镜头 左"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "镜头 上"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "镜头 右"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "镜头 下"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "切换静音"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "摇晃手柄"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "加速；在菜单中确定。"
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "刹车、倒车；在菜单中返回。"
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "后视。"
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "世界地图（自由行驶）。"
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "游戏操作列表中没有对应的动作。"
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "游戏操作列表中没有对应的动作。"
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "使用道具。"
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "跳跃动作、漂移、蓄力跳跃、特技。"
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "使用道具。"
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "跳跃动作、漂移、蓄力跳跃、特技。"
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "暂停、设置。"
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "拍照模式。"
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "下键倒带；在菜单中四个方向都用于移动。"
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "与左摇杆一样驾驶。手柄的左摇杆也始终可用。"
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr "与右摇杆一样转动镜头。鼠标和手柄的右摇杆也始终可用。"
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr "随时开关声音，与“声音”标签页的静音相同。可用按键或手柄按键，设为此项后该按键不再传给游戏；不能使用鼠标按键和 F2 至 F5。"
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"按住时，游戏会把手柄当作正在摇晃，适用于没有体感传感器的手柄。有传感器的手柄（DualSense、DualShock 4、Switch "
+"手柄）也可以直接摇晃。可以是按键、鼠标按键或手柄按键，绑定后不再传给游戏；不能使用 F2 到 F5。"
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "空格"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "左 Shift"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "左 Ctrl"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "上箭头"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "下箭头"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "左箭头"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "右箭头"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "鼠标左键"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "鼠标右键"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "鼠标中键"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "鼠标 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "鼠标 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Backspace"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "右 Shift"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "右 Ctrl"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "End"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Page Up"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Page Down"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "小键盘 %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "下键"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "右键"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "左键"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "上键"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "左摇杆"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "右摇杆"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "左肩键"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "右肩键"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "开始"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "返回"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "方向键 左"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "方向键 上"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "方向键 右"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "方向键 下"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "左扳机"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "右扳机"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "×"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "○"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "□"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "△"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "菜单语言"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "此菜单和显示层所用的语言。"
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "自动（跟随系统）"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "打开日志文件夹"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "显示存放日志文件的文件夹。"
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "复制系统信息"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "将 GPU、驱动程序、CPU、RAM 和已更改的设置复制到剪贴板。"
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "已复制"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "未能完成"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "将所有设置恢复为默认值"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "适用于所有标签页。"
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "要将所有设置恢复为默认值吗？"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "重置"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "取消"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "游戏 %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "最高 %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "GPU 帧准备"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "每帧 GPU 占用时间"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "管线等待"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "纹理上传"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "游戏主线程 CPU"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "渲染线程 CPU"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "超过 33 ms 的帧"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "最近一分钟 %.0f"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "游戏 %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "每帧 %.1f"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "窗口"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "游戏画面"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "内部分辨率"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "缩放"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "呈现方式"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1，锐度 %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "无（1:1）"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "双线性"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "AI 超分辨率"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "默认"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "请求"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "面向 PC 的静态重编译"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "开始游戏"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "缺少设置工具：即随程序附带的 setup/ 文件夹。"
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "你的副本"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "选择文件夹"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "取消"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "设置失败：%s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "此文件夹中没有之前的设置：请选择你的副本所在的文件夹"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "%s 中没有 exefs/main 和 romfs/：请选择你的游戏副本所在的文件夹"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s 已加密：游戏的 exefs 必须先解密"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr "游戏不是 Mario Kart World 1.0.0/1.8.0/1.9.0（构建 ID %s）：仅支持 1.0.0/1.8.0/1.9.0"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "RomFS 只有 %s 个文件：副本不完整，请重新复制"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s（详见 logs/setup.log）"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "文件错误：%s（详见 logs/setup.log）"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "设置已停止（详见 logs/setup.log）"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "已取消"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "缺少设置工具（程序旁的 setup/）：请重新解压发行包"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr "游戏文件已不在 %s 中：如果你移动或重命名了该文件夹，请重新选择"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr "游戏文件与程序的版本不同（%s）：请从同一份转储中取出 exefs 和 romfs，并对两者都应用更新"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "检查副本"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "复制 exefs"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "生成游戏代码"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "编译游戏代码"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "转换着色器"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "预热图形（一分钟）"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "桌面快捷方式"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "已创建快捷方式：%s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "无法创建快捷方式"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "尚未选择你的副本"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "你自己的游戏副本 · 不含任何游戏数据"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr "可用空间不足：设置需要 %s。请释放空间，或为无需复制的 RomFS 选择“在原位置使用”"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "正在常用位置查找你的副本..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "这台电脑上没有能运行游戏的显卡"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"游戏需要 Vulkan 1.3。在 AMD 和 Intel 上即 Mesa 22.0 或更新版本，比 Debian 11 和 Ubuntu 20.04 自带的更新；在 NVIDIA 上为驱动 "
+"510 或更新版本。部分旧显卡完全无法支持。现在就可以进行设置：驱动更新后游戏即可启动。"
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"游戏需要 Vulkan 1.3：请安装显卡厂商（AMD、Intel 或 NVIDIA）的最新驱动（NVIDIA 需 510 "
+"或更新版本）。部分旧显卡完全无法支持。现在就可以进行设置：驱动更新后游戏即可启动。"
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "使用此文件夹"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "此文件夹中没有可选择的内容"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "无法读取此文件夹"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

@@ -1,13 +1,19 @@
-# Contributions
+# Contributing
 
-Use your own legally dumped copy of Fast Fusion v0 for local tests. Do
-not upload a dump or a generated game executable, even to a private issue.
+Bug reports, fixes and translations are welcome.
 
-Submit original source code and synthetic tests. Keep game assets, extracted
-files, disassembly, translated game code, caches, console keys, firmware,
-proprietary SDKs, screenshots and recordings out of commits, attachments
-and build artifacts. Do not link to downloads of game content. Inspect
-diagnostic logs for personal paths and sensitive information before sharing.
+**Never put anything from the game in this repository, an issue or a pull request.** That means no dumps, no `exefs` or
+`romfs` files, no built games, no translated game code or shaders, no console keys or firmware, and no links to any of
+them. Work with your own, legally dumped copy.
 
-Run `python3 tools/check_source.py` before pushing. The check covers file
-types and a few recognizable signatures. Review each change manually too.
+Before you commit, run:
+
+```sh
+python3 tools/check_source.py
+```
+
+It looks at the staged files and stops on anything that looks like game content or a binary. Look through your change
+yourself too, and check logs for personal paths before you share them.
+
+- [docs/building.md](docs/building.md) explains how to build and where things are.
+- Translations are in `i18n/ui/*.po` and can be edited with any text editor or Poedit.

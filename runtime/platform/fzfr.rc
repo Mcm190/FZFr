@@ -1,0 +1,5 @@
+/* The application manifest of FZFr.exe (fzfr.manifest): UTF-8 process code page, and its icon (fzfr.ico, drawn by
+   tools/build/icon.py into the object directory: FZF in slanted bars, our own, no art of the game). tools/build/build.py
+   --target windows compiles it with the runtime objects (as totk-pc-recomp totk.rc). */
+1 ICON "fzfr.ico"
+1 24 "fzfr.manifest"

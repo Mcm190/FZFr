@@ -1,0 +1,38 @@
+[project]
+name = "fzfr"
+version = "1.0.0"
+description = "FZFr: a static recompilation for PC of a Switch 2 racing game: generator and analysis tools"
+requires-python = ">=3.14"
+dependencies = ["fonttools>=4.68", "lz4>=4.4", "numpy>=2.3"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14",
+    "pytest>=8.4",
+    "capstone>=5.0.9",
+    "cogapp>=3.6.0",
+    "pytest-xdist>=3.8.0",
+    "pyghidra>=3.2.0",
+]
+
+[tool.ruff]
+line-length = 120
+# vendored (totk-pc-recomp, nvsass-disassembler, DocumentSASS): kept close to upstream
+extend-exclude = ["recomp", "sm86/decode", "sm86/spec/funnel.py", "sm86/spec/parse_sidl.py", "sm86/spec/sidl_*.py"]
+
+[tool.ruff.lint]
+# Real bugs only (syntax errors, pyflakes: undefined names, unused variables), fixed here so the CI does not change
+# with the ruff version (0.17 widened its defaults).
+select = ["E9", "F"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# One worker per core (pytest-xdist): the tests build C and run Zig/Clang links, each independent of the others.
+addopts = "-n auto -p tracked_guard"
+# pytest skips folders named build by default, and tests/ mirrors tools/build: only the repo's own build/ is left out
+testpaths = ["tests"]
+# the shared helpers (tests/_lib/README.md) import by name from any test folder
+pythonpath = ["tests/_lib", "tests/_lib/ui"]
+norecursedirs = [".*", "__pycache__", "golden"]

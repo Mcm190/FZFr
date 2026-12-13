@@ -1,0 +1,1655 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fzfr\nLanguage: hi\nMIME-Version: 1.0\nContent-Type: text/plain; "
+"charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+#. The software keyboard's starting text: at most 9 UTF-16 units, no '@' '%' '\'.
+msgctxt "UI_SWKBD_DEFAULT_NAME"
+msgid "Player"
+msgstr "खिलाड़ी"
+
+#. The on-screen number pad the game opens to ask for a number: its confirm key (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_OK"
+msgid "OK"
+msgstr "OK"
+
+#. The on-screen number pad: the wide button under the keys that closes it without a number
+msgctxt "UI_KEYPAD_CANCEL"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#. The on-screen number pad: the key that erases the last digit (keep it short, it fits a small key)
+msgctxt "UI_KEYPAD_DELETE"
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgctxt "UI_MENU_TITLE"
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgctxt "UI_MENU_TAB_SCREEN"
+msgid "Screen"
+msgstr "स्क्रीन"
+
+#. The settings tab with the game's and the menu's language, LAN play and the update check.
+msgctxt "UI_MENU_TAB_GENERAL"
+msgid "General"
+msgstr "सामान्य"
+
+msgctxt "UI_MENU_TAB_SOUND"
+msgid "Sound"
+msgstr "साउंड"
+
+msgctxt "UI_MENU_TAB_CONTROLS"
+msgid "Controls"
+msgstr "कंट्रोल"
+
+msgctxt "UI_MENU_TAB_GRAPHICS"
+msgid "Graphics"
+msgstr "ग्राफ़िक्स"
+
+msgctxt "UI_MENU_ANISO"
+msgid "Texture filtering"
+msgstr "टेक्सचर फ़िल्टरिंग"
+
+msgctxt "UI_MENU_ANISO_DESC"
+msgid ""
+"Sharpness of textures seen far away or at a low angle, such as the road ahead. Game uses what "
+"each texture asks for. Impact on frame rate: low."
+msgstr ""
+"दूर या कम कोण से दिखते टेक्सचर की तीक्ष्णता, जैसे सामने की सड़क। गेम हर टेक्सचर की माँग के अनुसार "
+"चलता है। फ़्रेम रेट पर असर: कम।"
+
+msgctxt "UI_MENU_ANISO_GAME"
+msgid "Game"
+msgstr "गेम"
+
+msgctxt "UI_MENU_DETAIL_LOW"
+msgid "Low"
+msgstr "कम"
+
+msgctxt "UI_MENU_DETAIL_MEDIUM"
+msgid "Medium"
+msgstr "मध्यम"
+
+msgctxt "UI_MENU_DETAIL_HIGH"
+msgid "High"
+msgstr "ऊँचा"
+
+#, fuzzy
+#| msgid "Very high"
+msgctxt "UI_MENU_DETAIL_ULTRA"
+msgid "Ultra"
+msgstr "बहुत ऊँचा"
+
+msgctxt "UI_MENU_CONTINUE"
+msgid "Continue"
+msgstr "जारी रखें"
+
+msgctxt "UI_MENU_QUIT"
+msgid "Quit game"
+msgstr "गेम बंद करें"
+
+#. The in-game menu: the button that ends the game as Quit game does and starts it again at once, so settings
+#. read at start apply
+msgctxt "UI_MENU_RESTART"
+msgid "Restart game"
+msgstr "गेम फिर से शुरू करें"
+
+msgctxt "UI_MENU_ON"
+msgid "On"
+msgstr "चालू"
+
+msgctxt "UI_MENU_OFF"
+msgid "Off"
+msgstr "बंद"
+
+msgctxt "UI_MENU_DEFAULT_MARK"
+msgid "default"
+msgstr "डिफ़ॉल्ट"
+
+msgctxt "UI_MENU_AFTER_RESTART"
+msgid "after restart"
+msgstr "रीस्टार्ट के बाद"
+
+msgctxt "UI_MENU_SET_BY_ENV"
+msgid "set by environment variable"
+msgstr "एनवायरनमेंट वेरिएबल से सेट"
+
+msgctxt "UI_MENU_SAVE_FAILED"
+msgid "could not save settings"
+msgstr "सेटिंग्स सेव नहीं हो सकीं"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid "FZFr %s, game %s"
+msgctxt "UI_MENU_VERSION"
+msgid "FZFr %s"
+msgstr "FZFr %s, गेम %s"
+
+msgctxt "UI_MENU_FULLSCREEN"
+msgid "Fullscreen"
+msgstr "फ़ुलस्क्रीन"
+
+msgctxt "UI_MENU_FULLSCREEN_DESC"
+msgid "Fills the screen with the game; F11 toggles it."
+msgstr "गेम से पूरी स्क्रीन भरता है; F11 से बदलें।"
+
+msgctxt "UI_MENU_WINDOW_SIZE"
+msgid "Window size"
+msgstr "विंडो का आकार"
+
+msgctxt "UI_MENU_WINDOW_SIZE_DESC"
+msgid "Size of the game window when not fullscreen."
+msgstr "फ़ुलस्क्रीन न होने पर गेम विंडो का आकार।"
+
+#, fuzzy
+#| msgid "Quality"
+msgctxt "UI_MENU_QUALITY"
+msgid "Graphics quality"
+msgstr "क्वालिटी"
+
+#, fuzzy
+#| msgid ""
+#| "Sets the rows below at once. Console looks like the Switch 2; Low and Medium are lighter for the "
+#| "graphics card, High and Very high sharper. Changing a row makes it Custom. The internal "
+#| "resolution is what changes the frame rate most."
+msgctxt "UI_MENU_QUALITY_DESC"
+msgid ""
+"Shadows, reflections and effects: the game's own Performance, Balanced, Quality and Ultra Quality "
+"modes, without their limits on resolution and frame rate."
+msgstr ""
+"नीचे की पंक्तियाँ एक साथ सेट करता है। कंसोल Switch 2 जैसा दिखता है; कम और मध्यम ग्राफ़िक्स कार्ड "
+"के लिए हल्के, ऊँचा और बहुत ऊँचा अधिक तेज़ हैं। कोई पंक्ति बदलने पर यह कस्टम हो जाता है। फ़्रेम "
+"रेट को सबसे ज़्यादा इंटरनल रिज़ॉल्यूशन बदलता है।"
+
+#, fuzzy
+#| msgid "Internal resolution"
+msgctxt "UI_MENU_RESOLUTION"
+msgid "Output resolution"
+msgstr "इंटरनल रिज़ॉल्यूशन"
+
+#, fuzzy
+#| msgid ""
+#| "Lines the game renders its scenes at, then scaled to the window. Lower is faster: 720p suits "
+#| "integrated graphics. Original is the console's (up to 1440p)."
+msgctxt "UI_MENU_RESOLUTION_DESC"
+msgid ""
+"The size of the finished picture. Automatic follows your screen. The 3D picture is drawn smaller "
+"and upscaled to this: see Render resolution."
+msgstr ""
+"कितनी लाइनों पर गेम अपने दृश्य रेंडर करता है, फिर विंडो में स्केल होते हैं। कम तेज़ है: 720p "
+"इंटीग्रेटेड ग्राफ़िक्स के लिए ठीक है। ओरिजिनल कंसोल का है (1440p तक)।"
+
+msgctxt "UI_MENU_PRESENT"
+msgid "Presentation"
+msgstr "प्रस्तुति"
+
+msgctxt "UI_MENU_PRESENT_DESC"
+msgid "How finished frames reach the screen."
+msgstr "तैयार फ़्रेम स्क्रीन तक कैसे पहुँचते हैं।"
+
+msgctxt "UI_MENU_PRESENT_MAILBOX"
+msgid "Mailbox"
+msgstr "Mailbox"
+
+msgctxt "UI_MENU_PRESENT_VSYNC"
+msgid "VSync"
+msgstr "VSync"
+
+msgctxt "UI_MENU_PRESENT_IMMEDIATE"
+msgid "Immediate"
+msgstr "तुरंत"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PRESENT_IN_USE"
+msgid "in use: %s"
+msgstr "उपयोग में: %s"
+
+msgctxt "UI_MENU_GPU"
+msgid "Graphics card"
+msgstr "ग्राफ़िक्स कार्ड"
+
+msgctxt "UI_MENU_GPU_DESC"
+msgid "The Vulkan device that draws the game."
+msgstr "वह Vulkan डिवाइस जो गेम बनाता है।"
+
+msgctxt "UI_MENU_GPU_AUTO"
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgctxt "UI_MENU_PERF_OVERLAY"
+msgid "Performance overlay"
+msgstr "परफ़ॉर्मेंस ओवरले"
+
+msgctxt "UI_MENU_PERF_OVERLAY_DESC"
+msgid ""
+"Frame rate in the top right corner. Full adds frame times with a graph, CPU, GPU and memory load, "
+"temperatures and the render thread's waits. F10 cycles the modes."
+msgstr ""
+"ऊपर दाएँ कोने में फ़्रेम रेट। पूरा में ग्राफ़ के साथ फ़्रेम टाइम, CPU, GPU और मेमोरी लोड, तापमान "
+"और रेंडर थ्रेड की प्रतीक्षा जुड़ती है। F10 से मोड बदलते हैं।"
+
+msgctxt "UI_MENU_PERF_OFF"
+msgid "Off"
+msgstr "बंद"
+
+msgctxt "UI_MENU_PERF_FPS"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "UI_MENU_PERF_FULL"
+msgid "Full"
+msgstr "पूरा"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS"
+msgid "%.0f fps"
+msgstr "%.0f fps"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_PERF_LINE_FPS_FG"
+msgid "%.0f/%.0f fps"
+msgstr "%.0f/%.0f fps"
+
+msgctxt "UI_MENU_FPS"
+msgid "Frame rate"
+msgstr "फ़्रेम रेट"
+
+#, fuzzy
+#| msgid ""
+#| "Frames per second the game aims for. Automatic lowers it from 60 to 30, 20 or 15 when frames take "
+#| "too long, so the race always runs at its real speed. At 20 or 15, Frame generation can show the "
+#| "frames in between. 20 and 15 apply only in races: menus, movies and loading screens go at 30 at "
+#| "most, as on the console."
+msgctxt "UI_MENU_FPS_DESC"
+msgid "Frames per second. The race runs at its real speed at both."
+msgstr ""
+"गेम जितने फ़्रेम प्रति सेकंड का लक्ष्य रखता है। फ़्रेम में ज़्यादा समय लगे तो स्वचालित इसे 60 से "
+"घटाकर 30, 20 या 15 कर देता है, ताकि रेस हमेशा असली गति से चले। 20 या 15 पर फ़्रेम जनरेशन बीच के "
+"फ़्रेम दिखा सकता है। 20 और 15 केवल रेस में लागू होते हैं: मेन्यू, मूवी और लोडिंग स्क्रीन कंसोल की "
+"तरह अधिकतम 30 पर चलते हैं।"
+
+msgctxt "UI_MENU_FPS_AUTO"
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgctxt "UI_MENU_LOGIC_HZ"
+msgid "Logic rate"
+msgstr "लॉजिक रेट"
+
+msgctxt "UI_MENU_FRAMEGEN"
+msgid "Frame generation"
+msgstr "फ़्रेम जनरेशन"
+
+msgctxt "UI_MENU_FRAMEGEN_DESC"
+msgid ""
+"Shows frames made between the game's own: 2x turns 30 fps into 60. Automatic makes only as many "
+"as divide your monitor's refresh rate evenly. Adds up to one frame of delay, and fast motion can "
+"smear. Not on the console."
+msgstr ""
+"गेम के अपने फ़्रेम के बीच बनाए फ़्रेम दिखाता है: 2x से 30 fps 60 बन जाता है। स्वचालित सिर्फ़ उतने "
+"बनाता है जो आपके मॉनिटर के रिफ़्रेश रेट को बराबर बाँटें। एक फ़्रेम तक देरी जुड़ती है और तेज़ गति "
+"धुँधली हो सकती है। कंसोल पर नहीं है।"
+
+msgctxt "UI_MENU_FRAMEGEN_UNEVEN"
+msgid ""
+"At the game's frame rate now, this factor does not divide your screen's refresh rate evenly: "
+"motion judders. Automatic avoids it."
+msgstr ""
+"अभी गेम के फ़्रेम रेट पर यह गुणक आपकी स्क्रीन के रिफ़्रेश रेट को बराबर नहीं बाँटता: गति अटकती है। "
+"स्वचालित इससे बचाता है।"
+
+msgctxt "UI_MENU_VRAM_FULL"
+msgid ""
+"Your graphics card's memory is full, so the game slows down. A lower internal resolution needs "
+"less."
+msgstr ""
+"आपके ग्राफ़िक्स कार्ड की मेमोरी भर गई है, इसलिए गेम धीमा हो जाता है। कम इंटरनल रिज़ॉल्यूशन को कम "
+"मेमोरी चाहिए।"
+
+#, fuzzy
+#| msgid "AI upscaling"
+msgctxt "UI_MENU_TEMPORAL"
+msgid "Upscaler"
+msgstr "AI अपस्केलिंग"
+
+msgctxt "UI_MENU_NOT_AVAILABLE"
+msgid "Not available on this PC: the game's own picture stays."
+msgstr "इस PC पर उपलब्ध नहीं: गेम की अपनी तस्वीर रहती है।"
+
+msgctxt "UI_MENU_LIB_FETCHING"
+msgid "Downloading %s from its official source: %d %%"
+msgstr "%s को उसके आधिकारिक स्रोत से डाउनलोड कर रहे हैं: %d %%"
+
+msgctxt "UI_MENU_LIB_FAILED"
+msgid "Could not download %s (%s). Pick it again to try once more."
+msgstr "%s डाउनलोड नहीं हो सका (%s)। दोबारा कोशिश के लिए इसे फिर चुनें।"
+
+msgctxt "UI_MENU_LIB_READY"
+msgid "%s downloaded: it works after a restart."
+msgstr "%s डाउनलोड हो गया: रीस्टार्ट के बाद काम करेगा।"
+
+msgctxt "UI_MENU_FSR4_LINUX_LIBRARY"
+msgid ""
+"AMD publishes no FSR 4 for Linux. A Vulkan build of its library named "
+"amd_fidelityfx_upscaler_vk.so goes in the game folder and is used from the next start; until then "
+"FSR 3.1 runs in its place."
+msgstr ""
+"AMD Linux के लिए FSR 4 जारी नहीं करता। उसकी लाइब्रेरी का Vulkan बिल्ड "
+"amd_fidelityfx_upscaler_vk.so नाम से गेम फ़ोल्डर में रखें, वह अगली शुरुआत से उपयोग होगा; तब तक "
+"उसकी जगह FSR 3.1 चलता है।"
+
+#, fuzzy
+#| msgid ""
+#| "Renders the race at a lower resolution and rebuilds it from several frames: NVIDIA DLSS (RTX "
+#| "GPUs) or AMD FSR 3.1 (any GPU). Sharper and steadier edges than the game's own scaling; the HUD "
+#| "stays sharp."
+msgctxt "UI_MENU_TEMPORAL_DESC"
+msgid ""
+"Rebuilds the picture at the output resolution from several smaller frames, in the place of the "
+"console's own DLSS: AMD FSR 3.1 (any graphics card), AMD FSR 4 (the Radeon cards its library "
+"supports) or NVIDIA DLSS (RTX cards)."
+msgstr ""
+"रेस को कम रिज़ॉल्यूशन पर रेंडर करके कई फ़्रेम से दोबारा बनाता है: NVIDIA DLSS (RTX GPU) या AMD "
+"FSR 3.1 (कोई भी GPU)। गेम की अपनी स्केलिंग से ज़्यादा तेज़ और स्थिर किनारे; HUD तेज़ रहता है।"
+
+#, fuzzy
+#| msgid "Upscaling quality"
+msgctxt "UI_MENU_TEMPORAL_QUALITY"
+msgid "Render resolution"
+msgstr "अपस्केलिंग क्वालिटी"
+
+#, fuzzy
+#| msgid ""
+#| "The share of the screen's resolution the race renders at: Native (DLAA) 100 %, Quality 67 %, "
+#| "Balanced 58 %, Performance 50 %, Ultra performance 33 %. Applies at the next start."
+msgctxt "UI_MENU_TEMPORAL_QUALITY_DESC"
+msgid ""
+"The size the 3D picture is drawn at before the upscaler. Native draws every pixel and looks best; "
+"the others are faster."
+msgstr ""
+"स्क्रीन के रिज़ॉल्यूशन का वह हिस्सा जिस पर रेस रेंडर होती है: Native (DLAA) 100 %, Quality 67 %, "
+"Balanced 58 %, Performance 50 %, Ultra performance 33 %। अगली शुरुआत पर लागू होता है।"
+
+msgctxt "UI_MENU_TQ_NATIVE"
+msgid "Native (DLAA)"
+msgstr "Native (DLAA)"
+
+msgctxt "UI_MENU_TQ_QUALITY"
+msgid "Quality"
+msgstr "Quality"
+
+msgctxt "UI_MENU_TQ_BALANCED"
+msgid "Balanced"
+msgstr "Balanced"
+
+msgctxt "UI_MENU_TQ_PERFORMANCE"
+msgid "Performance"
+msgstr "Performance"
+
+msgctxt "UI_MENU_TQ_ULTRA"
+msgid "Ultra performance"
+msgstr "Ultra performance"
+
+msgctxt "UI_MENU_TQ_NATIVE_AA"
+msgid "Native AA"
+msgstr "नेटिव AA"
+
+msgctxt "UI_MENU_DLSS_PRESET"
+msgid "DLSS model"
+msgstr "DLSS मॉडल"
+
+msgctxt "UI_MENU_DLSS_PRESET_DESC"
+msgid ""
+"NVIDIA's model DLSS uses: the default of the DLSS version next to the game, or presets J, K, L, M."
+msgstr ""
+"DLSS जो NVIDIA मॉडल इस्तेमाल करता है: गेम के पास वाले DLSS संस्करण का डिफ़ॉल्ट, या प्रीसेट J, K, "
+"L, M।"
+
+msgctxt "UI_MENU_DLSS_PRESET_DEFAULT"
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+msgctxt "UI_MENU_CAS"
+msgid "CAS sharpening"
+msgstr "CAS शार्पनिंग"
+
+msgctxt "UI_MENU_CAS_DESC"
+msgid ""
+"AMD's contrast adaptive sharpening of the race after DLSS or FSR 3.1, before the HUD is drawn. "
+"Needs AI upscaling on."
+msgstr ""
+"DLSS या FSR 3.1 के बाद, HUD बनने से पहले, रेस की AMD की कंट्रास्ट अडैप्टिव शार्पनिंग। AI "
+"अपस्केलिंग चालू होनी चाहिए।"
+
+msgctxt "UI_MENU_CAS_SHARPNESS"
+msgid "CAS strength"
+msgstr "CAS की ताकत"
+
+msgctxt "UI_MENU_CAS_SHARPNESS_DESC"
+msgid "How strongly CAS sharpens: 0 is the lightest touch, 100 the strongest."
+msgstr "CAS कितना तेज़ करता है: 0 सबसे हल्का, 100 सबसे तेज़।"
+
+msgctxt "UI_MENU_UPSCALER"
+msgid "Scaling to the window"
+msgstr "विंडो में स्केलिंग"
+
+msgctxt "UI_MENU_UPSCALER_DESC"
+msgid ""
+"How the picture is scaled when the window is larger than the game resolution. FSR keeps edges and "
+"detail sharper than bilinear."
+msgstr ""
+"विंडो गेम रिज़ॉल्यूशन से बड़ी होने पर तस्वीर कैसे स्केल हो। FSR किनारे और डिटेल बाइलीनियर से "
+"ज़्यादा तेज़ रखता है।"
+
+msgctxt "UI_MENU_UPSCALER_FSR"
+msgid "AMD FSR 1"
+msgstr "AMD FSR 1"
+
+msgctxt "UI_MENU_UPSCALER_BILINEAR"
+msgid "Bilinear"
+msgstr "बाइलीनियर"
+
+msgctxt "UI_MENU_PICTURE_FIT"
+msgid "Picture shape"
+msgstr "तस्वीर का आकार"
+
+msgctxt "UI_MENU_PICTURE_FIT_DESC"
+msgid ""
+"When the window's shape differs from the game resolution's (a 16:9 game on the Steam Deck's 16:10 "
+"screen), keep the picture's proportions with black bars, or stretch it over the whole window."
+msgstr ""
+"विंडो का आकार गेम रिज़ॉल्यूशन से अलग हो (Steam Deck की 16:10 स्क्रीन पर 16:9 गेम) तो काली "
+"पट्टियों के साथ अनुपात बनाए रखें, या पूरी विंडो में खींचें।"
+
+msgctxt "UI_MENU_PICTURE_FIT_KEEP"
+msgid "Keep (bars)"
+msgstr "बनाए रखें (पट्टियाँ)"
+
+msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
+msgid "Stretch"
+msgstr "खींचें"
+
+msgctxt "UI_MENU_SHARPNESS"
+msgid "FSR sharpness"
+msgstr "FSR शार्पनेस"
+
+msgctxt "UI_MENU_SHARPNESS_DESC"
+msgid "Sharpening after FSR scaling; 0 turns it off."
+msgstr "FSR स्केलिंग के बाद शार्पनिंग; 0 इसे बंद करता है।"
+
+#. Group heading on the Graphics tab: internal resolution and upscaling.
+msgctxt "UI_MENU_GROUP_RESOLUTION"
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+#. Group heading on the Graphics tab: frame rate, frame generation, overlay.
+msgctxt "UI_MENU_GROUP_PERFORMANCE"
+msgid "Performance"
+msgstr "परफ़ॉर्मेंस"
+
+msgctxt "UI_MENU_VOLUME"
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+msgctxt "UI_MENU_VOLUME_DESC"
+msgid "Master volume of the game."
+msgstr "गेम का मास्टर वॉल्यूम।"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE"
+msgid "Mute in background"
+msgstr "बैकग्राउंड में म्यूट"
+
+msgctxt "UI_MENU_BACKGROUND_MUTE_DESC"
+msgid "No sound while the game window is not in front."
+msgstr "गेम विंडो आगे न होने पर आवाज़ नहीं।"
+
+msgctxt "UI_MENU_MUTE"
+msgid "Mute"
+msgstr "म्यूट"
+
+msgctxt "UI_MENU_MUTE_DESC"
+msgid ""
+"No sound. The Mute Toggle key (\\ by default, in the Controls tab) turns it on and off at any "
+"time."
+msgstr ""
+"आवाज़ नहीं। म्यूट टॉगल कुंजी (डिफ़ॉल्ट रूप से \\, कंट्रोल टैब में) इसे कभी भी चालू-बंद करती है।"
+
+msgctxt "UI_MENU_PAD_LAYOUT"
+msgid "Button layout"
+msgstr "बटन लेआउट"
+
+msgctxt "UI_MENU_PAD_LAYOUT_DESC"
+msgid ""
+"Which button is A. Nintendo: the right one, as on a Switch. Xbox: the bottom one, as labelled on "
+"an Xbox controller (cross on a PlayStation controller). Automatic picks Nintendo for controllers "
+"with Nintendo labels and Xbox for the others."
+msgstr ""
+"कौन सा बटन A है। Nintendo: दाहिना, जैसे Switch पर। Xbox: नीचे वाला, जैसे Xbox कंट्रोलर पर लिखा है "
+"(PlayStation कंट्रोलर पर क्रॉस)। स्वचालित Nintendo लेबल वाले कंट्रोलर के लिए Nintendo और बाकियों "
+"के लिए Xbox चुनता है।"
+
+msgctxt "UI_MENU_PAD_LAYOUT_AUTO"
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgctxt "UI_MENU_PAD_LAYOUT_NINTENDO"
+msgid "Nintendo (A right)"
+msgstr "Nintendo (A दाएँ)"
+
+msgctxt "UI_MENU_PAD_LAYOUT_XBOX"
+msgid "Xbox (A bottom)"
+msgstr "Xbox (A नीचे)"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_LAYOUT_IN_USE"
+msgid "in use: %s"
+msgstr "उपयोग में: %s"
+
+msgctxt "UI_MENU_STICK_DEADZONE"
+msgid "Stick dead zone"
+msgstr "स्टिक डेड ज़ोन"
+
+#, fuzzy
+#| msgid ""
+#| "How far a stick must tilt before it counts. Raise it if the kart drifts with the stick at rest."
+msgctxt "UI_MENU_STICK_DEADZONE_DESC"
+msgid ""
+"How far a stick must tilt before it counts. Raise it if the ship steers with the stick at rest."
+msgstr "स्टिक को गिने जाने से पहले कितना झुकना होता है। स्टिक छोड़ने पर कार्ट खिसके तो इसे बढ़ाएँ।"
+
+msgctxt "UI_MENU_MENU_SHORTCUT"
+msgid "Menu shortcut"
+msgstr "मेन्यू शॉर्टकट"
+
+#, fuzzy
+#| msgid ""
+#| "Choose which controller input opens this menu (Start + Select or the Guide button). Keyboard "
+#| "defaults to F1 or Esc."
+msgctxt "UI_MENU_MENU_SHORTCUT_DESC"
+msgid ""
+"What opens this menu on a controller: both sticks pressed in, Start and Select together, or the "
+"Guide button. On a keyboard it is F1 or Esc."
+msgstr ""
+"चुनें कि कंट्रोलर का कौन सा इनपुट यह मेन्यू खोले (Start + Select या Guide बटन)। कीबोर्ड पर "
+"डिफ़ॉल्ट F1 या Esc है।"
+
+msgctxt "UI_MENU_SHORTCUT_STICKS"
+msgid "Both sticks (L3 + R3)"
+msgstr ""
+
+msgctxt "UI_MENU_SHORTCUT_MINUS_PLUS"
+msgid "Start + Select"
+msgstr "Start + Select"
+
+msgctxt "UI_MENU_SHORTCUT_GUIDE"
+msgid "Guide button"
+msgstr "Guide बटन"
+
+msgctxt "UI_MENU_SHORTCUT_STEAM_NOTE"
+msgid ""
+"Note: If using the Guide button, turn off 'Guide button focuses Steam' in Steam (Settings -> "
+"Controller -> Advanced Settings).\n\nOn Windows, also turn off 'Allow your controller to open "
+"Game Bar' (Settings -> Gaming -> Game Bar)."
+msgstr ""
+"ध्यान दें: Guide बटन इस्तेमाल करें तो Steam में 'Guide button focuses Steam' बंद करें (Settings "
+"-> Controller -> Advanced Settings)।\n\nWindows पर 'Allow your controller to open Game Bar' भी "
+"बंद करें (Settings -> Gaming -> Game Bar)।"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD"
+msgid "Touchpad opens the menu"
+msgstr "टचपैड मेनू खोलता है"
+
+msgctxt "UI_MENU_MENU_TOUCHPAD_DESC"
+msgid ""
+"On: pressing the touchpad of a DualShock 4 or DualSense opens or closes this menu. Off: the "
+"touchpad does nothing."
+msgstr ""
+"चालू: DualShock 4 या DualSense का टचपैड दबाने से यह मेनू खुलता या बंद होता है। बंद: टचपैड कुछ "
+"नहीं करता।"
+
+msgctxt "UI_BINDS_HELP"
+msgid ""
+"Select a cell and press A or Enter, then the key, mouse button or controller button. Delete or X "
+"clears a cell. A key in use moves here; a controller button swaps with the one it replaces."
+msgstr ""
+"कोई सेल चुनकर A या Enter दबाएँ, फिर कुंजी, माउस बटन या कंट्रोलर बटन। Delete या X सेल खाली करता "
+"है। इस्तेमाल में कुंजी यहाँ आ जाती है; कंट्रोलर बटन उस बटन से अदला-बदली करता है जिसकी जगह लेता है।"
+
+msgctxt "UI_BINDS_COL_KEY1"
+msgid "Key 1"
+msgstr "कुंजी 1"
+
+msgctxt "UI_BINDS_COL_KEY2"
+msgid "Key 2"
+msgstr "कुंजी 2"
+
+msgctxt "UI_BINDS_COL_PAD"
+msgid "Controller"
+msgstr "कंट्रोलर"
+
+msgctxt "UI_BINDS_GROUP_BUTTONS"
+msgid "Buttons"
+msgstr "बटन"
+
+msgctxt "UI_BINDS_GROUP_MOVE"
+msgid "Movement"
+msgstr "गति"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_KEY"
+msgid "Press a key or mouse button for %s"
+msgstr "%s के लिए कोई कुंजी या माउस बटन दबाएँ"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_PRESS_PAD"
+msgid "Press a controller button for %s"
+msgstr "%s के लिए कोई कंट्रोलर बटन दबाएँ"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_CANCEL_HINT"
+msgid "Esc cancels, or wait %d s"
+msgstr "Esc से रद्द करें, या %d सेकंड रुकें"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_TAKEN"
+msgid "%s was taken from %s"
+msgstr "%s को %s से लिया गया"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_BINDS_SWAPPED"
+msgid "%s swapped with %s"
+msgstr "%s की %s से अदला-बदली हुई"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_PADS_MISSING"
+msgid ""
+"%d players need a controller each: %d connected. The keyboard only counts for player 1: to play "
+"with it and one controller, turn on Keyboard + one controller (F1, Controls)."
+msgstr ""
+"%d खिलाड़ियों को एक-एक कंट्रोलर चाहिए: %d जुड़े हैं। कीबोर्ड केवल खिलाड़ी 1 के लिए गिना जाता है: "
+"इससे और एक कंट्रोलर से खेलने के लिए कीबोर्ड + एक कंट्रोलर चालू करें (F1, कंट्रोल)।"
+
+msgctxt "UI_MENU_PADS"
+msgid "Controllers"
+msgstr "कंट्रोलर"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_PAD_PLAYER"
+msgid "Player %d: %s"
+msgstr "खिलाड़ी %d: %s"
+
+msgctxt "UI_MENU_PAD_BATTERY_DESC"
+msgid ""
+"The battery of each player's controller, as the controller reports it. Some controllers report "
+"none. A Switch 2 controller over Bluetooth reports a voltage and an Xbox controller on Linux's "
+"xone driver a level, each shown as high, medium or low."
+msgstr ""
+"हर खिलाड़ी के कंट्रोलर की बैटरी, जैसा कंट्रोलर बताता है। कुछ कंट्रोलर कुछ नहीं बताते। Bluetooth "
+"पर Switch 2 कंट्रोलर वोल्टेज बताता है और Linux के xone ड्राइवर पर Xbox कंट्रोलर स्तर, जो ऊँचा, "
+"मध्यम या कम दिखता है।"
+
+msgctxt "UI_MENU_PADS_NONE"
+msgid "No controller connected"
+msgstr "कोई कंट्रोलर जुड़ा नहीं है"
+
+msgctxt "UI_MENU_PAD_MOVE_DESC"
+msgid ""
+"Press it to trade places with the player before: this controller becomes theirs and theirs "
+"becomes this one's. Player 1's controller moves the menu. The order lasts until the game closes. "
+"On the right, the battery the controller reports, if any."
+msgstr ""
+"पिछले खिलाड़ी से जगह बदलने के लिए दबाएँ: यह कंट्रोलर उनका हो जाता है और उनका इसका। खिलाड़ी 1 का "
+"कंट्रोलर मेन्यू चलाता है। क्रम गेम बंद होने तक रहता है। दाईं ओर, कंट्रोलर जो बैटरी बताता है, अगर "
+"बताता हो।"
+
+msgctxt "UI_POWER_LOW"
+msgid "Low"
+msgstr "कम"
+
+msgctxt "UI_POWER_MEDIUM"
+msgid "Medium"
+msgstr "मध्यम"
+
+msgctxt "UI_POWER_HIGH"
+msgid "High"
+msgstr "ऊँचा"
+
+msgctxt "UI_POWER_CHARGING"
+msgid "Charging"
+msgstr "चार्ज हो रहा है"
+
+msgctxt "UI_POWER_CHARGED"
+msgid "Charged"
+msgstr "चार्ज हो गया"
+
+msgctxt "UI_POWER_WIRED"
+msgid "Wired"
+msgstr "वायर्ड"
+
+msgctxt "UI_POWER_UNKNOWN"
+msgid "Battery not reported"
+msgstr "बैटरी की जानकारी नहीं"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_NOTICE_BATTERY_LOW"
+msgid "Player %d's controller is running out of battery (%s)"
+msgstr "खिलाड़ी %d के कंट्रोलर की बैटरी ख़त्म होने वाली है (%s)"
+
+msgctxt "UI_BINDS_RESET"
+msgid "Reset all buttons"
+msgstr "सभी बटन रीसेट करें"
+
+msgctxt "UI_BINDS_RESET_DESC"
+msgid ""
+"Back to the default keys and controller buttons. The button layout above applies again: remapped "
+"controller buttons stay where you put them until this reset."
+msgstr ""
+"डिफ़ॉल्ट कुंजियों और कंट्रोलर बटन पर वापस। ऊपर का बटन लेआउट फिर लागू होता है: रीमैप किए कंट्रोलर "
+"बटन इस रीसेट तक वहीं रहते हैं जहाँ आपने रखे।"
+
+msgctxt "UI_BIND_A"
+msgid "A"
+msgstr "A"
+
+msgctxt "UI_BIND_B"
+msgid "B"
+msgstr "B"
+
+msgctxt "UI_BIND_X"
+msgid "X"
+msgstr "X"
+
+msgctxt "UI_BIND_Y"
+msgid "Y"
+msgstr "Y"
+
+msgctxt "UI_BIND_LCLICK"
+msgid "Left stick click"
+msgstr "बायाँ स्टिक क्लिक"
+
+msgctxt "UI_BIND_RCLICK"
+msgid "Right stick click"
+msgstr "दायाँ स्टिक क्लिक"
+
+msgctxt "UI_BIND_L"
+msgid "L"
+msgstr "L"
+
+msgctxt "UI_BIND_R"
+msgid "R"
+msgstr "R"
+
+msgctxt "UI_BIND_ZL"
+msgid "ZL"
+msgstr "ZL"
+
+msgctxt "UI_BIND_ZR"
+msgid "ZR"
+msgstr "ZR"
+
+msgctxt "UI_BIND_PLUS"
+msgid "Plus"
+msgstr "प्लस"
+
+msgctxt "UI_BIND_MINUS"
+msgid "Minus"
+msgstr "माइनस"
+
+msgctxt "UI_BIND_LEFT"
+msgid "D-pad left"
+msgstr "D-पैड बायाँ"
+
+msgctxt "UI_BIND_UP"
+msgid "D-pad up"
+msgstr "D-पैड ऊपर"
+
+msgctxt "UI_BIND_RIGHT"
+msgid "D-pad right"
+msgstr "D-पैड दायाँ"
+
+msgctxt "UI_BIND_DOWN"
+msgid "D-pad down"
+msgstr "D-पैड नीचे"
+
+msgctxt "UI_BIND_LSTICK_LEFT"
+msgid "Steer left"
+msgstr "बाएँ मुड़ें"
+
+msgctxt "UI_BIND_LSTICK_UP"
+msgid "Stick up"
+msgstr "स्टिक ऊपर"
+
+msgctxt "UI_BIND_LSTICK_RIGHT"
+msgid "Steer right"
+msgstr "दाएँ मुड़ें"
+
+msgctxt "UI_BIND_LSTICK_DOWN"
+msgid "Stick down"
+msgstr "स्टिक नीचे"
+
+msgctxt "UI_BIND_RSTICK_LEFT"
+msgid "Camera left"
+msgstr "कैमरा बाएँ"
+
+msgctxt "UI_BIND_RSTICK_UP"
+msgid "Camera up"
+msgstr "कैमरा ऊपर"
+
+msgctxt "UI_BIND_RSTICK_RIGHT"
+msgid "Camera right"
+msgstr "कैमरा दाएँ"
+
+msgctxt "UI_BIND_RSTICK_DOWN"
+msgid "Camera down"
+msgstr "कैमरा नीचे"
+
+msgctxt "UI_BIND_MUTE"
+msgid "Mute Toggle"
+msgstr "म्यूट टॉगल"
+
+msgctxt "UI_BIND_SHAKE"
+msgid "Shake Controller"
+msgstr "कंट्रोलर हिलाएँ"
+
+msgctxt "UI_BIND_DESC_A"
+msgid "Accelerate; confirm in menus."
+msgstr "तेज़ करें; मेन्यू में पुष्टि।"
+
+#, fuzzy
+#| msgid "Brake, reverse; back in menus."
+msgctxt "UI_BIND_DESC_B"
+msgid "Back in menus."
+msgstr "ब्रेक, रिवर्स; मेन्यू में वापस।"
+
+#, fuzzy
+#| msgid "Rear view."
+msgctxt "UI_BIND_DESC_X"
+msgid "Switch phase (blue or orange)."
+msgstr "पीछे का दृश्य।"
+
+#, fuzzy
+#| msgid "World map (free roam)."
+msgctxt "UI_BIND_DESC_Y"
+msgid "Not used in a race."
+msgstr "वर्ल्ड मैप (फ़्री रोम)।"
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_LCLICK"
+msgid "With the right stick click: opens this menu."
+msgstr "गेम की कंट्रोल सूची में कोई क्रिया नहीं।"
+
+#, fuzzy
+#| msgid "No action in the game's control list."
+msgctxt "UI_BIND_DESC_RCLICK"
+msgid "With the left stick click: opens this menu."
+msgstr "गेम की कंट्रोल सूची में कोई क्रिया नहीं।"
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_L"
+msgid "Jump."
+msgstr "आइटम इस्तेमाल करें।"
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_R"
+msgid "Boost."
+msgstr "हॉप, ड्रिफ़्ट, चार्ज जंप, ट्रिक।"
+
+#, fuzzy
+#| msgid "Use an item."
+msgctxt "UI_BIND_DESC_ZL"
+msgid "Lean left."
+msgstr "आइटम इस्तेमाल करें।"
+
+#, fuzzy
+#| msgid "Hop, drift, charge jump, trick."
+msgctxt "UI_BIND_DESC_ZR"
+msgid "Lean right."
+msgstr "हॉप, ड्रिफ़्ट, चार्ज जंप, ट्रिक।"
+
+#, fuzzy
+#| msgid "Pause, settings."
+msgctxt "UI_BIND_DESC_PLUS"
+msgid "Pause."
+msgstr "पॉज़, सेटिंग्स।"
+
+#, fuzzy
+#| msgid "Photo mode."
+msgctxt "UI_BIND_DESC_MINUS"
+msgid "Not used in a race."
+msgstr "फ़ोटो मोड।"
+
+#, fuzzy
+#| msgid "Down rewinds; all four move in menus."
+msgctxt "UI_BIND_DESC_DPAD"
+msgid "Change the view in a race; move in menus."
+msgstr "नीचे रिवाइंड करता है; मेन्यू में चारों चलते हैं।"
+
+msgctxt "UI_BIND_DESC_MOVE"
+msgid "Steers like the left stick. The controller's left stick always works too."
+msgstr "बाएँ स्टिक की तरह मोड़ता है। कंट्रोलर का बायाँ स्टिक भी हमेशा काम करता है।"
+
+msgctxt "UI_BIND_DESC_CAMERA"
+msgid ""
+"Turns the camera like the right stick. The mouse and the controller's right stick always work too."
+msgstr "दाएँ स्टिक की तरह कैमरा घुमाता है। माउस और कंट्रोलर का दायाँ स्टिक भी हमेशा काम करते हैं।"
+
+#, fuzzy
+#| msgid ""
+#| "Turns the sound on and off at any time, as the Sound tab's Mute. A key or a controller button, "
+#| "which then no longer reaches the game; the mouse buttons and F2 to F5 cannot be used."
+msgctxt "UI_BIND_DESC_MUTE"
+msgid ""
+"Turns the sound on and off at any time, as the Sound tab's Mute. The key or button then no longer "
+"reaches the game; the mouse buttons cannot be used."
+msgstr ""
+"आवाज़ कभी भी चालू-बंद करता है, जैसे साउंड टैब का म्यूट। एक कुंजी या कंट्रोलर बटन, जो फिर गेम तक "
+"नहीं पहुँचता; माउस बटन और F2 से F5 इस्तेमाल नहीं हो सकते।"
+
+msgctxt "UI_BIND_DESC_SHAKE"
+msgid ""
+"While held, the game reads your controller as being shaken, for controllers without motion "
+"sensors. Controllers with them (DualSense, DualShock 4, Switch controllers) can also just be "
+"shaken. A key, a mouse button or a controller button, which then no longer reaches the game; F2 "
+"to F5 cannot be used."
+msgstr ""
+"दबाए रखने पर गेम आपके कंट्रोलर को हिलाया जा रहा मानता है, उन कंट्रोलरों के लिए जिनमें मोशन सेंसर "
+"नहीं हैं। जिनमें सेंसर हैं (DualSense, DualShock 4, Switch कंट्रोलर) उन्हें सीधे हिलाया भी जा "
+"सकता है। कोई कुंजी, माउस बटन या कंट्रोलर बटन, जो फिर गेम तक नहीं पहुँचता; F2 से F5 इस्तेमाल नहीं "
+"हो सकते।"
+
+msgctxt "UI_KEY_SPACE"
+msgid "Space"
+msgstr "Space"
+
+msgctxt "UI_KEY_TAB"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "UI_KEY_LSHIFT"
+msgid "Left Shift"
+msgstr "Left Shift"
+
+msgctxt "UI_KEY_LCTRL"
+msgid "Left Ctrl"
+msgstr "Left Ctrl"
+
+msgctxt "UI_KEY_UP"
+msgid "Up arrow"
+msgstr "ऊपर तीर"
+
+msgctxt "UI_KEY_DOWN"
+msgid "Down arrow"
+msgstr "नीचे तीर"
+
+msgctxt "UI_KEY_LEFT"
+msgid "Left arrow"
+msgstr "बायाँ तीर"
+
+msgctxt "UI_KEY_RIGHT"
+msgid "Right arrow"
+msgstr "दायाँ तीर"
+
+msgctxt "UI_KEY_MOUSE_L"
+msgid "Left mouse"
+msgstr "बायाँ माउस"
+
+msgctxt "UI_KEY_MOUSE_R"
+msgid "Right mouse"
+msgstr "दायाँ माउस"
+
+msgctxt "UI_KEY_MOUSE_M"
+msgid "Middle mouse"
+msgstr "बीच का माउस"
+
+msgctxt "UI_KEY_MOUSE_X1"
+msgid "Mouse 4"
+msgstr "माउस 4"
+
+msgctxt "UI_KEY_MOUSE_X2"
+msgid "Mouse 5"
+msgstr "माउस 5"
+
+msgctxt "UI_KEY_ENTER"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "UI_KEY_BACKSPACE"
+msgid "Backspace"
+msgstr "Backspace"
+
+msgctxt "UI_KEY_RSHIFT"
+msgid "Right Shift"
+msgstr "Right Shift"
+
+msgctxt "UI_KEY_RCTRL"
+msgid "Right Ctrl"
+msgstr "Right Ctrl"
+
+msgctxt "UI_KEY_LALT"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "UI_KEY_CAPSLOCK"
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgctxt "UI_KEY_INSERT"
+msgid "Insert"
+msgstr "Insert"
+
+msgctxt "UI_KEY_DELETE"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "UI_KEY_HOME"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "UI_KEY_END"
+msgid "End"
+msgstr "End"
+
+msgctxt "UI_KEY_PAGEUP"
+msgid "Page Up"
+msgstr "Page Up"
+
+msgctxt "UI_KEY_PAGEDOWN"
+msgid "Page Down"
+msgstr "Page Down"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_KEY_NUM_FMT"
+msgid "Num %s"
+msgstr "Num %s"
+
+msgctxt "UI_PAD_SOUTH"
+msgid "Bottom button"
+msgstr "नीचे का बटन"
+
+msgctxt "UI_PAD_EAST"
+msgid "Right button"
+msgstr "दायाँ बटन"
+
+msgctxt "UI_PAD_WEST"
+msgid "Left button"
+msgstr "बायाँ बटन"
+
+msgctxt "UI_PAD_NORTH"
+msgid "Top button"
+msgstr "ऊपर का बटन"
+
+msgctxt "UI_PAD_LSTICK"
+msgid "Left stick"
+msgstr "बायाँ स्टिक"
+
+msgctxt "UI_PAD_RSTICK"
+msgid "Right stick"
+msgstr "दायाँ स्टिक"
+
+msgctxt "UI_PAD_L"
+msgid "Left bumper"
+msgstr "बायाँ बम्पर"
+
+msgctxt "UI_PAD_R"
+msgid "Right bumper"
+msgstr "दायाँ बम्पर"
+
+msgctxt "UI_PAD_START"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "UI_PAD_BACK"
+msgid "Back"
+msgstr "Back"
+
+msgctxt "UI_PAD_DPAD_LEFT"
+msgid "D-pad left"
+msgstr "D-पैड बायाँ"
+
+msgctxt "UI_PAD_DPAD_UP"
+msgid "D-pad up"
+msgstr "D-पैड ऊपर"
+
+msgctxt "UI_PAD_DPAD_RIGHT"
+msgid "D-pad right"
+msgstr "D-पैड दायाँ"
+
+msgctxt "UI_PAD_DPAD_DOWN"
+msgid "D-pad down"
+msgstr "D-पैड नीचे"
+
+msgctxt "UI_PAD_ZL"
+msgid "Left trigger"
+msgstr "बायाँ ट्रिगर"
+
+msgctxt "UI_PAD_ZR"
+msgid "Right trigger"
+msgstr "दायाँ ट्रिगर"
+
+msgctxt "UI_PAD_CROSS"
+msgid "Cross"
+msgstr "क्रॉस"
+
+msgctxt "UI_PAD_CIRCLE"
+msgid "Circle"
+msgstr "सर्कल"
+
+msgctxt "UI_PAD_SQUARE"
+msgid "Square"
+msgstr "स्क्वेयर"
+
+msgctxt "UI_PAD_TRIANGLE"
+msgid "Triangle"
+msgstr "ट्रायंगल"
+
+msgctxt "UI_MENU_MENU_LANG"
+msgid "Menu language"
+msgstr "मेन्यू भाषा"
+
+msgctxt "UI_MENU_MENU_LANG_DESC"
+msgid "Language of this menu and the overlay."
+msgstr "इस मेन्यू और ओवरले की भाषा।"
+
+msgctxt "UI_MENU_MENU_LANG_AUTO"
+msgid "Automatic (from the system)"
+msgstr "स्वचालित (सिस्टम से)"
+
+msgctxt "UI_MENU_OPEN_LOG"
+msgid "Open log folder"
+msgstr "लॉग फ़ोल्डर खोलें"
+
+msgctxt "UI_MENU_OPEN_LOG_DESC"
+msgid "Shows the folder with the log files."
+msgstr "लॉग फ़ाइलों वाला फ़ोल्डर दिखाता है।"
+
+msgctxt "UI_MENU_COPY_INFO"
+msgid "Copy system info"
+msgstr "सिस्टम जानकारी कॉपी करें"
+
+msgctxt "UI_MENU_COPY_INFO_DESC"
+msgid "Copies GPU, driver, CPU, RAM and changed settings to the clipboard."
+msgstr "GPU, ड्राइवर, CPU, RAM और बदली गई सेटिंग्स क्लिपबोर्ड पर कॉपी करता है।"
+
+msgctxt "UI_MENU_COPY_INFO_DONE"
+msgid "Copied"
+msgstr "कॉपी हो गया"
+
+msgctxt "UI_MENU_ACTION_FAILED"
+msgid "did not work"
+msgstr "काम नहीं किया"
+
+msgctxt "UI_MENU_RESET"
+msgid "Reset all settings to defaults"
+msgstr "सभी सेटिंग्स डिफ़ॉल्ट पर रीसेट करें"
+
+msgctxt "UI_MENU_RESET_DESC"
+msgid "Applies to every tab."
+msgstr "हर टैब पर लागू होता है।"
+
+msgctxt "UI_MENU_RESET_CONFIRM"
+msgid "Reset every setting to its default?"
+msgstr "हर सेटिंग डिफ़ॉल्ट पर रीसेट करें?"
+
+msgctxt "UI_MENU_RESET_YES"
+msgid "Reset"
+msgstr "रीसेट"
+
+msgctxt "UI_MENU_RESET_NO"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FPS"
+msgid "%.0f FPS"
+msgstr "%.0f FPS"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FRAME_MS"
+msgid "%.1f ms"
+msgstr "%.1f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_PCT"
+msgid "game %.0f%%"
+msgstr "गेम %.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_MAX_MS"
+msgid "max %.1f ms"
+msgstr "अधिकतम %.1f ms"
+
+msgctxt "UI_MENU_OV_GPU"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "UI_MENU_OV_CPU"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "UI_MENU_OV_RAM"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "UI_MENU_OV_VRAM"
+msgid "VRAM"
+msgstr "VRAM"
+
+msgctxt "UI_MENU_OV_NONE"
+msgid "-"
+msgstr "-"
+
+msgctxt "UI_MENU_OV_REPLAY"
+msgid "GPU frame prep"
+msgstr "GPU फ़्रेम तैयारी"
+
+msgctxt "UI_MENU_OV_GPU_TIME"
+msgid "GPU busy per frame"
+msgstr "प्रति फ़्रेम GPU व्यस्त"
+
+msgctxt "UI_MENU_OV_PIPE_WAIT"
+msgid "Pipeline waits"
+msgstr "पाइपलाइन प्रतीक्षा"
+
+msgctxt "UI_MENU_OV_TEX_UPLOADS"
+msgid "Texture uploads"
+msgstr "टेक्सचर अपलोड"
+
+msgctxt "UI_MENU_OV_MAIN_CPU"
+msgid "Game main thread CPU"
+msgstr "गेम मुख्य थ्रेड CPU"
+
+msgctxt "UI_MENU_OV_RENDER_CPU"
+msgid "Render thread CPU"
+msgstr "रेंडर थ्रेड CPU"
+
+msgctxt "UI_MENU_OV_SLOW"
+msgid "Frames over 33 ms"
+msgstr "33 ms से लंबे फ़्रेम"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_MIN"
+msgid "%.0f last minute"
+msgstr "%.0f पिछले मिनट में"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_PCT"
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_TEMP"
+msgid "%.0f °C"
+msgstr "%.0f °C"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_POWER"
+msgid "%.0f W"
+msgstr "%.0f W"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MHZ"
+msgid "%.0f MHz"
+msgstr "%.0f MHz"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB"
+msgid "%.1f GB"
+msgstr "%.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_GB_OF"
+msgid "/ %.1f GB"
+msgstr "/ %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_GAME_GB"
+msgid "game %.1f GB"
+msgstr "गेम %.1f GB"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_MS"
+msgid "%.2f ms"
+msgstr "%.2f ms"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_PER_FRAME"
+msgid "%.1f per frame"
+msgstr "%.1f प्रति फ़्रेम"
+
+msgctxt "UI_MENU_OV_WINDOW"
+msgid "Window"
+msgstr "विंडो"
+
+msgctxt "UI_MENU_OV_OUTPUT"
+msgid "Game image"
+msgstr "गेम की तस्वीर"
+
+msgctxt "UI_MENU_OV_INTERNAL"
+msgid "Internal resolution"
+msgstr "इंटरनल रिज़ॉल्यूशन"
+
+msgctxt "UI_MENU_OV_SCALING"
+msgid "Scaling"
+msgstr "स्केलिंग"
+
+msgctxt "UI_MENU_OV_PRESENT"
+msgid "Presentation"
+msgstr "प्रस्तुति"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_SIZE"
+msgid "%ux%u"
+msgstr "%ux%u"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_MENU_OV_FMT_FSR"
+msgid "AMD FSR 1, sharpness %d%%"
+msgstr "AMD FSR 1, शार्पनेस %d%%"
+
+msgctxt "UI_MENU_OV_SCALE_NONE"
+msgid "none (1:1)"
+msgstr "कोई नहीं (1:1)"
+
+msgctxt "UI_MENU_OV_SCALE_BILINEAR"
+msgid "bilinear"
+msgstr "बाइलीनियर"
+
+msgctxt "UI_MENU_OV_UPSCALER"
+msgid "AI upscaling"
+msgstr "AI अपस्केलिंग"
+
+msgctxt "UI_MENU_OV_FMT_UPSCALE"
+msgid "%s %ux%u -> %ux%u"
+msgstr "%s %ux%u -> %ux%u"
+
+msgctxt "UI_MENU_OV_FMT_3D_PCT"
+msgid "3D %.0f%%"
+msgstr "3D %.0f%%"
+
+msgctxt "UI_MENU_OV_DEFAULT"
+msgid "default"
+msgstr "डिफ़ॉल्ट"
+
+msgctxt "UI_MENU_OV_REQUESTED"
+msgid "requested"
+msgstr "अनुरोधित"
+
+#, fuzzy
+#| msgid "Static recompilation for PC"
+msgctxt "UI_LAUNCH_SUBTITLE"
+msgid "Native PC build by static recompilation"
+msgstr "PC के लिए स्टैटिक रीकम्पाइलेशन"
+
+msgctxt "UI_LAUNCH_PLAY"
+msgid "Play"
+msgstr "खेलें"
+
+msgctxt "UI_LAUNCH_NO_TOOLS"
+msgid "The setup tools are missing: the setup/ folder that comes with the program."
+msgstr "सेटअप टूल गायब हैं: प्रोग्राम के साथ आने वाला setup/ फ़ोल्डर।"
+
+#, fuzzy
+#| msgid "Your copy"
+msgctxt "UI_LAUNCH_SOURCE"
+msgid "Your copy of the game"
+msgstr "आपकी कॉपी"
+
+msgctxt "UI_LAUNCH_PICK"
+msgid "Choose folder"
+msgstr "फ़ोल्डर चुनें"
+
+msgctxt "UI_LAUNCH_CANCEL"
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SETUP_FAILED"
+msgid "Set up failed: %s"
+msgstr "सेटअप विफल: %s"
+
+#. No %s: the detail is not shown.
+msgctxt "UI_SETUP_ERR_SOURCE"
+msgid "there is no earlier setup in this folder: choose the folder of your copy"
+msgstr "इस फ़ोल्डर में पहले का कोई सेटअप नहीं है: अपनी कॉपी का फ़ोल्डर चुनें"
+
+#. %s: the folder the player chose.
+msgctxt "UI_SETUP_ERR_NOGAME"
+msgid "no exefs/main and romfs/ in %s: choose the folder of your copy of the game"
+msgstr "%s में exefs/main और romfs/ नहीं हैं: गेम की अपनी कॉपी का फ़ोल्डर चुनें"
+
+#. %s: the path of the exefs/main file.
+msgctxt "UI_SETUP_ERR_ENCRYPTED"
+msgid "%s is encrypted: the game's exefs must be decrypted"
+msgstr "%s एन्क्रिप्टेड है: गेम का exefs डिक्रिप्ट होना चाहिए"
+
+#. %s: the build id of the player's exefs/main (hexadecimal).
+#, fuzzy
+#| msgid ""
+#| "the game is not Mario Kart World 1.0.0, 1.8.0 or 1.9.0 (build id %s): only those versions are "
+#| "supported"
+msgctxt "UI_SETUP_ERR_VERSION"
+msgid "the game is not FAST Fusion version 0 (build id %s): only that version is supported"
+msgstr ""
+"यह गेम मारियो कार्ट वर्ल्ड 1.0.0, 1.8.0 या 1.9.0 नहीं है (build id %s): केवल वही संस्करण समर्थित "
+"हैं"
+
+#. %s: how many files the player's RomFS has.
+msgctxt "UI_SETUP_ERR_ROMFS"
+msgid "the RomFS has only %s files: the copy is incomplete, copy it again"
+msgstr "RomFS में केवल %s फ़ाइलें हैं: कॉपी अधूरी है, उसे दोबारा कॉपी करें"
+
+#. %s: the failing tool's message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_FAILED"
+msgid "%s (more in logs/setup.log)"
+msgstr "%s (और जानकारी logs/setup.log में)"
+
+#. %s: the system's error message, in English. logs/setup.log is a file name: keep it.
+msgctxt "UI_SETUP_ERR_IO"
+msgid "file error: %s (more in logs/setup.log)"
+msgstr "फ़ाइल त्रुटि: %s (और जानकारी logs/setup.log में)"
+
+msgctxt "UI_SETUP_ERR_STOPPED"
+msgid "the setup stopped (more in logs/setup.log)"
+msgstr "सेटअप रुक गया (और जानकारी logs/setup.log में)"
+
+msgctxt "UI_SETUP_ERR_CANCELLED"
+msgid "cancelled"
+msgstr "रद्द किया गया"
+
+msgctxt "UI_SETUP_ERR_NO_SETUP"
+msgid "the setup tools are missing (setup/ next to the program): extract the release again"
+msgstr "सेटअप टूल गायब हैं (प्रोग्राम के पास setup/): रिलीज़ दोबारा एक्सट्रैक्ट करें"
+
+#. %s: the folder of the last setup's game files, which no longer exists.
+msgctxt "UI_SETUP_ERR_MOVED"
+msgid "your game files are no longer in %s: if you moved or renamed that folder, choose it again"
+msgstr ""
+"आपकी गेम फ़ाइलें अब %s में नहीं हैं: अगर आपने वह फ़ोल्डर हिलाया या उसका नाम बदला, तो उसे फिर चुनें"
+
+#. %s: the two versions, e.g. "RomFS 1.8.0, exefs/main 1.0.0".
+msgctxt "UI_SETUP_ERR_MISMATCH"
+msgid ""
+"the game files and the program are from different versions (%s): take exefs and romfs from the "
+"same dump, with the update applied to both"
+msgstr ""
+"गेम फ़ाइलें और प्रोग्राम अलग संस्करणों के हैं (%s): exefs और romfs एक ही डंप से लें, दोनों पर "
+"अपडेट लगाकर"
+
+#, fuzzy
+#| msgid "Check the copy"
+msgctxt "UI_LAUNCH_STEP_CHECK"
+msgid "Check your copy"
+msgstr "कॉपी जाँचें"
+
+#, fuzzy
+#| msgid "Copy exefs"
+msgctxt "UI_LAUNCH_STEP_EXEFS"
+msgid "Read the program"
+msgstr "exefs कॉपी करें"
+
+#, fuzzy
+#| msgid "RomFS"
+msgctxt "UI_LAUNCH_STEP_ROMFS"
+msgid "Read the game files"
+msgstr "RomFS"
+
+#, fuzzy
+#| msgid "Generate the game code"
+msgctxt "UI_LAUNCH_STEP_GENERATE"
+msgid "Translate the program"
+msgstr "गेम कोड बनाएँ"
+
+#, fuzzy
+#| msgid "Compile the game code"
+msgctxt "UI_LAUNCH_STEP_COMPILE"
+msgid "Compile it for this PC"
+msgstr "गेम कोड कम्पाइल करें"
+
+msgctxt "UI_LAUNCH_STEP_SHADERS"
+msgid "Translate the shaders"
+msgstr "शेडर का अनुवाद करें"
+
+#, fuzzy
+#| msgid "Warm up the graphics (one minute)"
+msgctxt "UI_LAUNCH_STEP_WARM"
+msgid "Prepare the graphics"
+msgstr "ग्राफ़िक्स वार्म-अप (एक मिनट)"
+
+msgctxt "UI_LAUNCH_SHORTCUT"
+msgid "Desktop shortcut"
+msgstr "डेस्कटॉप शॉर्टकट"
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_LAUNCH_SHORTCUT_DONE"
+msgid "Shortcut made: %s"
+msgstr "शॉर्टकट बन गया: %s"
+
+msgctxt "UI_LAUNCH_SHORTCUT_FAILED"
+msgid "Could not make the shortcut"
+msgstr "शॉर्टकट नहीं बन सका"
+
+#. Step 1 of the setup before the player picks their copy.
+msgctxt "UI_LAUNCH_NO_SOURCE"
+msgid "No copy chosen yet"
+msgstr "अभी कोई कॉपी नहीं चुनी"
+
+#. Shows the game folder in the file manager.
+msgctxt "UI_LAUNCH_OPEN_FOLDER"
+msgid "Open folder"
+msgstr "फ़ोल्डर खोलें"
+
+msgctxt "UI_LAUNCH_NO_GAME_DATA"
+msgid "Your own copy of the game · No game data included"
+msgstr "आपकी अपनी गेम कॉपी · कोई गेम डेटा शामिल नहीं"
+
+#. printf format: keep every %... conversion, in the same order.
+#, fuzzy
+#| msgid ""
+#| "not enough free space: the setup needs %s. Free some space, or choose \"Use it where it is\" for "
+#| "the RomFS, which needs no copy"
+msgctxt "UI_SETUP_ERR_SPACE"
+msgid "not enough free space: the build needs %s"
+msgstr ""
+"खाली जगह कम है: सेटअप को %s चाहिए। कुछ जगह खाली करें, या RomFS के लिए \"जहाँ है वहीं इस्तेमाल "
+"करें\" चुनें, जिसे कॉपी नहीं चाहिए"
+
+msgctxt "UI_LAUNCH_FOUND_SEARCHING"
+msgid "Looking for your copy in the usual places..."
+msgstr "सामान्य जगहों में आपकी कॉपी खोज रहे हैं..."
+
+msgctxt "UI_LAUNCH_GPU_NONE"
+msgid "No graphics card here can run the game"
+msgstr "यहाँ कोई ग्राफ़िक्स कार्ड गेम नहीं चला सकता"
+
+msgctxt "UI_LAUNCH_GPU_HELP"
+msgid ""
+"The game needs Vulkan 1.3. On AMD and Intel that is Mesa 22.0 or newer, newer than Debian 11 and "
+"Ubuntu 20.04 ship; on NVIDIA, its driver 510 or newer. Some older graphics cards cannot have it "
+"at all. The setup can run now: the game starts once the driver is updated."
+msgstr ""
+"गेम को Vulkan 1.3 चाहिए। AMD और Intel पर इसका मतलब Mesa 22.0 या नया है, जो Debian 11 और Ubuntu "
+"20.04 के साथ आने वाले से नया है; NVIDIA पर उसका ड्राइवर 510 या नया। कुछ पुराने ग्राफ़िक्स कार्ड "
+"पर यह बिल्कुल नहीं मिल सकता। सेटअप अभी चल सकता है: ड्राइवर अपडेट होते ही गेम शुरू होगा।"
+
+msgctxt "UI_LAUNCH_GPU_HELP_WIN"
+msgid ""
+"The game needs Vulkan 1.3: install the latest driver from your graphics card's maker (AMD, Intel "
+"or NVIDIA; on NVIDIA, 510 or newer). Some older graphics cards cannot have it at all. The setup "
+"can run now: the game starts once the driver is updated."
+msgstr ""
+"गेम को Vulkan 1.3 चाहिए: अपने ग्राफ़िक्स कार्ड बनाने वाले (AMD, Intel या NVIDIA) का नवीनतम "
+"ड्राइवर इंस्टॉल करें; NVIDIA पर 510 या नया। कुछ पुराने ग्राफ़िक्स कार्ड पर यह बिल्कुल नहीं मिल "
+"सकता। सेटअप अभी चल सकता है: ड्राइवर अपडेट होते ही गेम शुरू होगा।"
+
+msgctxt "UI_BROWSE_USE"
+msgid "Use this folder"
+msgstr "यह फ़ोल्डर इस्तेमाल करें"
+
+msgctxt "UI_BROWSE_EMPTY"
+msgid "Nothing to choose in this folder"
+msgstr "इस फ़ोल्डर में चुनने को कुछ नहीं"
+
+msgctxt "UI_BROWSE_UNREADABLE"
+msgid "This folder cannot be read"
+msgstr "यह फ़ोल्डर पढ़ा नहीं जा सकता"
+
+msgctxt "UI_SETUP_HEADING"
+msgid "Build the game for this PC"
+msgstr ""
+
+msgctxt "UI_SETUP_INTRO"
+msgid ""
+"Choose your own legally dumped copy of FAST Fusion and where the game should go. Everything else "
+"it needs is included."
+msgstr ""
+
+msgctxt "UI_SETUP_CHOOSE_GAME"
+msgid "Choose .nup file"
+msgstr ""
+
+msgctxt "UI_SETUP_FOLDER"
+msgid "Build the game in"
+msgstr ""
+
+msgctxt "UI_SETUP_LOOSE"
+msgid "My copy is a folder (exefs and romfs)"
+msgstr ""
+
+msgctxt "UI_SETUP_BUILD"
+msgid "Build"
+msgstr ""
+
+msgctxt "UI_SETUP_UPDATE"
+msgid "Update this build"
+msgstr ""
+
+msgctxt "UI_SETUP_TIME"
+msgid ""
+"This takes about 2 to 20 minutes and 8 GB, depending on the PC. Graphics and controls are in the "
+"game, under Options."
+msgstr ""
+
+msgctxt "UI_SETUP_BUILDING"
+msgid "Building the game"
+msgstr ""
+
+msgctxt "UI_SETUP_READY"
+msgid "Ready to play"
+msgstr ""
+
+msgctxt "UI_SETUP_WHERE"
+msgid "Your game is here. Open this to play:"
+msgstr ""
+
+msgctxt "UI_SETUP_READY_HELP"
+msgid "The game runs on its own from here; this setup is only needed again for an update."
+msgstr ""
+
+msgctxt "UI_LAUNCH_STEP_INSTALL"
+msgid "Put the game together"
+msgstr ""

@@ -1,0 +1,949 @@
+// ASTC textures on the GPU: the FZFR_ASTC knob, a compute decoder that turns raw blocks into the RGBA8 image the CPU
+// decoder (tex_astc.c) would have written, and the native ASTC formats where the device samples them itself.
+//
+// FZFR_ASTC = auto (default): native when the device reports textureCompressionASTC_LDR and the format's features,
+// else gpu. gpu: compute decode into RGBA8 (runtime/shaders/texture/astc_decode.comp). native: like auto, but logs when the
+// device cannot. cpu: astc_decode_ldr_mt on the uploading thread, as before. check: gpu, and every upload is also
+// decoded on the CPU and compared (waits for the GPU; for testing only).
+//
+// The decode is recorded into the upload batch (vk_memory.c) in chunks of at most 32 MiB of texels: a chunk's raw
+// blocks go from staging to a device-local scratch buffer, its dispatches write RGBA8 texels behind them, and a
+// buffer-to-image copy puts them into the image; the next chunk reuses the scratch after a barrier. The scratch
+// buffer is freed once the batch completes (vk_defer_buffer).
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "astc_decode_spv.h"
+#include "bc1_encode_spv.h"
+#include "bc7_encode_spv.h"
+#include "bc7_encode_img_spv.h"
+#include "bc1_encode_img_spv.h"
+#include "astc_decode_img_spv.h"
+#include "cfg.h"
+#include "host.h"
+#include "tex.h"
+#include "vk_tex_internal.h"
+#include "vk.h"
+#include "platform/platform.h"
+
+// tex_astc.c's unquantization tables, as the shader reads them (Tables in astc_decode.comp): 12 + 16 row offsets in
+// bytes, then the bytes. Kept in step with tex_astc.c by the oracle (--probe-astc), which compares every mode.
+static const uint8_t wunq_data[] = {
+    0,64,
+    0,32,64,
+    0,21,43,64,
+    0,16,32,48,64,
+    0,64,12,52,25,39,
+    0,9,18,27,37,46,55,64,
+    0,64,7,57,14,50,21,43,28,36,
+    0,64,17,47,5,59,23,41,11,53,28,36,
+    0,4,8,12,17,21,25,29,35,39,43,47,52,56,60,64,
+    0,64,16,48,3,61,19,45,6,58,23,41,9,55,26,38,13,51,29,35,
+    0,64,8,56,16,48,24,40,2,62,11,53,19,45,27,37,5,59,13,51,22,42,30,34,
+    0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,
+};
+static const uint16_t wunq_off[12] = {0,2,5,9,14,20,28,38,50,66,86,110};
+static const uint8_t cunq_data[] = {
+    0,255,51,204,102,153,
+    0,36,73,109,146,182,219,255,
+    0,255,28,227,56,199,84,171,113,142,
+    0,255,69,186,23,232,92,163,46,209,116,139,
+    0,17,34,51,68,85,102,119,136,153,170,187,204,221,238,255,
+    0,255,67,188,13,242,80,175,27,228,94,161,40,215,107,148,54,201,121,134,
+    0,255,33,222,66,189,99,156,11,244,44,211,77,178,110,145,22,233,55,200,88,167,121,134,
+    0,8,16,24,33,41,49,57,66,74,82,90,99,107,115,123,132,140,148,156,165,173,181,189,198,206,214,222,
+    231,239,247,255,
+    0,255,32,223,65,190,97,158,6,249,39,216,71,184,104,151,13,242,45,210,78,177,110,145,19,236,52,203,
+    84,171,117,138,26,229,58,197,91,164,123,132,
+    0,255,16,239,32,223,48,207,65,190,81,174,97,158,113,142,5,250,21,234,38,217,54,201,70,185,86,169,
+    103,152,119,136,11,244,27,228,43,212,59,196,76,179,92,163,108,147,124,131,
+    0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,65,69,73,77,81,85,89,93,97,101,105,109,113,117,121,125,
+    130,134,138,142,146,150,154,158,162,166,170,174,178,182,186,190,195,199,203,207,211,215,219,223,227,
+    231,235,239,243,247,251,255,
+    0,255,16,239,32,223,48,207,64,191,80,175,96,159,112,143,3,252,19,236,35,220,51,204,67,188,83,172,
+    100,155,116,139,6,249,22,233,38,217,54,201,71,184,87,168,103,152,119,136,9,246,25,230,42,213,58,197,
+    74,181,90,165,106,149,122,133,13,242,29,226,45,210,61,194,77,178,93,162,109,146,125,130,
+    0,255,8,247,16,239,24,231,32,223,40,215,48,207,56,199,64,191,72,183,80,175,88,167,96,159,104,151,
+    112,143,120,135,2,253,10,245,18,237,26,229,35,220,43,212,51,204,59,196,67,188,75,180,83,172,91,164,
+    99,156,107,148,115,140,123,132,5,250,13,242,21,234,29,226,37,218,45,210,53,202,61,194,70,185,78,177,
+    86,169,94,161,102,153,110,145,118,137,126,129,
+    0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,
+    70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,
+    126,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,
+    177,179,181,183,185,187,189,191,193,195,197,199,201,203,205,207,209,211,213,215,217,219,221,223,225,
+    227,229,231,233,235,237,239,241,243,245,247,249,251,253,255,
+    0,255,8,247,16,239,24,231,32,223,40,215,48,207,56,199,64,191,72,183,80,175,88,167,96,159,104,151,
+    112,143,120,135,1,254,9,246,17,238,25,230,33,222,41,214,49,206,57,198,65,190,73,182,81,174,89,166,
+    97,158,105,150,113,142,121,134,3,252,11,244,19,236,27,228,35,220,43,212,51,204,59,196,67,188,75,180,
+    83,172,91,164,99,156,107,148,115,140,123,132,4,251,12,243,20,235,28,227,36,219,44,211,52,203,60,195,
+    68,187,76,179,84,171,92,163,100,155,108,147,116,139,124,131,6,249,14,241,22,233,30,225,38,217,46,
+    209,54,201,62,193,70,185,78,177,86,169,94,161,102,153,110,145,118,137,126,129,
+    0,255,4,251,8,247,12,243,16,239,20,235,24,231,28,227,32,223,36,219,40,215,44,211,48,207,52,203,56,
+    199,60,195,64,191,68,187,72,183,76,179,80,175,84,171,88,167,92,163,96,159,100,155,104,151,108,147,
+    112,143,116,139,120,135,124,131,1,254,5,250,9,246,13,242,17,238,21,234,25,230,29,226,33,222,37,218,
+    41,214,45,210,49,206,53,202,57,198,61,194,65,190,69,186,73,182,77,178,81,174,85,170,89,166,93,162,
+    97,158,101,154,105,150,109,146,113,142,117,138,121,134,125,130,2,253,6,249,10,245,14,241,18,237,22,
+    233,26,229,30,225,34,221,38,217,42,213,46,209,50,205,54,201,58,197,62,193,66,189,70,185,74,181,78,
+    177,82,173,86,169,90,165,94,161,98,157,102,153,106,149,110,145,114,141,118,137,122,133,126,129,
+};
+static const uint16_t cunq_off[16] = {0,6,14,24,36,52,72,96,128,168,216,280,360,456,584,744};
+_Static_assert(sizeof wunq_data == 142 && sizeof cunq_data == 936, "unquantization table size");
+
+enum { TAB_BYTES = 28 * 4, TAB_WUNQ = TAB_BYTES, TAB_CUNQ = TAB_BYTES + 144, TAB_SIZE = TAB_CUNQ + 936 };
+
+typedef struct {
+    uint32_t in_base, out_base, width, height, bw, bh, bx, bslice, srgb;
+    uint32_t oy, ox;   // astc_decode.comp IMAGE_OUT: the region's first texel row and column
+} Push;   // the encoders' IMAGE_OUT variants read bx, bslice as oy, ox
+
+static PlatMutex g_lock = PLAT_MUTEX_INIT;
+static struct {
+    VkDevice dev;                 // the device the objects below belong to (probes recreate it)
+    int mode;                     // VK_ASTC_*; -1 before the first vk_astc_mode with a device
+    int failed;                   // pipeline creation failed on dev: gpu falls back to cpu
+    VkDescriptorSetLayout dsl;
+    VkPipelineLayout layout;
+    VkPipeline pipe;
+    VkPipeline enc;               // bc7_encode.comp, same layout (bindings 0 and 1); NULL: no BC7 re-encoding
+    VkPipeline enc1;              // bc1_encode.comp, same layout; NULL: no BC1
+    VkDescriptorSetLayout dsl_img;   // direct store: binding 0 the texels, 1 the storage image view of the level
+    VkPipelineLayout layout_img;
+    VkPipeline enc_img, enc1_img;    // bc7/bc1_encode.comp with IMAGE_OUT; NULL: the copy as before
+    VkDescriptorSetLayout dsl_dec_img;   // the decoder's: blocks, the R32_UINT storage view, tables
+    VkPipelineLayout layout_dec_img;
+    VkPipeline dec_img;              // astc_decode.comp with IMAGE_OUT (RGBA8 images); NULL: the copy
+    int bc7;                      // vk_astc_bc7's answer on dev; -1 not decided
+    PFN_vkCmdPushDescriptorSetKHR push;
+    VkBuffer tab;                 // device-local copy of the tables
+    VmaAllocation tab_alloc;
+    int tab_uploaded;
+} G = {.mode = -1, .bc7 = -1};
+static uint64_t n_dispatch, n_texels;
+
+// FZFR_ASTC_TIME=1 (or vk_astc_time_enable): timestamps around the dispatches of each scratch chunk (the decode
+// alone) and around a whole vk_astc_record call (one texture upload or WriteTexels: copies and barriers included),
+// read back by later calls. Per footprint: texels and dispatch time; a new largest call is logged with both times.
+// Needs hostQueryReset (a slot is reset on the host after its read).
+#define TQ 256
+static PlatMutex t_lock = PLAT_MUTEX_INIT;
+static int t_on = -1;                 // -1: knob not read yet
+static VkQueryPool t_pool;
+static VkDevice t_dev;
+static double t_ns_per_tick;
+static uint64_t t_mask;
+static struct { uint64_t texels; uint32_t id; uint8_t fp, busy, whole; } t_slot[TQ];   // whole: the call, else a chunk
+static int t_next;
+static struct { uint64_t texels, chunks; double us; } t_fp[13 * 13];   // [bw * 13 + bh]: dispatch time of the chunks
+#define TA 64   // calls in flight, by id % TA
+typedef struct { uint32_t id, w, h, regions, chunks, done; int complete; uint64_t texels; double us, total; uint8_t fp; } TCall;
+static TCall t_call[TA];
+static uint32_t t_id;
+static uint64_t t_max_texels;
+static double t_max_us, t_max_total;
+static uint8_t t_max_fp;
+
+static void time_init(VkCtx *c) {   // t_lock held
+    if (t_on < 0) {
+        const char *e = cfg_get("FZFR_ASTC_TIME");
+        t_on = e && *e && *e != '0';
+    }
+    if (t_on <= 0 || (t_pool && t_dev == c->device)) return;
+    t_pool = VK_NULL_HANDLE;
+    memset(t_slot, 0, sizeof t_slot);
+    VkPhysicalDeviceVulkan12Features f12 = {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
+    VkPhysicalDeviceFeatures2 f2 = {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, .pNext = &f12};
+    vkGetPhysicalDeviceFeatures2(c->phys, &f2);
+    uint32_t nq = 0;
+    vkGetPhysicalDeviceQueueFamilyProperties(c->phys, &nq, NULL);
+    VkQueueFamilyProperties *qp = calloc(nq ? nq : 1, sizeof *qp);
+    vkGetPhysicalDeviceQueueFamilyProperties(c->phys, &nq, qp);
+    uint32_t bits = c->gfx_family < nq ? qp[c->gfx_family].timestampValidBits : 0;
+    free(qp);
+    VkQueryPoolCreateInfo qi = {.sType = VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO, .queryType = VK_QUERY_TYPE_TIMESTAMP,
+                                .queryCount = 2 * TQ};
+    if (!f12.hostQueryReset || !bits || vkCreateQueryPool(c->device, &qi, NULL, &t_pool) != VK_SUCCESS) {
+        rt_log("vk: FZFR_ASTC_TIME: no hostQueryReset or no timestamps on the queue; ASTC decodes not timed");
+        t_pool = VK_NULL_HANDLE;
+        t_on = 0;
+        return;
+    }
+    vkResetQueryPool(c->device, t_pool, 0, 2 * TQ);
+    t_dev = c->device;
+    t_ns_per_tick = c->props.limits.timestampPeriod;
+    t_mask = bits >= 64 ? ~0ull : (1ull << bits) - 1;
+}
+
+// Takes in the slots whose timestamps are available; t_lock held.
+static void time_poll_locked(VkCtx *c) {
+    if (!t_pool || t_dev != c->device) return;
+    for (int i = 0; i < TQ; i++) {
+        if (!t_slot[i].busy) continue;
+        uint64_t r[4];
+        if (vkGetQueryPoolResults(c->device, t_pool, 2 * (uint32_t)i, 2, sizeof r, r, 16,
+                                  VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WITH_AVAILABILITY_BIT) != VK_SUCCESS ||
+            !r[1] || !r[3])
+            continue;
+        double us = (double)((r[2] - r[0]) & t_mask) * t_ns_per_tick / 1e3;
+        int fp = t_slot[i].fp;
+        if (!t_slot[i].whole) t_fp[fp].texels += t_slot[i].texels, t_fp[fp].chunks++, t_fp[fp].us += us;
+        TCall *k = &t_call[t_slot[i].id % TA];
+        if (k->id == t_slot[i].id) {
+            if (t_slot[i].whole) k->total = us;
+            else k->us += us, k->texels += t_slot[i].texels;
+            if (++k->done == k->chunks + 1 && k->complete && k->texels > t_max_texels) {
+                t_max_texels = k->texels, t_max_us = k->us, t_max_total = k->total, t_max_fp = k->fp;
+                rt_log("vk: ASTC time: largest decode so far %.2f M texels (%dx%d; %u regions, the first %ux%u; %u scratch "
+                       "chunks): dispatches %.0f us of GPU time (%.0f us per M texel), %.0f us with the copies",
+                       (double)k->texels / 1e6, k->fp / 13, k->fp % 13, k->regions, k->w, k->h, k->chunks, k->us,
+                       k->us * 1e6 / (double)k->texels, k->total);
+            }
+        }
+        t_slot[i].busy = 0;
+        vkResetQueryPool(c->device, t_pool, 2 * (uint32_t)i, 2);
+    }
+}
+
+// A free slot for a call's id (t_lock held); -1 when the ring is full.
+static int time_slot(uint32_t id, uint8_t fp, uint64_t texels, int whole) {
+    for (int i = 0; i < TQ; i++, t_next = (t_next + 1) % TQ)
+        if (!t_slot[t_next].busy) {
+            int k = t_next;
+            t_slot[k].busy = 1, t_slot[k].id = id, t_slot[k].fp = fp, t_slot[k].texels = texels;
+            t_slot[k].whole = (uint8_t)whole;
+            t_next = (k + 1) % TQ;
+            return k;
+        }
+    return -1;
+}
+
+void vk_astc_time_enable(int on) {
+    plat_mutex_lock(&t_lock);
+    t_on = on;
+    plat_mutex_unlock(&t_lock);
+}
+
+int vk_astc_time_get(uint32_t bw, uint32_t bh, uint64_t *texels, uint64_t *calls, double *us) {
+    VkCtx *c = vk_ctx();
+    if (!c || bw > 12 || bh > 12) return 0;
+    plat_mutex_lock(&t_lock);
+    time_poll_locked(c);
+    int fp = (int)(bw * 13 + bh);
+    *texels = t_fp[fp].texels, *calls = t_fp[fp].chunks, *us = t_fp[fp].us;
+    plat_mutex_unlock(&t_lock);
+    return 1;
+}
+
+void vk_astc_time_summary(void) {
+    VkCtx *c = vk_ctx();
+    if (!c) return;
+    plat_mutex_lock(&t_lock);
+    if (t_on > 0) {
+        time_poll_locked(c);
+        for (int fp = 0; fp < 13 * 13; fp++)
+            if (t_fp[fp].chunks)
+                rt_log("vk: ASTC time: %dx%d: %llu dispatch batches, %.2f M texels, %.0f us GPU (%.0f us per M texel)",
+                       fp / 13, fp % 13, (unsigned long long)t_fp[fp].chunks, (double)t_fp[fp].texels / 1e6, t_fp[fp].us,
+                       t_fp[fp].us * 1e6 / (double)t_fp[fp].texels);
+        if (t_max_texels)
+            rt_log("vk: ASTC time: largest decode %.2f M texels (%dx%d): dispatches %.0f us GPU, %.0f us with the copies",
+                   (double)t_max_texels / 1e6, t_max_fp / 13, t_max_fp % 13, t_max_us, t_max_total);
+    }
+    plat_mutex_unlock(&t_lock);
+}
+
+static void fill_tables(uint8_t *p) {
+    uint32_t off[28];
+    for (int i = 0; i < 12; i++) off[i] = TAB_WUNQ + wunq_off[i];
+    for (int i = 0; i < 16; i++) off[12 + i] = TAB_CUNQ + cunq_off[i];
+    memset(p, 0, TAB_SIZE);
+    memcpy(p, off, sizeof off);
+    memcpy(p + TAB_WUNQ, wunq_data, sizeof wunq_data);
+    memcpy(p + TAB_CUNQ, cunq_data, sizeof cunq_data);
+}
+
+// Objects of the current device; under g_lock (exclusive).
+static void reset_for(VkCtx *c) {
+    if (G.dev == c->device) return;
+    memset(&G.dsl, 0, sizeof G - offsetof(__typeof__(G), dsl));   // the old device's objects went with it
+    G.dev = c->device;
+    G.failed = 0;
+    G.mode = -1;
+    G.bc7 = -1;
+}
+
+static int create_pipeline(VkCtx *c) {
+    G.push = (PFN_vkCmdPushDescriptorSetKHR)vkGetDeviceProcAddr(c->device, "vkCmdPushDescriptorSetKHR");
+    VkDescriptorSetLayoutBinding b[3];
+    for (int i = 0; i < 3; i++)
+        b[i] = (VkDescriptorSetLayoutBinding){.binding = (uint32_t)i, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                              .descriptorCount = 1, .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT};
+    VkDescriptorSetLayoutCreateInfo dci = {.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
+                                           .flags = VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR,
+                                           .bindingCount = 3, .pBindings = b};
+    VkPushConstantRange pr = {VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(Push)};
+    VkShaderModuleCreateInfo mi = {.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = sizeof astc_decode_spv,
+                                   .pCode = astc_decode_spv};
+    VkShaderModule m = VK_NULL_HANDLE;
+    if (!G.push || vkCreateDescriptorSetLayout(c->device, &dci, NULL, &G.dsl) != VK_SUCCESS) return 0;
+    VkPipelineLayoutCreateInfo li = {.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO, .setLayoutCount = 1,
+                                     .pSetLayouts = &G.dsl, .pushConstantRangeCount = 1, .pPushConstantRanges = &pr};
+    if (vkCreatePipelineLayout(c->device, &li, NULL, &G.layout) != VK_SUCCESS) return 0;
+    if (vkCreateShaderModule(c->device, &mi, NULL, &m) != VK_SUCCESS) return 0;
+    uint64_t t0 = plat_now_ns();
+    VkComputePipelineCreateInfo ci = {.sType = VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO,
+                                      .stage = {.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
+                                                .stage = VK_SHADER_STAGE_COMPUTE_BIT, .module = m, .pName = "main"},
+                                      .layout = G.layout};
+    VkResult r = vkCreateComputePipelines(c->device, VK_NULL_HANDLE, 1, &ci, NULL, &G.pipe);
+    vkDestroyShaderModule(c->device, m, NULL);
+    if (r != VK_SUCCESS) return 0;
+    VkBufferCreateInfo bi = {.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = TAB_SIZE,
+                             .usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT};
+    VmaAllocationCreateInfo aci = {.usage = VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE};
+    if (vmaCreateBuffer(c->vma, &bi, &aci, &G.tab, &G.tab_alloc, NULL) != VK_SUCCESS) return 0;
+    rt_log("vk: ASTC compute decoder ready (pipeline built in %.1f ms)", (double)(plat_now_ns() - t0) / 1e6);
+    mi.codeSize = sizeof bc7_encode_spv, mi.pCode = bc7_encode_spv;
+    if (vkCreateShaderModule(c->device, &mi, NULL, &m) == VK_SUCCESS) {
+        ci.stage.module = m;
+        if (vkCreateComputePipelines(c->device, VK_NULL_HANDLE, 1, &ci, NULL, &G.enc) != VK_SUCCESS) G.enc = VK_NULL_HANDLE;
+        vkDestroyShaderModule(c->device, m, NULL);
+    }
+    mi.codeSize = sizeof bc1_encode_spv, mi.pCode = bc1_encode_spv;
+    if (vkCreateShaderModule(c->device, &mi, NULL, &m) == VK_SUCCESS) {
+        ci.stage.module = m;
+        if (vkCreateComputePipelines(c->device, VK_NULL_HANDLE, 1, &ci, NULL, &G.enc1) != VK_SUCCESS) G.enc1 = VK_NULL_HANDLE;
+        vkDestroyShaderModule(c->device, m, NULL);
+    }
+    if (c->has_block_view_layers) {   // direct store (vk_astc_store_ok)
+        VkDescriptorSetLayoutBinding bi2[2] = {
+            {.binding = 0, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .descriptorCount = 1,
+             .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT},
+            {.binding = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, .descriptorCount = 1,
+             .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT}};
+        VkDescriptorSetLayoutCreateInfo d2 = dci;
+        d2.bindingCount = 2, d2.pBindings = bi2;
+        VkPipelineLayoutCreateInfo l2 = li;
+        l2.pSetLayouts = &G.dsl_img;
+        if (vkCreateDescriptorSetLayout(c->device, &d2, NULL, &G.dsl_img) == VK_SUCCESS &&
+            vkCreatePipelineLayout(c->device, &l2, NULL, &G.layout_img) == VK_SUCCESS) {
+            ci.layout = G.layout_img;
+            const uint32_t *code[2] = {bc7_encode_img_spv, bc1_encode_img_spv};
+            size_t size[2] = {sizeof bc7_encode_img_spv, sizeof bc1_encode_img_spv};
+            VkPipeline *out[2] = {&G.enc_img, &G.enc1_img};
+            for (int i = 0; i < 2; i++) {
+                mi.codeSize = size[i], mi.pCode = code[i];
+                if (vkCreateShaderModule(c->device, &mi, NULL, &m) != VK_SUCCESS) continue;
+                ci.stage.module = m;
+                if (vkCreateComputePipelines(c->device, VK_NULL_HANDLE, 1, &ci, NULL, out[i]) != VK_SUCCESS)
+                    *out[i] = VK_NULL_HANDLE;
+                vkDestroyShaderModule(c->device, m, NULL);
+            }
+        }
+        VkDescriptorSetLayoutBinding bi3[3] = {
+            {.binding = 0, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .descriptorCount = 1,
+             .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT},
+            {.binding = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, .descriptorCount = 1,
+             .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT},
+            {.binding = 2, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .descriptorCount = 1,
+             .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT}};
+        VkDescriptorSetLayoutCreateInfo d3 = dci;
+        d3.bindingCount = 3, d3.pBindings = bi3;
+        VkPipelineLayoutCreateInfo l3 = li;
+        l3.pSetLayouts = &G.dsl_dec_img;
+        if (vkCreateDescriptorSetLayout(c->device, &d3, NULL, &G.dsl_dec_img) == VK_SUCCESS &&
+            vkCreatePipelineLayout(c->device, &l3, NULL, &G.layout_dec_img) == VK_SUCCESS) {
+            ci.layout = G.layout_dec_img;
+            mi.codeSize = sizeof astc_decode_img_spv, mi.pCode = astc_decode_img_spv;
+            if (vkCreateShaderModule(c->device, &mi, NULL, &m) == VK_SUCCESS) {
+                ci.stage.module = m;
+                if (vkCreateComputePipelines(c->device, VK_NULL_HANDLE, 1, &ci, NULL, &G.dec_img) != VK_SUCCESS)
+                    G.dec_img = VK_NULL_HANDLE;
+                vkDestroyShaderModule(c->device, m, NULL);
+            }
+        }
+        rt_log("vk: ASTC direct store into BC images: %s, into RGBA8 images: %s", G.enc_img ? "ready" : "unavailable",
+               G.dec_img ? "ready" : "unavailable");
+        // checked on this driver before any image is made for it (vk_astc_check.c); it waits for g_lock, held here
+        if (vk_astc_store_on()) vk_astc_store_check_start();
+    }
+    return 1;
+}
+
+// FZFR_ASTC_BC7 (default 1; 0 off): ASTC images of 256x256 or more become BC7 images, filled by the decoder and then bc7_encode.comp. The RGBA8
+// copies of the textures took 2.3 GB of a 3.4 GB heap on a course (run113) and pushed render targets out of memory.
+int vk_astc_bc7(void) {
+    VkCtx *c = vk_ctx();
+    if (!c || !vk_astc_gpu()) return 0;
+    plat_mutex_lock_shared(&g_lock);
+    int v = G.dev == c->device ? G.bc7 : -1;
+    plat_mutex_unlock_shared(&g_lock);
+    if (v >= 0) return v;
+    const char *e = cfg_get("FZFR_ASTC_BC7");
+    VkFormatProperties p;
+    vkGetPhysicalDeviceFormatProperties(c->phys, VK_FORMAT_BC7_SRGB_BLOCK, &p);
+    VkFormatFeatureFlags need = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_TRANSFER_DST_BIT;
+    plat_mutex_lock(&g_lock);
+    G.bc7 = !(e && *e && !atoi(e)) && G.enc && (p.optimalTilingFeatures & need) == need;
+    v = G.bc7;
+    plat_mutex_unlock(&g_lock);
+    rt_log("vk: ASTC textures re-encoded as BC7: %s", v ? "yes" : "no");
+    return v;
+}
+
+static int native_device(VkCtx *c) { return c->has_astc_ldr; }
+
+static const char *mode_name(int m) {
+    return m == VK_ASTC_CPU ? "cpu" : m == VK_ASTC_GPU ? "gpu" : m == VK_ASTC_NATIVE ? "native" : "check";
+}
+
+int vk_astc_mode(void) {
+    VkCtx *c = vk_ctx();
+    if (!c) return VK_ASTC_CPU;
+    plat_mutex_lock_shared(&g_lock);
+    int m = G.dev == c->device ? G.mode : -1;
+    plat_mutex_unlock_shared(&g_lock);
+    if (m >= 0) return m;
+    plat_mutex_lock(&g_lock);
+    reset_for(c);
+    if (G.mode < 0) {
+        const char *e = cfg_value("FZFR_ASTC");
+        int want = !strcmp(e, "auto") ? -1 : !strcmp(e, "cpu") ? VK_ASTC_CPU : !strcmp(e, "gpu") ? VK_ASTC_GPU
+                 : !strcmp(e, "native") ? VK_ASTC_NATIVE : !strcmp(e, "check") ? VK_ASTC_CHECK : -2;
+        if (want == -2) rt_log("vk: FZFR_ASTC=%s is not cpu, gpu, native, check or auto: auto", e), want = -1;
+        if ((want == -1 || want == VK_ASTC_NATIVE) && native_device(c)) m = VK_ASTC_NATIVE;
+        else {
+            if (want == VK_ASTC_NATIVE) rt_log("vk: FZFR_ASTC=native: the device lacks textureCompressionASTC_LDR; gpu");
+            m = want == VK_ASTC_CPU ? VK_ASTC_CPU : want == VK_ASTC_CHECK ? VK_ASTC_CHECK : VK_ASTC_GPU;
+        }
+        if ((m == VK_ASTC_GPU || m == VK_ASTC_CHECK || m == VK_ASTC_NATIVE) && !G.pipe && !G.failed &&
+            !create_pipeline(c)) {
+            G.failed = 1;
+            rt_log("vk: ASTC compute decoder unavailable on %s: ASTC decodes on the CPU", c->props.deviceName);
+        }
+        if (G.failed && m != VK_ASTC_NATIVE) m = VK_ASTC_CPU;
+        G.mode = m;
+        rt_log("vk: ASTC textures: %s (textureCompressionASTC_LDR %d)", mode_name(m), native_device(c));
+    }
+    m = G.mode;
+    plat_mutex_unlock(&g_lock);
+    return m;
+}
+
+int vk_astc_native(VkFormat astc_format) {
+    VkCtx *c = vk_ctx();
+    if (!c || vk_astc_mode() != VK_ASTC_NATIVE) return 0;
+    VkFormatProperties p;
+    vkGetPhysicalDeviceFormatProperties(c->phys, astc_format, &p);
+    VkFormatFeatureFlags need = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_TRANSFER_DST_BIT |
+                                VK_FORMAT_FEATURE_TRANSFER_SRC_BIT;
+    return (p.optimalTilingFeatures & need) == need;
+}
+
+int vk_astc_gpu(void) {
+    int m = vk_astc_mode();
+    if (m == VK_ASTC_GPU || m == VK_ASTC_CHECK) return 1;
+    if (m != VK_ASTC_NATIVE) return 0;
+    plat_mutex_lock_shared(&g_lock);   // native mode, a format the device lacks: the decoder when it exists
+    int ok = G.pipe != VK_NULL_HANDLE;
+    plat_mutex_unlock_shared(&g_lock);
+    return ok;
+}
+
+static void mem_barrier(VkCommandBuffer cb, VkPipelineStageFlags2 src, VkAccessFlags2 sa, VkPipelineStageFlags2 dst,
+                        VkAccessFlags2 da) {
+    VkMemoryBarrier2 mb = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2, .srcStageMask = src, .srcAccessMask = sa,
+                           .dstStageMask = dst, .dstAccessMask = da};
+    VkDependencyInfo di = {.sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO, .memoryBarrierCount = 1, .pMemoryBarriers = &mb};
+    vkCmdPipelineBarrier2(cb, &di);
+}
+
+// Scratch buffers come from an allocator of their own, without FZFR_GPU_MEM_LIMIT's heap limits: a course fills the
+// limited heaps, and a scratch that did not fit left its texture undecoded, showing whatever the memory held (the noise
+// over the world map menu, run-bc7-0 to run-bc7-3: at least 16 textures each). Each is one chunk (CHUNK_OUT) and is
+// freed with its upload batch.
+static VmaAllocator svma_;
+static PlatOnce svma_once = PLAT_ONCE_INIT;   // reset by vk_astc_release (MKW-THWOMP c4abd89c, MIT)
+
+static void svma_init(void *arg) {
+    (void)arg;
+    const VkCtx *c = vk_ctx();
+    VmaAllocatorCreateInfo ai = {.physicalDevice = c->phys, .device = c->device, .instance = c->instance,
+                                 .vulkanApiVersion = VK_API_VERSION_1_3};
+    if (vmaCreateAllocator(&ai, &svma_) != VK_SUCCESS) svma_ = NULL;
+}
+
+static VmaAllocator svma(void) {
+    plat_once(&svma_once, svma_init, NULL);
+    return svma_ ? svma_ : vk_ctx()->vma;
+}
+
+// One scratch buffer, made once and kept, serves every call whose chunk fits (blocks + texels + BC of a CHUNK_OUT
+// chunk fit with room): one buffer per call cost 4.9 ms each in the frame after «VALE», 1 719 of its 2 137 ms on the
+// Radeon 660M (vale1, 06/11/2026: 351 allocations), and a buffer per upload batch was worse (wastc4: still new memory,
+// held until the batch ends). Every caller records into the upload batch under its lock (vk_upload_begin) and the
+// batches run in order on the graphics queue, so a barrier at the start of each use is enough, as between the chunks
+// of one call. A region over a chunk is cut to fit (split_regions); a call with a readback (FZFR_ASTC=check) keeps its
+// own buffer, freed with the batch.
+#define FIXED_SCRATCH (64ull << 20)
+static VkBuffer fx_buf;
+static VmaAllocation fx_alloc;
+static int fx_tried;
+// vk_texpre.c write-back (FZFR_TEXPRE_WRITEBACK): the next vk_astc_record also copies the BC blocks its encoder wrote into
+// this host-visible buffer, the regions one after the other (the layout vk_texpre_load_bc fills). The caller holds the
+// upload lock from vk_astc_bc_readback to vk_astc_bc_readback_take.
+static VkBuffer bc_back;
+static VkDeviceSize bc_back_bytes;
+// Direct store: an image made with pub.astc_store (vk_tex_image.c) gets the BC encoder's blocks through an
+// uncompressed storage view of each level over all its layers, instead of a buffer-to-image copy RADV records layer
+// by layer (~1.6 us a layer on the replay thread). FZFR_ASTC_STORE=0: images made as before, the copy as before.
+static _Thread_local int store_next;
+static _Thread_local uint32_t store_w0, store_h0;
+void vk_astc_store_next(uint32_t w0, uint32_t h0) { store_next = 1, store_w0 = w0, store_h0 = h0; }
+
+// Which images may take it is not a rule by driver but checked on the player's own (vk_astc_check.c), by shape: NVIDIA's
+// driver reports maintenance6's blockTexelViewCompatibleMultipleLayers, but its view of one level over several layers of
+// a BC image with mipmaps steps from layer to layer by that level's size, not the whole chain's, and the race's ground
+// drew as strips and garbage (#1188; --probe-astc, RTX 3080 Ti, driver 616.56). Such a shape keeps the copy: one view
+// and one dispatch per layer instead would cost more than the copy, one region a level.
+int vk_astc_store_on(void) {
+    static int on = -1;
+    if (on < 0) {
+        VkCtx *c = vk_ctx();
+        const char *e = cfg_get("FZFR_ASTC_STORE");
+        on = c && c->has_block_view_layers && !(e && *e && !atoi(e));
+        rt_log("vk: ASTC direct store (FZFR_ASTC_STORE): %s%s", on ? "on" : "off",
+               on ? ", each shape once it is checked on this driver" : "");
+    }
+    return on;
+}
+
+int vk_astc_store_ok(void) { return vk_astc_store_on() && vk_astc_store_shape_ok(1, 1, 0); }
+
+int vk_astc_store_bc_ok(uint32_t levels, uint32_t layers) {
+    return vk_astc_store_on() && vk_astc_store_shape_ok(levels, layers, 1);
+}
+
+typedef struct { VkImageView v[16]; uint32_t level[16]; int n; } StoreViews;
+static void store_views_free(void *arg) {
+    StoreViews *sv = arg;
+    VkCtx *c = vk_ctx();
+    for (int i = 0; c && i < sv->n; i++) vkDestroyImageView(c->device, sv->v[i], NULL);
+    free(sv);
+}
+
+// The storage view of a level of img over all its layers, made once per call (NULL: could not be made).
+static VkImageView store_view(StoreViews **svp, VkImage img, uint32_t level, VkFormat fmt) {
+    if (!*svp && !(*svp = calloc(1, sizeof **svp))) rt_fatal("vk: out of memory (ASTC store views)");
+    StoreViews *sv = *svp;
+    for (int i = 0; i < sv->n; i++)
+        if (sv->level[i] == level) return sv->v[i];
+    if (sv->n == 16) return VK_NULL_HANDLE;   // NVN has at most 15 levels
+    VkImageViewUsageCreateInfo vu = {.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO, .usage = VK_IMAGE_USAGE_STORAGE_BIT};
+    VkImageViewCreateInfo vc = {.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, .pNext = &vu, .image = img,
+                                .viewType = VK_IMAGE_VIEW_TYPE_2D_ARRAY, .format = fmt,
+                                .subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, level, 1, 0, VK_REMAINING_ARRAY_LAYERS}};
+    VkImageView v = VK_NULL_HANDLE;
+    if (vkCreateImageView(vk_ctx()->device, &vc, NULL, &v) != VK_SUCCESS) v = VK_NULL_HANDLE;
+    sv->level[sv->n] = level, sv->v[sv->n++] = v;
+    return v;
+}
+
+void vk_astc_bc_readback(VkBuffer buf) { bc_back = buf, bc_back_bytes = 0; }
+VkDeviceSize vk_astc_bc_readback_take(void) {
+    VkDeviceSize n = bc_back_bytes;
+    bc_back = VK_NULL_HANDLE, bc_back_bytes = 0;
+    return n;
+}
+
+// What those blocks depend on besides the texture's own bytes, as one number: the decoder's and both encoders' programs
+// and the decoder's tables. The write-back puts it in its files' names, so a change of any of them leaves the files of
+// before unused. The SPIR-V is the committed one (runtime/gfx/vk/spv, tools/shaders/embed_spv.py): every build of one
+// commit gives the same number.
+uint32_t vk_astc_encoder_id(void) {
+    uint64_t h[] = {vk_texpre_hash(astc_decode_spv, sizeof astc_decode_spv), vk_texpre_hash(bc7_encode_spv, sizeof bc7_encode_spv),
+                    vk_texpre_hash(bc1_encode_spv, sizeof bc1_encode_spv), vk_texpre_hash(wunq_data, sizeof wunq_data),
+                    vk_texpre_hash(wunq_off, sizeof wunq_off),             vk_texpre_hash(cunq_data, sizeof cunq_data),
+                    vk_texpre_hash(cunq_off, sizeof cunq_off)};
+    return (uint32_t)vk_texpre_hash(h, sizeof h);
+}
+
+// Scratch per vk_astc_record: texels of at most this many bytes at a time (or one region, when larger), so a large
+// texture array (169 M texels, 677 MB as RGBA8, on monsters2) does not need its whole RGBA8 copy as scratch.
+#define CHUNK_OUT (32ull << 20)
+
+static VkDeviceSize region_out(const VkAstcRegion *r) { return (VkDeviceSize)r->w * r->h * r->slices * 4; }
+static VkDeviceSize region_bc(const VkAstcRegion *r, VkDeviceSize block) {   // BC blocks of a region: per 4x4
+    return (VkDeviceSize)((r->w + 3) / 4) * ((r->h + 3) / 4) * r->slices * block;
+}
+static VkDeviceSize region_in(const VkAstcRegion *r, uint32_t bw, uint32_t bh) {
+    return (VkDeviceSize)((r->w + bw - 1) / bw) * ((r->h + bh - 1) / bh) * r->slices * 16;
+}
+
+// A region over CHUNK_OUT cut into regions that fit one chunk: its slices apart, then bands of whole rows of ASTC and
+// BC blocks. The bands' texels follow each other as the region's did (readback unchanged). Without the cut, each
+// 8192x8192 layer of the title's terrain arrays took a 336 MiB scratch buffer of its own, made and freed per batch:
+// 10 of them, 1 353 ms on the replay thread of the Radeon 660M, in the 4.8 s frame of the startup logo (boot-bo2).
+// NULL when no region needs it.
+static VkAstcRegion *split_regions(const VkAstcRegion *rg, int n, uint32_t bw, uint32_t bh, int *out_n) {
+    int need = 0;
+    for (int i = 0; i < n; i++) need |= region_out(&rg[i]) > CHUNK_OUT;
+    if (!need) return NULL;
+    uint32_t step = bh % 4 == 0 ? bh : bh % 2 == 0 ? bh * 2 : bh * 4;   // a band height: a multiple of bh and of 4
+    size_t cap = 0;
+    for (int i = 0; i < n; i++) {
+        uint64_t row = (uint64_t)rg[i].w * 4, band = CHUNK_OUT / row / step * step;
+        if (!band) band = step;
+        cap += region_out(&rg[i]) > CHUNK_OUT ? (size_t)rg[i].slices * ((rg[i].h + band - 1) / band) : 1;
+    }
+    VkAstcRegion *rs = malloc(cap * sizeof *rs);
+    if (!rs) rt_fatal("vk: out of memory (ASTC regions)");
+    int m = 0;
+    for (int i = 0; i < n; i++) {
+        const VkAstcRegion *r = &rg[i];
+        if (region_out(r) <= CHUNK_OUT) { rs[m++] = *r; continue; }
+        uint64_t row = (uint64_t)r->w * 4, band = CHUNK_OUT / row / step * step;
+        if (!band) band = step;
+        VkDeviceSize bx = (r->w + bw - 1) / bw, slice = region_in(&(VkAstcRegion){.w = r->w, .h = r->h, .slices = 1}, bw, bh);
+        for (uint32_t s = 0; s < r->slices; s++)
+            for (uint32_t y = 0; y < r->h; y += (uint32_t)band) {
+                VkAstcRegion b = *r;
+                b.slices = 1, b.h = r->h - y < band ? r->h - y : (uint32_t)band;
+                b.src = r->src + s * slice + (VkDeviceSize)(y / bh) * bx * 16;
+                b.offset.y += (int32_t)y;
+                if (r->layers > 1) b.layer += s, b.layers = 1;   // a layer of an array region
+                else b.offset.z += (int32_t)s;
+                rs[m++] = b;
+            }
+    }
+    *out_n = m;
+    return rs;
+}
+
+static int astc_record(VkCommandBuffer cb, VkBuffer src, const VkAstcRegion *rg, int n, uint32_t bw, uint32_t bh,
+                       int srgb, VkImage img, VkImageAspectFlags aspect, int bc7, VkBuffer readback, VkBuffer bcback);
+static _Thread_local int store_cur;   // this call's image takes the direct store
+
+int vk_astc_record(VkCommandBuffer cb, VkBuffer src, VkDeviceSize src_size, const VkAstcRegion *rg, int n, uint32_t bw,
+                   uint32_t bh, int srgb, VkImage img, VkImageAspectFlags aspect, int bc7, VkBuffer readback) {
+    (void)src_size;
+    int m = n;
+    VkAstcRegion *split = split_regions(rg, n, bw, bh, &m);
+    VkBuffer bb = bc_back;
+    bc_back = VK_NULL_HANDLE;
+    store_cur = store_next, store_next = 0;
+    int ok = astc_record(cb, src, split ? split : rg, m, bw, bh, srgb, img, aspect, bc7, readback, bb);
+    free(split);
+    return ok;
+}
+
+static int astc_record(VkCommandBuffer cb, VkBuffer src, const VkAstcRegion *rg, int n, uint32_t bw, uint32_t bh,
+                       int srgb, VkImage img, VkImageAspectFlags aspect, int bc7, VkBuffer readback, VkBuffer bcback) {
+    static volatile int32_t n_fail;
+    VkCtx *c = vk_ctx();
+    if (!c || !vk_astc_gpu() || bw < 4 || bh < 4 || bw > 12 || bh > 12) return 0;
+    plat_mutex_lock_shared(&g_lock);
+    VkPipeline pipe = G.dev == c->device ? G.pipe : VK_NULL_HANDLE;
+    plat_mutex_unlock_shared(&g_lock);
+    if (!pipe) return 0;
+    // bc7: 1 the image is BC7, 2 BC1 (TexVkFormat.astc_bc7). FZFR_ASTC=check reads back the RGBA8 the decoder wrote,
+    // before the re-encoding: turning that off for it put RGBA8 rows into BC7 images (the menus scrambled, vis22).
+    if (!vk_astc_bc7()) bc7 = 0;
+    VkPipeline enc = bc7 == 2 ? G.enc1 : bc7 ? G.enc : VK_NULL_HANDLE;
+    VkDeviceSize blk = bc7 == 2 ? 8 : 16;
+    if (bc7 && !enc) return 0;
+    VkPipeline enc_img = bc7 == 2 ? G.enc1_img : bc7 ? G.enc_img : VK_NULL_HANDLE;
+    int direct = store_cur && !readback && !bcback && aspect == VK_IMAGE_ASPECT_COLOR_BIT && (bc7 ? enc_img != VK_NULL_HANDLE : G.dec_img != VK_NULL_HANDLE);
+    int dec_direct = direct && !bc7;   // RGBA8: the decoder stores; BC: the encoder
+    // A level whose size in blocks is not level 0's halved (a side not a power of two) keeps the copy: the view of its
+    // blocks is sized from level 0's, and the last row or column of blocks went missing (20 pixels, astore3).
+    for (int i = 0; direct && bc7 && i < n; i++) {
+        uint32_t L = rg[i].level, lw = store_w0 >> L ? store_w0 >> L : 1, lh = store_h0 >> L ? store_h0 >> L : 1;
+        uint32_t vw = ((store_w0 + 3) / 4) >> L, vh = ((store_h0 + 3) / 4) >> L;
+        if ((lw + 3) / 4 != (vw ? vw : 1) || (lh + 3) / 4 != (vh ? vh : 1)) direct = 0;
+    }
+    StoreViews *sv = NULL;   // made at the first view
+    // chunks of consecutive regions; scratch = the largest chunk's blocks, then its texels
+    VkDeviceSize out_total = 0, cap_in = 0, cap_out = 0, cap_bc = 0, ci = 0, co = 0, cb7 = 0;
+    for (int i = 0; i < n; i++) {
+        VkDeviceSize o = region_out(&rg[i]), b = region_in(&rg[i], bw, bh);
+        if (co && co + o > CHUNK_OUT) ci = co = cb7 = 0;
+        ci += b, co += o, cb7 += region_bc(&rg[i], blk), out_total += o;
+        if (ci > cap_in) cap_in = ci;
+        if (co > cap_out) cap_out = co;
+        if (cb7 > cap_bc) cap_bc = cb7;
+    }
+    if (!out_total) return 1;
+    vk_upload_work(out_total / 4);   // RGBA8 texels: bounds the batch's GPU time (vk_upload_flush_over)
+    VkDeviceSize al = c->props.limits.minStorageBufferOffsetAlignment;   // the texels bind at cap_in, BC7 at cap_in + cap_out
+    if (al < 16) al = 16;   // also the BC7 copy: its buffer offset must be a multiple of the 16-byte block
+    cap_in = (cap_in + al - 1) / al * al, cap_out = (cap_out + al - 1) / al * al;
+    if (!bc7 || direct) cap_bc = 0;
+    VkBufferCreateInfo bi = {.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = cap_in + cap_out + cap_bc,
+                             .usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT |
+                                      VK_BUFFER_USAGE_TRANSFER_DST_BIT};
+    VmaAllocationCreateInfo aci = {.usage = VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE};
+    VkBuffer sb = VK_NULL_HANDLE;
+    VmaAllocation sa = NULL;
+    static volatile int64_t alloc_ns, alloc_n;   // time in the scratch allocation
+    VkResult ar = VK_SUCCESS;
+    int fixed = 0;
+    if (bi.size <= FIXED_SCRATCH && !readback) {   // the caller holds the upload lock: fx_* need no lock of their own
+        if (!fx_tried) {
+            VkBufferCreateInfo fi = bi;
+            fi.size = FIXED_SCRATCH;
+            fx_tried = 1;
+            if (vmaCreateBuffer(svma(), &fi, &aci, &fx_buf, &fx_alloc, NULL) != VK_SUCCESS) fx_buf = VK_NULL_HANDLE;
+            rt_log("vk: ASTC fixed scratch of %llu MiB: %s", (unsigned long long)(FIXED_SCRATCH >> 20),
+                   fx_buf ? "made" : "failed, one buffer per call");
+        }
+        if (fx_buf) {   // its previous use (an earlier call or batch) has read and written it
+            sb = fx_buf, fixed = 1;
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+                        VK_ACCESS_2_TRANSFER_WRITE_BIT | VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT);
+        }
+    }
+    if (!fixed) {
+        uint64_t t_alloc = plat_now_ns();
+        ar = vmaCreateBuffer(svma(), &bi, &aci, &sb, &sa, NULL);
+        plat_add64(&alloc_ns, (int64_t)(plat_now_ns() - t_alloc)), plat_inc64(&alloc_n);
+    }
+    if (ar != VK_SUCCESS) {
+        if (plat_inc32(&n_fail) <= 16)
+            rt_log("vk: ASTC scratch buffer of %llu bytes failed: texture left undecoded",
+                   (unsigned long long)(cap_in + cap_out));
+        return 0;
+    }
+    plat_mutex_lock(&g_lock);
+    int need_tab = !G.tab_uploaded;
+    G.tab_uploaded = 1;
+    VkBuffer tab = G.tab;
+    plat_mutex_unlock(&g_lock);
+    if (need_tab) {   // first use on this device: the tables go up in this batch, before the dispatch
+        VkBuffer tb;
+        uint8_t *p = vk_staging(TAB_SIZE, &tb, NULL);
+        fill_tables(p);
+        VkBufferCopy cp = {0, 0, TAB_SIZE};
+        vkCmdCopyBuffer(cb, tb, tab, 1, &cp);
+    }
+    int timed = 0, whole = -1;
+    uint32_t id = 0;
+    uint8_t fp = (uint8_t)(bw * 13 + bh);
+    plat_mutex_lock(&t_lock);
+    time_init(c);
+    if (t_on > 0 && t_pool) {
+        time_poll_locked(c);
+        timed = 1;
+        id = ++t_id;
+        t_call[id % TA] = (TCall){.id = id, .w = rg[0].w, .h = rg[0].h, .regions = (uint32_t)n, .fp = fp, .complete = 1};
+        whole = time_slot(id, fp, out_total / 4, 1);
+        if (whole < 0) t_call[id % TA].complete = 0;
+    }
+    VkQueryPool tpool = t_pool;
+    plat_mutex_unlock(&t_lock);
+    if (whole >= 0) vkCmdWriteTimestamp2(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, tpool, 2 * (uint32_t)whole);
+    VkDescriptorBufferInfo dbi[3] = {{sb, 0, cap_in}, {sb, cap_in, cap_out}, {tab, 0, TAB_SIZE}};
+    VkWriteDescriptorSet w[3];
+    for (int i = 0; i < 3; i++)
+        w[i] = (VkWriteDescriptorSet){.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = (uint32_t)i,
+                                      .descriptorCount = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                      .pBufferInfo = &dbi[i]};
+    VkDescriptorBufferInfo ebi[2] = {{sb, cap_in, cap_out}, {sb, cap_in + cap_out, cap_bc ? cap_bc : 16}};
+    VkWriteDescriptorSet ew[2];
+    for (int i = 0; i < 2; i++)
+        ew[i] = (VkWriteDescriptorSet){.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = (uint32_t)i,
+                                       .descriptorCount = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                       .pBufferInfo = &ebi[i]};
+    VkBufferImageCopy *copies = calloc((size_t)n, sizeof *copies);
+    VkBufferCopy *bcp = calloc((size_t)n, sizeof *bcp);
+    if (!copies || !bcp) rt_fatal("vk: out of memory (ASTC regions)");
+    VkDeviceSize rb_off = 0;
+    int chunks = 0;
+    uint64_t rec0 = tex_tt_on ? plat_now_ns() : 0;   // the recording loop's wall time (FZFR_TEX_TIMING)
+    for (int i0 = 0; i0 < n; chunks++) {
+        int i1 = i0;
+        VkDeviceSize in = 0, out = 0;
+        for (; i1 < n && (i1 == i0 || out + region_out(&rg[i1]) <= CHUNK_OUT); i1++) {
+            bcp[i1 - i0] = (VkBufferCopy){rg[i1].src, in, region_in(&rg[i1], bw, bh)};
+            in += region_in(&rg[i1], bw, bh), out += region_out(&rg[i1]);
+        }
+        if (chunks)   // the previous chunk's dispatches and image copy are done with the scratch
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+                        VK_ACCESS_2_TRANSFER_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_READ_BIT,
+                        VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+                        VK_ACCESS_2_TRANSFER_WRITE_BIT | VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT);
+        uint64_t ax = rec0 ? plat_now_ns() : 0, ax1;
+        vkCmdCopyBuffer(cb, src, sb, (uint32_t)(i1 - i0), bcp);
+        mem_barrier(cb, VK_PIPELINE_STAGE_2_COPY_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
+                    VK_ACCESS_2_SHADER_STORAGE_READ_BIT);
+#define AX(k) do { if (rec0) { ax1 = plat_now_ns(); __atomic_add_fetch(&tex_tt[k], (int64_t)(ax1 - ax), __ATOMIC_RELAXED); ax = ax1; } } while (0)
+        AX(TT_AX_IN);
+        int slot = -1;   // the timestamps bracket this chunk's dispatches: the first waits for the blocks copy
+        if (timed) {
+            plat_mutex_lock(&t_lock);
+            slot = time_slot(id, fp, out / 4, 0);
+            if (slot < 0) t_call[id % TA].complete = 0;
+            plat_mutex_unlock(&t_lock);
+        }
+        if (slot >= 0) vkCmdWriteTimestamp2(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, tpool, 2 * (uint32_t)slot);
+        vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, pipe);
+        if (dec_direct) vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, G.dec_img);
+        else rec_push(G.push, cb, VK_PIPELINE_BIND_POINT_COMPUTE, G.layout, 0, 3, w);
+        VkDeviceSize ib = 0, ob = 0;
+        for (int i = i0; i < i1; i++) {
+            const VkAstcRegion *r = &rg[i];
+            uint32_t bx = (r->w + bw - 1) / bw, by = (r->h + bh - 1) / bh;
+            Push pc = {.in_base = (uint32_t)(ib / 16), .out_base = (uint32_t)(ob / 4), .width = r->w, .height = r->h,
+                       .bw = bw, .bh = bh, .bx = bx, .bslice = bx * by, .srgb = (uint32_t)(srgb != 0)};
+            if (dec_direct) {   // into the image's level (vk_astc_store_ok)
+                VkImageView v = store_view(&sv, img, r->level, VK_FORMAT_R32_UINT);
+                if (!v) { ib += region_in(r, bw, bh), ob += region_out(r); continue; }   // left undecoded
+                VkDescriptorImageInfo ii = {.imageView = v, .imageLayout = VK_IMAGE_LAYOUT_GENERAL};
+                VkWriteDescriptorSet dw[3] = {w[0], w[1], w[2]};
+                dw[1].descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, dw[1].pBufferInfo = NULL, dw[1].pImageInfo = &ii;
+                rec_push(G.push, cb, VK_PIPELINE_BIND_POINT_COMPUTE, G.layout_dec_img, 0, 3, dw);
+                pc.out_base = r->layer + (uint32_t)r->offset.z, pc.oy = (uint32_t)r->offset.y, pc.ox = (uint32_t)r->offset.x;
+            }
+            vkCmdPushConstants(cb, dec_direct ? G.layout_dec_img : G.layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof pc, &pc);
+            uint32_t bpw = bw * bh <= 64 ? 64 / (bw * bh) : 1;   // blocks per workgroup, as astc_decode.comp main
+            vkCmdDispatch(cb, (bx + bpw - 1) / bpw, by, r->slices);
+            copies[i - i0] = (VkBufferImageCopy){.bufferOffset = cap_in + ob, .bufferRowLength = r->w,
+                                                 .bufferImageHeight = r->h,
+                                                 .imageSubresource = {aspect, r->level, r->layer, r->layers > 1 ? r->layers : 1},
+                                                 .imageOffset = r->offset, .imageExtent = {r->w, r->h, r->layers > 1 ? 1 : r->slices}};
+            ib += region_in(r, bw, bh), ob += region_out(r);
+            n_texels += (uint64_t)r->w * r->h * r->slices;
+            if (rec0) __atomic_add_fetch(&tex_tt[TT_AX_SLICES], (int64_t)r->slices, __ATOMIC_RELAXED),
+                      __atomic_add_fetch(&tex_tt[TT_AX_TEXELS], (int64_t)r->w * r->h * r->slices, __ATOMIC_RELAXED);
+        }
+        if (slot >= 0)
+            vkCmdWriteTimestamp2(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, tpool, 2 * (uint32_t)slot + 1);
+        if (dec_direct)   // the texels are in the image: what samples or copies it later waits
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+        AX(TT_AX_DEC);
+        VkDeviceSize chunk_bc = 0;   // this chunk's BC bytes, at cap_in + cap_out
+        if (enc && direct) {   // RGBA8 texels -> BC blocks, stored into the image's levels (vk_astc_store_ok)
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_READ_BIT);
+            vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, enc_img);
+            VkDeviceSize ob2 = 0;
+            for (int i = i0; i < i1; i++) {
+                const VkAstcRegion *r = &rg[i];
+                VkImageView v = store_view(&sv, img, r->level, bc7 == 2 ? VK_FORMAT_R32G32_UINT : VK_FORMAT_R32G32B32A32_UINT);
+                if (!v) { ob2 += region_out(r); continue; }   // left undecoded, as a failed scratch
+                VkDescriptorImageInfo ii = {.imageView = v, .imageLayout = VK_IMAGE_LAYOUT_GENERAL};
+                VkWriteDescriptorSet dw[2] = {
+                    {.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = 0, .descriptorCount = 1,
+                     .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .pBufferInfo = &ebi[0]},
+                    {.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = 1, .descriptorCount = 1,
+                     .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, .pImageInfo = &ii}};
+                rec_push(G.push, cb, VK_PIPELINE_BIND_POINT_COMPUTE, G.layout_img, 0, 2, dw);
+                uint32_t ex = (r->w + 3) / 4, ey = (r->h + 3) / 4;
+                Push pc = {.in_base = (uint32_t)(ob2 / 4), .out_base = r->layer + (uint32_t)r->offset.z, .width = r->w,
+                           .height = r->h, .bw = ex, .bh = ex * ey, .bx = (uint32_t)r->offset.y / 4,
+                           .bslice = (uint32_t)r->offset.x / 4};
+                vkCmdPushConstants(cb, G.layout_img, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof pc, &pc);
+                vkCmdDispatch(cb, (ex + 7) / 8, (ey + 7) / 8, r->slices);
+                ob2 += region_out(r);
+            }
+            // The blocks are in the image: what samples or copies it later (the batch's end, the next chunk) waits
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+        } else if (enc) {   // RGBA8 texels -> BC7 or BC1 blocks, copied instead of the texels
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_READ_BIT);
+            vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, enc);
+            rec_push(G.push, cb, VK_PIPELINE_BIND_POINT_COMPUTE, G.layout, 0, 2, ew);
+            VkDeviceSize ob2 = 0, eb = 0;
+            for (int i = i0; i < i1; i++) {
+                const VkAstcRegion *r = &rg[i];
+                uint32_t ex = (r->w + 3) / 4, ey = (r->h + 3) / 4;
+                Push pc = {.in_base = (uint32_t)(ob2 / 4), .out_base = (uint32_t)(eb / blk), .width = r->w,
+                           .height = r->h, .bw = ex, .bh = ex * ey};
+                vkCmdPushConstants(cb, G.layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof pc, &pc);
+                vkCmdDispatch(cb, (ex + 7) / 8, (ey + 7) / 8, r->slices);
+                copies[i - i0].bufferOffset = cap_in + cap_out + eb;
+                copies[i - i0].bufferRowLength = ex * 4, copies[i - i0].bufferImageHeight = ey * 4;
+                // The extent in whole blocks too, or up to the level's edge (VUID 00207/00208): FZFr writes 1017x107
+                // texels of its ASTC terrain arrays, kept as BC7, into 1024-wide levels (wval43).
+                if (r->lw && r->lh) {
+                    uint32_t ew = r->lw - (uint32_t)r->offset.x, eh = r->lh - (uint32_t)r->offset.y;
+                    copies[i - i0].imageExtent.width = ex * 4 < ew ? ex * 4 : ew;
+                    copies[i - i0].imageExtent.height = ey * 4 < eh ? ey * 4 : eh;
+                }
+                ob2 += region_out(r), eb += region_bc(r, blk);
+            }
+            chunk_bc = eb;
+        }
+        AX(TT_AX_ENC);
+        if (!direct) {
+            mem_barrier(cb, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT,
+                        VK_PIPELINE_STAGE_2_COPY_BIT, VK_ACCESS_2_TRANSFER_READ_BIT);
+            vkCmdCopyBufferToImage(cb, sb, img, VK_IMAGE_LAYOUT_GENERAL, (uint32_t)(i1 - i0), copies);
+        }
+        AX(TT_AX_IMG);
+        if (bcback && chunk_bc) {   // the blocks also go to the write-back buffer (the barrier before the image copy covers it)
+            VkBufferCopy bcc = {cap_in + cap_out, bc_back_bytes, chunk_bc};
+            vkCmdCopyBuffer(cb, sb, bcback, 1, &bcc);
+            bc_back_bytes += chunk_bc;
+        }
+        if (readback) {
+            VkBufferCopy rc = {cap_in, rb_off, out};
+            vkCmdCopyBuffer(cb, sb, readback, 1, &rc);
+            rb_off += out;
+        }
+        i0 = i1;
+    }
+    if (readback || bcback)
+        mem_barrier(cb, VK_PIPELINE_STAGE_2_COPY_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_2_HOST_BIT,
+                    VK_ACCESS_2_HOST_READ_BIT);
+    if (whole >= 0) vkCmdWriteTimestamp2(cb, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, tpool, 2 * (uint32_t)whole + 1);
+    if (rec0) __atomic_add_fetch(&tex_tt[TT_ASTC_REC], (int64_t)(plat_now_ns() - rec0), __ATOMIC_RELAXED);
+    if (timed) {
+        plat_mutex_lock(&t_lock);
+        t_call[id % TA].chunks = (uint32_t)chunks;
+        plat_mutex_unlock(&t_lock);
+    }
+    if ((n_dispatch + (uint64_t)n) / 1024 != n_dispatch / 1024 || !n_dispatch) {
+        rt_log("vk: ASTC: %llu regions, %.1f M texels decoded on the GPU so far; scratch allocations %lld, %.1f ms",
+               (unsigned long long)(n_dispatch + (uint64_t)n), (double)n_texels / 1e6, (long long)alloc_n, alloc_ns / 1e6);
+        vk_astc_time_summary();
+    }
+    n_dispatch += (uint64_t)n;
+    free(copies), free(bcp);
+    if (sv) vk_defer_call(store_views_free, sv);   // the views go once this upload batch is done
+    if (!fixed) vk_defer_buffer_in(svma(), sb, sa);
+    return 1;
+}
+
+void vk_astc_release(void) {
+    VkCtx *c = vk_ctx();
+    vk_astc_time_summary();
+    plat_mutex_lock(&t_lock);
+    if (c && t_pool && t_dev == c->device) vkDestroyQueryPool(c->device, t_pool, NULL);
+    t_pool = VK_NULL_HANDLE, t_dev = VK_NULL_HANDLE;
+    plat_mutex_unlock(&t_lock);
+    plat_mutex_lock(&g_lock);
+    if (c && G.dev == c->device) {
+        if (G.pipe) vkDestroyPipeline(c->device, G.pipe, NULL);
+        if (G.enc) vkDestroyPipeline(c->device, G.enc, NULL);
+        if (G.enc1) vkDestroyPipeline(c->device, G.enc1, NULL);
+        if (G.layout) vkDestroyPipelineLayout(c->device, G.layout, NULL);
+        if (G.dsl) vkDestroyDescriptorSetLayout(c->device, G.dsl, NULL);
+        if (G.tab) vmaDestroyBuffer(c->vma, G.tab, G.tab_alloc);
+        if (fx_buf) vmaDestroyBuffer(svma(), fx_buf, fx_alloc);
+    }
+    // the scratch allocator outlived the device: a second device (probes, a restart) got the stale one
+    if (svma_) { vmaDestroyAllocator(svma_); svma_ = NULL; svma_once = (PlatOnce)PLAT_ONCE_INIT; }
+    fx_buf = VK_NULL_HANDLE, fx_alloc = NULL, fx_tried = 0;
+    memset(&G.dsl, 0, sizeof G - offsetof(__typeof__(G), dsl));
+    G.dev = VK_NULL_HANDLE;
+    G.mode = -1;
+    G.bc7 = -1;
+    G.failed = 0;
+    plat_mutex_unlock(&g_lock);
+}
+

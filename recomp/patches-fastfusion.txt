@@ -1,0 +1,48 @@
+# Code patches for Fast Fusion v0 (build id e76e60ef4fe21dec). See recomp/patches.py for the format.
+# main: 14 spin waits
+spin main 57000 57000   # 1 instructions; loads
+spin main 256b08 256b10   # 3 instructions; loads
+spin main 256b68 256b70   # 3 instructions; loads
+spin main 256bd4 256bdc   # 3 instructions; loads
+spin main 35262c 352648   # 8 instructions; loads
+spin main 352de8 352e04   # 8 instructions; loads
+spin main 356440 35645c   # 8 instructions; loads
+spin main 35762c 357648   # 8 instructions; loads
+spin main 3588b0 3588ec   # 16 instructions; loads
+spin main 358fc8 359004   # 16 instructions; loads
+spin main 359bc4 359c00   # 16 instructions; loads
+spin main 35a384 35a408   # 12 instructions; loads
+spin main 35a644 35a6c8   # 12 instructions; loads
+spin main 4c27d0 4c27d8   # 3 instructions; loads
+# subsdk0: 6 spin waits
+spin subsdk0 72060 72068   # 3 instructions; loads
+spin subsdk0 73264 73268   # 2 instructions; loads
+spin subsdk0 75be0 75be8   # 3 instructions; loads
+spin subsdk0 109b48 109c1c   # 8 instructions; loads
+spin subsdk0 20d0e0 20d0e8   # 3 instructions; loads
+spin subsdk0 2375f0 237600   # 5 instructions; loads
+# subsdk1: 0 spin waits
+# sdk: 5 spin waits
+spin sdk 24b04c 24b054   # 3 instructions; loads
+spin sdk 24b0cc 24b0d0   # 2 instructions; loads
+spin sdk 2f7504 2f7518   # 6 instructions; loads
+spin sdk 557004 557024   # 9 instructions; loads
+spin sdk 686f40 6870a4   # 32 instructions; loads
+
+# The game's render targets have 1.75 GiB, too little for a 3D picture drawn at 3840x2160 (Render resolution: Native):
+# a target without memory crashed it. 3 GiB: the memory, its heap. Textures come in blocks of 128 MiB and none can be
+# larger: blocks of 256 MiB (the block, its usable part, its pool).
+set memblocks FZFR_MEM_BLOCKS 1
+site memblocks main 11d1fc 52a10001 52a20001
+site memblocks main 11d224 32143be2 32143fe2
+site memblocks main 11d28c 52a10002 52a20002
+site memblocks main 11d908 52ae0001 52b80001
+site memblocks main 11d930 52ae0002 52b80002
+
+# A render target given back to the pool of reusable ones is sometimes in it already: the first frame of a 3D picture as
+# large as the finished one (Render resolution: Native picked during a race) gives one back twice, two users then have
+# it, and one of them uses it after it was deleted. The earlier entry goes (game_video.c host_give_back).
+set giveback FZFR_GIVE_BACK 1
+site giveback main f7874 f9400aa8 9418a223   # ldr x8, [x21, #0x10] -> bl host_give_back (patch page + 0x100)
+site giveback main f57a0 f9400aa8 9418aa58   # same, the routine for pictures
+site giveback main f568c f9400a68 9418aaa1   # ldr x8, [x19, #0x10] -> bl host_give_back_target (+ 0x110): a camera's
