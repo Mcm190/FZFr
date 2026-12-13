@@ -8,6 +8,8 @@ This is an independent project, unaffiliated with Nintendo or Shin’en Multimed
 
 FZFr is an experimental x86-64 recompiler for a **Fast Fusion v0** NUP, title ID `040041E0212AE000`. The Linux build with the runtime starts the game using precompiled CPU blocks, with Lichii and Dynarmic providing the rest of the CPU and console environment. A race has not been verified.
 
+**This version is a hybrid, not yet a full static recompilation.** It still relies on an emulator runtime and its JIT for part of the game. The project is moving to lifting the whole game to C and compiling it natively, with no JIT. See [the plan](recomp/PLAN.md).
+
 ## Run a generated Linux build
 
 After generating the executable, keep your source NUP available. For example, if you chose the local folder, launch it with
