@@ -211,6 +211,19 @@ def install(game: Path, runtime: Path, work: Path, target: str) -> None:
             shutil.copy2(runtime / rel, part)
             part.replace(out)
             emit("progress", n + 1, len(files))
+    if target == "windows":
+        # AMD FSR 3.1 is the default upscaler (cfg.c): on Linux it is built into the binary, on Windows AMD's signed
+        # FidelityFX DLLs sit beside FZFr.exe. Fetch them now so FSR 3.1 works on first launch; non-fatal offline
+        # because the in-game Graphics settings can download them later (libs_fetch.cpp).
+        import libs
+
+        try:
+            fetched = libs.ensure("fsr3", game, "windows", quiet=True)
+            if fetched:
+                print(f"install: fetched FSR 3.1 ({', '.join(fetched)})", file=sys.stderr)
+        except Exception as e:
+            print(f"install: could not fetch FSR 3.1 ({e}); the in-game Graphics menu can download it later",
+                  file=sys.stderr)  # fmt: skip
     shutil.rmtree(work, ignore_errors=True)
 
 

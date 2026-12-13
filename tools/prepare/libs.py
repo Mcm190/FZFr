@@ -21,7 +21,9 @@ import argparse
 import csv
 import hashlib
 import http.client
+import os
 import platform
+import ssl
 import sys
 import time
 import urllib.request
@@ -29,10 +31,22 @@ from contextlib import suppress
 from pathlib import Path
 from typing import NamedTuple
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update import FETCH_TIMEOUT, emit, ssl_context  # noqa: E402
-
+FETCH_TIMEOUT = 60
 TABLE = Path(__file__).resolve().with_name("libs.tsv")
+
+
+def emit(*parts: object) -> None:
+    print(" ".join(str(p) for p in parts), flush=True)
+
+
+def ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    if not os.environ.get("SSL_CERT_FILE") and not ctx.cert_store_stats().get("x509_ca"):
+        for pat in ("lib*/python3*/site-packages/pip/_vendor/certifi/cacert.pem",
+                    "Lib/site-packages/pip/_vendor/certifi/cacert.pem"):  # fmt: skip
+            for pem in Path(sys.prefix).glob(pat):
+                return ssl.create_default_context(cafile=str(pem))
+    return ctx
 
 
 class Lib(NamedTuple):
@@ -70,7 +84,7 @@ def missing(args: argparse.Namespace) -> None:
     emit("done")
 
 
-def download(lib: Lib, dest: Path, done: int, total: int, retries: int = 3) -> int:
+def download(lib: Lib, dest: Path, done: int, total: int, retries: int = 3, quiet: bool = False) -> int:
     """lib into dest through a .part file renamed only once its size and sha256 match; returns done + its bytes."""
     part = dest / (lib.file + ".part")
     step = max(1, total // 200)
@@ -82,7 +96,7 @@ def download(lib: Lib, dest: Path, done: int, total: int, retries: int = 3) -> i
                 while chunk := r.read(1 << 20):
                     f.write(chunk)
                     h.update(chunk)
-                    if (done + got) // step != (done + got + len(chunk)) // step:
+                    if not quiet and (done + got) // step != (done + got + len(chunk)) // step:
                         emit("progress", done + got + len(chunk), total)
                     got += len(chunk)
                     if got > lib.size:
@@ -98,16 +112,26 @@ def download(lib: Lib, dest: Path, done: int, total: int, retries: int = 3) -> i
         part.unlink()
         raise ValueError(f"{lib.file} came damaged ({got} of {lib.size} bytes or another sha256): try again")
     part.replace(dest / lib.file)
-    emit("ready", lib.file)
+    if not quiet:
+        emit("ready", lib.file)
     return done + got
 
 
-def fetch(args: argparse.Namespace) -> None:
-    libs = absent(args)
-    args.dir.mkdir(parents=True, exist_ok=True)
-    total, done = sum(lib.size for lib in libs), 0
+def ensure(features: str, dest: Path, os_name: str | None = None, quiet: bool = False) -> list[str]:
+    """Download any missing pinned libraries for features into dest; returns the filenames fetched."""
+    libs = [lib for lib in wanted(features, os_name or this_os()) if not (dest / lib.file).is_file()]
+    if not libs:
+        return []
+    dest.mkdir(parents=True, exist_ok=True)
+    total, done, got = sum(lib.size for lib in libs), 0, []
     for lib in libs:
-        done = download(lib, args.dir, done, total)
+        done = download(lib, dest, done, total, quiet=quiet)
+        got.append(lib.file)
+    return got
+
+
+def fetch(args: argparse.Namespace) -> None:
+    ensure(args.features, args.dir, args.os)
     emit("done")
 
 
