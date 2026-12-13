@@ -1,18 +1,25 @@
 <div align="center">
   <img src="docs/images/logo.svg" width="128" alt="FZFr logo">
   <h1>FZFr</h1>
-  <p><strong>A native PC static recompilation of FAST Fusion</strong></p>
+  <p><strong>A 100% native PC static recompilation of FAST Fusion — no emulator, no JIT</strong></p>
   <p>
-    <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-ff4d6d?style=flat-square" alt="Release v1.0.0"></a>
+    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-ff4d6d?style=flat-square" alt="Release v1.0.0"></a>
+    <img src="https://img.shields.io/badge/type-Static%20Recompilation-00c896?style=flat-square" alt="Static Recompilation">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
     <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
   </p>
 </div>
 
-**FZFr** builds a native x86-64 PC executable of **FAST Fusion** on your own computer from your own copy of the game.
-The game's ARM64 code is statically recompiled to C and compiled directly to native machine code, with its graphics
-translated to SPIR-V and rendered on **Vulkan 1.3**. There is no emulator and no JIT.
+**FZFr** is a **full static recompilation** that turns your own copy of **FAST Fusion** into a true native x86-64 PC
+program — **no emulator, no JIT, and no external emulator host**.
+
+- **ARM64 → C → Native x86-64**: Every function in the game's executables (`exefs/`) is statically lifted ahead of time
+  into C and compiled with Clang/Zig into a standard native PC binary.
+- **SM86 Shaders → GLSL → SPIR-V**: The game's Switch 2 GPU shaders are statically decoded and compiled ahead of time to
+  SPIR-V for native **Vulkan 1.3** rendering.
+- **Native PC Runtime**: A lightweight C/C++ runtime implements the console OS, audio, input, and NVN2-to-Vulkan
+  layer directly on Windows and Linux.
 
 > [!IMPORTANT]
 > **You need your own, legally dumped copy of FAST Fusion.** Nothing from the game is in this repository or in the
@@ -35,7 +42,7 @@ translated to SPIR-V and rendered on **Vulkan 1.3**. There is no emulator and no
 
 ## Download and play
 
-1. Download the setup for your system from [**Releases**](../../releases/latest):
+1. Download the setup for your system from [**Releases**](https://github.com/Mcm190/FZFr/releases/latest):
    - **Windows**: `FZFr-Setup-1.0.0-windows.exe`
    - **Linux**: `FZFr-Setup-1.0.0-x86_64.AppImage` (`chmod +x` first)
 2. Open it, pick your copy of the game (`.nup` or `exefs/` + `romfs/` folders) and a destination folder, then click **Build**.
