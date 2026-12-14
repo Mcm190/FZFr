@@ -1,5 +1,5 @@
 name: Release
-run-name: ${{ (github.ref_type == 'tag' || inputs.publish) && 'Release' || 'Build' }} FZFr from ${{ github.ref_name }}
+run-name: ${{ (github.event_name == 'push' || inputs.publish) && 'Release' || 'Build' }} FZFr from ${{ github.ref_name }}
 
 on:
   push:
@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.version.outputs.version }}
+      published: ${{ steps.existing.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,6 +38,16 @@ jobs:
           grep -F "FZFr-Setup-$version-windows.exe" README.md
           grep -F "FZFr-Setup-$version-x86_64.AppImage" README.md
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Skip duplicate builds for a published release
+        id: existing
+        if: github.event_name == 'push' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" --json url; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check sources and test race timing
         run: |
           python3 tools/check_source.py
@@ -46,6 +57,7 @@ jobs:
 
   build:
     needs: check
+    if: needs.check.outputs.published != 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     strategy:
@@ -70,6 +82,12 @@ jobs:
             echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
           fi
           python3 -c 'from compression import zstd'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build/dist/dl/zig-x86_64-*
+          key: zig-${{ matrix.target }}-${{ hashFiles('tools/build/dist.py') }}
+      - name: Fetch and verify Zig compilers
+        run: python3 tools/build/fetch_zig.py ${{ matrix.target }}
       - name: Build Linux runtime
         if: matrix.target == 'linux'
         run: |
