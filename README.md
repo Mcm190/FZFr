@@ -8,6 +8,7 @@
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
     <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
+    <a href="https://playported.com/ports/3790-fast-fusion/"><img src="https://playported.com/badge.svg" height="20" alt="Listed on PlayPorted"></a>
   </p>
 </div>
 
