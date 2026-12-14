@@ -361,6 +361,7 @@ void ctl_run(char *line);                                  // one ctl command no
 void rt_shot_request(const char *path);                    // the next presented frame to path, full size (boot.c)
 int ov_movie_playing(void);  // ov_codec.c: a full-screen movie (1280 wide or more) gave a frame in the last half second
 uint64_t frame_step_ticks(void);                           // game time since the first present in 60 Hz ticks (input scripts)
+uint32_t frame_step_draw(uint32_t mode, uint32_t flags);   // engine update: set bit 1 when this step should draw
 // game time in the order A B B A (repeated; B A A B with FZFR_AB_INVERT=1); rt_ab() is 1 in the B blocks, 0 in A
 // blocks, before the world clock and without FZFR_AB. rt_knob(name, def) reads the switch FZFR_<name> once per call
 // (def when unset): 0 off, 2 for "ab" (on in the B blocks only), 3 for "ba" (on in the A blocks only: a switch that is

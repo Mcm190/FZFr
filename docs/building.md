@@ -51,3 +51,16 @@ build/FZFr --exefs DUMP/exefs --romfs DUMP/romfs --profile local/profile --boot
 
 The C, the shaders and the program made from your dump stay in `build/` and `local/`, which git ignores. They contain the
 game: do not share them.
+
+## Publishing a release
+
+Update the project version in `pyproject.toml`, the README badge and filenames, and add a matching
+`## X.Y.Z` entry to `CHANGELOG.md`. Push the changes to `main`.
+
+In **Actions → Release → Run workflow**, select `main`. Leave **Publish** unchecked for a test build
+or check it to create the version tag and publish both installers. Alternatively, pushing a matching
+`vX.Y.Z` tag runs the publishing workflow automatically. Use one method per version.
+
+The workflow checks the sources and timing tests, then builds the two runtime-only packages on
+separate Linux runners. After both succeed, the publishing job checks their headers and creates the
+release with the changelog entry and `SHA256SUMS.txt`. Test builds stay in Actions for seven days.

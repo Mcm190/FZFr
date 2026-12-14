@@ -1,6 +1,6 @@
 [project]
 name = "fzfr"
-version = "1.0.2"
+version = "1.0.3"
 description = "FZFr: a static recompilation for PC of a Switch 2 racing game: generator and analysis tools"
 requires-python = ">=3.14"
 dependencies = ["fonttools>=4.68", "lz4>=4.4", "numpy>=2.3"]

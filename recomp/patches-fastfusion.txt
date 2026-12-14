@@ -46,3 +46,7 @@ set giveback FZFR_GIVE_BACK 1
 site giveback main f7874 f9400aa8 9418a223   # ldr x8, [x21, #0x10] -> bl host_give_back (patch page + 0x100)
 site giveback main f57a0 f9400aa8 9418aa58   # same, the routine for pictures
 site giveback main f568c f9400a68 9418aaa1   # ldr x8, [x19, #0x10] -> bl host_give_back_target (+ 0x110): a camera's
+
+# Keep the engine's fixed updates running when rendering falls behind. The host writes the engine's draw flag.
+set frameskip FZFR_FRAME_SKIP 1
+site frameskip main fac74 b9006a68 9418952b   # str w8, [x19, #0x68] -> bl host_frame_skip (+ 0x120)

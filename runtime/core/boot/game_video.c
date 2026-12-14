@@ -332,9 +332,15 @@ static uint64_t give_back(uint64_t pool, uint64_t texture) {
 static void host_give_back(Cpu *c) { c->x[8] = give_back(c->x[21], c->x[19]); }
 static void host_give_back_target(Cpu *c) { c->x[8] = give_back(c->x[19], c->x[22]); }
 
+static void host_frame_skip(Cpu *c) {
+    uint8_t *timer = (uint8_t *)(uintptr_t)c->x[19];
+    *(uint32_t *)(timer + 0x68) = frame_step_draw(*(uint32_t *)(timer + 0x64), (uint32_t)c->x[8]);
+}
+
 void game_video_hosts(uint64_t page) {
     rt_register_host(page + 0x100, host_give_back);
     rt_register_host(page + 0x110, host_give_back_target);
+    rt_register_host(page + 0x120, host_frame_skip);
 }
 
 int game_video_render_size(const char *quality, int *w, int *h) {

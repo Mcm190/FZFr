@@ -28,5 +28,22 @@ Select a race as usual. The game drives the local ship with its own AI while the
 You still control menus and can pause or advance past results. Use a test profile because the game
 can save race results. Omit the environment variable to drive manually.
 
-For timing tests, `FZFR_DEBUG_RENDER_FPS=25` caps the renderer at 25 FPS while leaving the selected
-game frame rate in place. The debug log counts game presents and interval ticks every two seconds.
+## Race timing
+
+With turbo off, try `FZFR_DEBUG_RENDER_FPS=24` with `FZFR_FPS=60`, then `FZFR_FPS=30`. The debug cap
+limits rendering independently of the selected rate. In a race, expect about 24 game presents and
+60 game ticks per second in the debug log. Check that ten seconds on the race timer take ten seconds
+on a wall clock. Repeat with `FZFR_FRAMEGEN=2 FZFR_TRACE=present` to check the roughly 48 Vulkan
+presents per second separately. The display's refresh rate can affect how evenly they appear.
+
+The engine runs up to four fixed updates per picture. Sustained rates below 15 FPS or a CPU that
+cannot run 60 updates per second can still cause slowdown. Long stalls reset the schedule. Set
+`FZFR_FRAME_SKIP=0` at launch to compare the original fixed cadence. This patch requires regenerating
+the game code and rebuilding the runtime.
+
+To check the scheduler with a simulated clock, run from the repository root with an existing `build/` directory.
+
+```sh
+clang -Iruntime/core/base -Iruntime/core/hacks -Iruntime/cpu tools/debug/frame_step_test.c runtime/core/boot/game.c -o build/frame_step_test
+build/frame_step_test
+```

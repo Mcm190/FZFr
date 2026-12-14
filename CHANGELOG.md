@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3
+
+- Fixed slow motion when rendering falls below the selected 30 or 60 FPS. The game can now run up to four physics and gameplay updates per rendered frame to keep the race at normal speed.
+- Improved the spacing of generated frames when rendering falls behind. At 24 rendered FPS, 2× frame generation can send about 48 frames per second to the display.
+
+### Testing and limits
+
+In Linux race tests on a Radeon RX 9070 XT with rendering capped at 24 and 25 FPS, the race timer kept pace with the wall clock at both settings. At 24 FPS with 2× generation we measured about 48 Vulkan presents per second. These were simulated slowdowns on a desktop. Steam Deck performance remains unverified.
+
+- The CPU still needs to run 60 updates per second. Below 15 rendered FPS, or during long stalls, the game can still slow down.
+- Generated frames can show artifacts around the HUD and moving objects. A fixed 60 Hz display can show uneven motion at 48 FPS.
+- Set `FZFR_FRAME_SKIP=0` at launch to restore the original update behavior if you encounter a regression.
+- The rare AMD GPU hang reported in 1.0.2 remains unresolved.
+
 ## 1.0.2
 
 - Fixed missing trees and grass, and large stray shapes across the track, seen on NVIDIA cards. The copy of game memory kept in video memory could miss what the GPU itself wrote while a track loaded, and kept the old bytes from then on. Reproduced and fixed on an RTX 3060. The shader change in 1.0.1 was not the cause.

@@ -1495,9 +1495,11 @@ int vk_fg_frame(VkImage src, int sw, int sh, const int crop[4], uint64_t at, VkI
         return 0;
     }
     if (dump) dump_write(F.fence[slot]);
-    // the step from the game's interval in whole vsync ticks (the average lags ~8 frames behind a change of rate;
-    // under the turbo frame generation is off)
-    *step = (uint64_t)(game_ticks() * (1e9 / 60)) / (uint64_t)n;
+    // Keep the nominal spacing near the cap. When rendering falls behind, spread the flips across the
+    // measured period: 24 fps at 2x needs 20.8 ms between pictures even with the game set to 60.
+    uint64_t period = (uint64_t)game_ticks() * 1000000000ull / 60;
+    if (F.interval > period + period / 20) period = F.interval;
+    *step = period / (uint64_t)n;
     F.frames++, F.made_total += (uint64_t)(n - 1);
     if (n != F.logged_mult || F.frames % (cfg_get("FZFR_FG_LOG_EVERY") && atoll(cfg_get("FZFR_FG_LOG_EVERY")) > 0 ? (uint64_t)atoll(cfg_get("FZFR_FG_LOG_EVERY")) : 1800) == 0) {   // ~1 min at 30 fps
         F.logged_mult = n;
