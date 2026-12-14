@@ -31,6 +31,12 @@
 //   submission, exact byte ranges, before the fence signals (vk_mem_mirror_end).
 // - FZFR_MEMORY=verify: every submission also copies up to VERIFY_BYTES of mirror pages, round robin, into host memory;
 //   at its fence the pages the CPU has not written since their sync are compared with guest memory.
+// - A GPU write into a pool with no mirror yet lands in the imported buffer. The mirror's whole-range copy runs in a
+//   prologue, before the commands of the part being recorded, so a mirror made later in that submission would miss the
+//   write, and for good: the fence stamps those pages as written by the GPU only, which mirror_sync takes as held by
+//   the mirror. FAST Fusion's track loading did this (trees missing, shapes across the track; RTX 3060, 14/12/2026).
+//   So the pool stays imported for the rest of that submission (dsub) and its first touch in the next one makes the
+//   mirror (mwait).
 // A pool stays imported when its mirror would not fit the VRAM budget, its range is not write-watched, it overlaps
 // another pool or the allocation fails.
 #define VERIFY_BYTES (4u << 20)
@@ -458,13 +464,26 @@ static void mirror_sync_locked(PoolRec *r) {
     plat_mutex_unlock(st);
 }
 
+// use_lock held: the GPU wrote the imported buffer earlier in this submission; the mirror waits for the next one.
+static void mirror_wait(PoolRec *r) {
+    static int logged;
+    if (r->mwait) return;
+    __atomic_store_n(&r->mwait, 1, __ATOMIC_RELAXED);
+    if (logged++ < 4)
+        rt_log("mem: pool %#llx+%#llx: its mirror waits for the next submission, the GPU wrote the imported buffer in "
+               "this one", (unsigned long long)r->lo, (unsigned long long)r->size);
+}
+
 void vk_mem_use(VkMemSpan *sp) {
     PoolRec *r = sp->pool;
     uint8_t st = __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE);
     if (st == MS_REFUSED) return;
     if (st == MS_NONE) {
         plat_mutex_lock(&use_lock);
-        if (r->mstate == MS_NONE) mirror_create(r);
+        if (r->mstate == MS_NONE) {
+            if (r->dsub && r->dsub == msub) mirror_wait(r);
+            else mirror_create(r);
+        }
         st = r->mstate;
         plat_mutex_unlock(&use_lock);
         if (st != MS_ON) return;
@@ -475,7 +494,14 @@ void vk_mem_use(VkMemSpan *sp) {
 
 void vk_mem_pick(VkMemSpan *sp) {
     PoolRec *r = sp->pool;
-    if (!r || __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE) != MS_ON) return;
+    if (!r) return;
+    uint8_t st = __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE);
+    // a mirror that waited is made before the write that would make it wait again
+    if (st == MS_NONE && __atomic_load_n(&r->mwait, __ATOMIC_RELAXED)) {
+        vk_mem_use(sp);
+        return;
+    }
+    if (st != MS_ON) return;
     if (__atomic_load_n(&r->acc_sub, __ATOMIC_ACQUIRE) != msub) mirror_sync_locked(r);
     sp->buffer = r->mbuf;
 }
@@ -494,13 +520,32 @@ void vk_mem_mirror_queries(uint64_t *pre, uint64_t *sync) {
     plat_mutex_unlock(&gen_lock);
 }
 
+// [a, b) of guest memory goes into the mirror at the pool's next sync.
+static void flush_note(PoolRec *r, uint64_t a, uint64_t b) {
+    plat_mutex_lock(&flush_lock);
+    if (!r->fl_hi) r->fl_lo = a, r->fl_hi = b;
+    else {
+        if (a < r->fl_lo) r->fl_lo = a;
+        if (b > r->fl_hi) r->fl_hi = b;
+    }
+    plat_mutex_unlock(&flush_lock);
+}
+
 void vk_mem_gpu_wrote(const VkMemSpan *sp, uint64_t size) {
     PoolRec *r = sp->pool;
-    if (!r || r->mstate != MS_ON || sp->buffer != r->mbuf || !size) return;
+    if (!vk_mirror_on || !r || !size || __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE) == MS_REFUSED) return;
+    int late = 0;
     plat_mutex_lock(&use_lock);
-    range_add(&wbl, &nwbl, &cwbl, r, sp->offset, size);
-    if (merged(r)) mmerge_note(r, sp->offset, size);
+    if (r->mstate == MS_ON && sp->buffer == r->mbuf) {
+        range_add(&wbl, &nwbl, &cwbl, r, sp->offset, size);
+        if (merged(r)) mmerge_note(r, sp->offset, size);
+    } else if (sp->buffer == r->buf) {
+        r->dsub = msub;
+        late = r->mstate == MS_ON;
+    }
     plat_mutex_unlock(&use_lock);
+    // Another chunk made the mirror after this one picked the imported buffer: the next sync copies the range.
+    if (late) flush_note(r, r->import_lo + sp->offset, r->import_lo + sp->offset + size);
 }
 
 void nvn_pool_flushed(const pool_t *p, uint64_t off, uint64_t size) {
@@ -511,14 +556,8 @@ void nvn_pool_flushed(const pool_t *p, uint64_t off, uint64_t size) {
     const pidx_ent *e = pidx_find(&pool_index, (uintptr_t)p->mem, 0);
     PoolRec *r = e && e->key == p ? e->buf : NULL;
     if (r && r->mstate == MS_ON) {
-        uint64_t a = (uintptr_t)p->mem + off, b = a + size;
-        plat_mutex_lock(&flush_lock);
-        if (!r->fl_hi) r->fl_lo = a, r->fl_hi = b;
-        else {
-            if (a < r->fl_lo) r->fl_lo = a;
-            if (b > r->fl_hi) r->fl_hi = b;
-        }
-        plat_mutex_unlock(&flush_lock);
+        uint64_t a = (uintptr_t)p->mem + off;
+        flush_note(r, a, a + size);
     }
     plat_mutex_unlock_shared(&pool_lock);
 }

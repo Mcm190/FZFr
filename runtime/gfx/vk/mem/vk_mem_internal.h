@@ -45,6 +45,8 @@ typedef struct PoolRec {
     uint8_t untracked;                 // the last dirty scan found no write watch over it
     // VRAM mirror (POOL_IMPORT, "VRAM mirror" below). mstate and mbuf change on the replay thread only.
     uint8_t mstate;                    // MS_NONE until the first buffer use, then MS_ON or MS_REFUSED
+    uint8_t mwait;                     // its mirror waited for the GPU writes of dsub: made at the next first touch
+    uint32_t dsub;                     // use_lock: the last submission that wrote buf with no mirror made, 0 none
     VkDeviceMemory mheld;              // MS_ON in a texture pool block: the block vk_mem_prio_hold keeps used
     VkBuffer mbuf;                     // MS_ON: device-local copy of [import_lo, import_hi), same offsets as buf
     VmaAllocation malloc_;

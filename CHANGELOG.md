@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed missing trees and grass, and large stray shapes across the track, seen on NVIDIA cards. The copy of game memory kept in video memory could miss what the GPU itself wrote while a track loaded, and kept the old bytes from then on. Reproduced and fixed on an RTX 3060. The shader change in 1.0.1 was not the cause.
+
 ## 1.0.1
 
 - Fixed a crash after a race, when the results screen asked for the player's profile picture.
