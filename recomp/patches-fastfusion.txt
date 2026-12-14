@@ -1,4 +1,4 @@
-# Code patches for Fast Fusion v0 (build id e76e60ef4fe21dec). See recomp/patches.py for the format.
+# Code patches for FAST Fusion 1.4 (build id e76e60ef4fe21dec). See recomp/patches.py for the format.
 # main: 14 spin waits
 spin main 57000 57000   # 1 instructions; loads
 spin main 256b08 256b10   # 3 instructions; loads

@@ -1,4 +1,4 @@
-// The rows of version.h: the fixed addresses of each game build the runtime knows. Read from a v0 dump's ExeFS:
+// The rows of version.h: the fixed addresses of each game build the runtime knows. Read from FAST Fusion 1.4's ExeFS:
 // - nvn_ret: the instruction after the first of main's two calls to the nvnBootstrapLoader PLT stub (main+0x4e5650).
 // - sdk_*: the NVN2 driver's proc table, found by tools/gpu/nvn2_procs.py locate().
 // - inits: DT_INIT_ARRAYSZ / 8 of each module.
@@ -10,8 +10,8 @@
 
 static const RtVersion versions[] = {
     {
-        .number = 1000,
-        .display = "1.0.0",
+        .number = 1000,  // Keep the internal key used by existing generated code.
+        .display = "1.4",
         .nvn_ret = 0x11f098,
         .sdk_name_pool = 0xb9b20a,
         .sdk_name_offsets = 0xba056c,

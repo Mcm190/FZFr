@@ -11,7 +11,7 @@ typedef struct { const char *name; uint64_t entries; } RtInitCount;
 
 typedef struct {
     int number;                // RtGame.version
-    const char *display;       // as the game shows it (nn::oe::GetDisplayVersion): "1.0.0"
+    const char *display;       // game version returned by nn::oe::GetDisplayVersion
     // main offsets
     uint64_t nvn_ret;          // return address of the first nvnBootstrapLoader call (boot.c checkpoint)
     // sdk offsets: the NVN2 driver's proc table (tools/gpu/nvn2_procs.py TABLES, the same rows)

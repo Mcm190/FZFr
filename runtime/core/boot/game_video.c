@@ -26,7 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Offsets in scripts.vma (Fast Fusion v0)
+// Offsets in scripts.vma (FAST Fusion 1.4)
 #define SCRIPTS_SIZE 2812656u
 #define ONCE 78        // the markers: interval 1
 #define TWICE 79       // interval 2

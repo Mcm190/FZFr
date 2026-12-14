@@ -1,12 +1,11 @@
 # Adapted from LAS Recomp tools/gen.py @ da35b83 (MIT, Copyright (c) 2026 Peiikai).
 """Generate C for the ExeFS modules: function discovery, then parallel emission into chunked C files.
 
-Usage: gen.py --exefs game/exefs [--out build/generated-180] [--jobs N]
+Usage: gen.py --exefs game/exefs [--out build/generated] [--jobs N]
               [--modules main,subsdk0,sdk] [--limit N] [--chunk-fns N] [--chunk-bytes B] [--big-fn B]
               [--patches FILE]
 
---out and --patches default to the dump's version (recomp/versions.py: 1.0.0 writes build/generated with
-patches-fastfusion.txt, 1.8.0 writes build/generated-180 with patches-fastfusion.txt).
+For FAST Fusion 1.4, --out defaults to build/generated and --patches to recomp/patches-fastfusion.txt.
 
 Output, under --out:
   layout.h, layout.json        module bases (recomp/layout.py)

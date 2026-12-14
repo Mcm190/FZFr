@@ -381,7 +381,7 @@ static Res resolve(Mod *m, uint32_t si, int jump) {
 }
 
 // A TLS descriptor: {resolver, argument}. The code calls the resolver with x0 = the descriptor; it returns the variable's
-// offset from TPIDR_EL0 in x0 and changes nothing else. Fast Fusion v0 has one, in subsdk1 (NGX): a callback pointer
+// offset from TPIDR_EL0 in x0 and changes nothing else. FAST Fusion 1.4 has one, in subsdk1 (NGX): a callback pointer
 // subsdk1+0xb4b3c only tests for null and calls, and no code writes. Each thread's TLS block (kernel.c, 0x2000 bytes,
 // zeroed) keeps such variables in its upper half, away from what the sdk stores through TPIDR_EL0.
 #define TLSDESC_AREA 0x1000

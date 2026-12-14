@@ -133,7 +133,7 @@ static void probe_system_fzfr(void) {
     char *version = ovp_alloc(32);
     memset(version, 0x55, 32);
     CALL("oe::GetDisplayVersion", U(version));
-    CHECK(!strcmp(version, "1.0.0") && !version[15], "GetDisplayVersion: %.16s", version);
+    CHECK(!strcmp(version, "1.4") && !version[15], "GetDisplayVersion: %.16s", version);
     CHECK(CALL("oe::GetCurrentGraphicsScale", 0) == 10, "GetCurrentGraphicsScale");
     CALL("oe::EnterExitRequestHandlingSection", 0);
     CALL("oe::LeaveExitRequestHandlingSection", 0);

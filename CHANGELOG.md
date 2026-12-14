@@ -1,8 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Corrected the game version shown in setup and at runtime to FAST Fusion 1.4 (`v262144`). FZFr 1.0.0 already accepted this build.
+
 ## 1.0.0
 
-The first release: a static recompilation of FAST Fusion 1.0.0 for Windows and Linux.
+The first release statically recompiles FAST Fusion 1.4 for Windows and Linux.
 
 - One download with everything in it: choose your copy of the game, choose a folder, build and play.
 - Output up to 4K, 60 fps, full screen, VSync and frame rate limits.

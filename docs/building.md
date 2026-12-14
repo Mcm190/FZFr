@@ -1,6 +1,6 @@
 # Building from source
 
-You need your own dump of FAST Fusion 1.0.0 to build the game. Building only the setup program needs none.
+You need your own dump of FAST Fusion 1.4 (`v262144`) to build the game. Building only the setup program needs none.
 
 ## How it works
 

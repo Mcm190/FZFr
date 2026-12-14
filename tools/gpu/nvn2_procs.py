@@ -31,7 +31,7 @@ from nso import R_AARCH64_RELATIVE, Nso
 # sdk build id -> (name pool, name offsets, last index, pointers). The runtime keeps the same rows
 # (runtime/core/boot/version.c, sdk_*): change both together.
 TABLES = {
-    # Fast Fusion v0, by locate(): 726 names, pointers in the only run of driver functions without trampolines.
+    # FAST Fusion 1.4, by locate(): 726 names, pointers in the only run of driver functions without trampolines.
     "bbaa095d525b16296c21f45ea0ae560b3adc2b66": (0xB9B20A, 0xBA056C, 0x2D5, 0xE056E0),
 }
 IDENT = re.compile(rb"[A-Za-z0-9_]+")

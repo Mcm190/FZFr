@@ -20,15 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @dataclass(frozen=True)
 class Version:
-    name: str  # as the game shows it: 1.0.0
-    number: int  # RtGame.version (runtime/core/boot/gamelib.h): 1000
+    name: str  # game version shown in setup
+    number: int  # stable internal RtGame.version key shared with already generated code
     main_build_id: str  # first 8 bytes of the NSO build id of exefs/main, hex
     romfs_files: int  # files of its RomFS, counted on a dump
     patches: Path  # recomp/patches-*.txt for this executable
 
 
 VERSIONS = (
-    Version("1.0.0", 1000, "e76e60ef4fe21dec", 3_355, ROOT / "recomp/patches-fastfusion.txt"),
+    Version("1.4", 1000, "e76e60ef4fe21dec", 3_355, ROOT / "recomp/patches-fastfusion.txt"),
 )
 
 
@@ -64,7 +64,7 @@ def modules(exefs: Path) -> list[str]:
 
 
 def gen_dir_for(v: Version) -> Path:
-    """The generated-C dir for a version (1.0.0 has build/generated, a later one would add its number)."""
+    """The generated-C dir for a version (1.4 uses build/generated, a later one would add its number)."""
     return ROOT / "build/generated" if v.number == 1000 else ROOT / f"build/generated-{v.number}"
 
 
@@ -88,4 +88,4 @@ if __name__ == "__main__":
     elif args.number:
         print(v.number)
     else:
-        print(f"FAST Fusion {v.name} (version {v.number}), modules {', '.join(modules(args.exefs))}, patches {v.patches.name}")
+        print(f"FAST Fusion {v.name} (runtime key {v.number}), modules {', '.join(modules(args.exefs))}, patches {v.patches.name}")

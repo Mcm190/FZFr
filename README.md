@@ -61,11 +61,14 @@ redistributed).
 
 | | |
 |---|---|
-| **Game** | FAST Fusion for Nintendo Switch 2, version 1.0.0 (title ID `040041E0212AE000`), as a decrypted `.nup` package or `exefs/` and `romfs/` folders |
+| **Game** | FAST Fusion for Nintendo Switch 2 with the **1.4 update** (`v262144`, title ID `040041E0212AE000`), as a decrypted `.nup` package or `exefs/` and `romfs/` folders |
 | **OS** | 64-bit Windows 10 / 11, or Linux with glibc 2.31 or newer |
 | **CPU** | x86-64 with AVX2 (Intel Haswell 2013+ / AMD Excavator 2015+) |
 | **GPU** | AMD, NVIDIA, or Intel with a Vulkan 1.3 driver |
 | **Memory & disk** | 16 GB RAM recommended for building; 8 GB free disk space during build (4 GB once built) |
+
+FZFr 1.0.0 already accepts this game build. Its setup shows the game version as `1.0.0` by mistake.
+Setup checks the build ID of `exefs/main` (`e76e60ef4fe21dec`), so a package named `[v0].nup` can still work.
 
 ## Options & screenshots
 
@@ -122,7 +125,7 @@ the same folder keeps them intact.
 ## Troubleshooting
 
 - Logs are saved inside your game folder: `logs/setup.log` for the build step and `logs/fzfr.log` for the game.
-- **Known limits:** only version `1.0.0` of FAST Fusion is supported.
+- Only FAST Fusion 1.4 (`v262144`) is currently supported.
 - Please do not attach game files, built executables, or extracted assets to issues.
 
 ## Build from source

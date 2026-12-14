@@ -58,7 +58,7 @@ typedef struct {
     const RtPatchSet *patch_sets;
     int npatch_sets;
     uint64_t patch_page;     // 0 without patch sets
-    int version;             // the game build: 100 (FZFr 1.0.0)
+    int version;             // internal build key from recomp/versions.py
     // The data the generated code reads on every call lives beside it, so a library reaches it without an import.
     volatile int *fnprof;    // g_fnprof (cpu.h FN_ENTER)
     uint8_t *patch_on;       // rt_patch_on[RT_MAX_PATCH_SETS]

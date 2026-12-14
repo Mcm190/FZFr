@@ -35,7 +35,7 @@ from versions import VERSIONS  # noqa: E402  (recomp/ on the path first)
 
 TITLE = 0x040041E0212AE000  # FAST Fusion (nup.py pack --title)
 # a .nup table's title version, when its exefs/main is of no build recomp/versions.py knows
-NUP_VERSIONS = {0: "1.0.0"}
+NUP_VERSIONS = {0: "1.0.0", 262144: "1.4"}
 BUILDS = {v.main_build_id: v.name for v in VERSIONS}
 DEPTH = 4  # folders below a root: /run/media/deck/SD/Games/FZFr.nup is 3
 MAX_FOUND = 16
