@@ -213,6 +213,17 @@ static uint64_t thread_set_mask(HANDLE h) {
     return mask;
 }
 
+// Wine and Proton export GetThreadSelectedCpuSets as a stub that ends the process when called (exception 0x80000100,
+// Proton 11): the plain affinity mask there.
+static int on_wine(void) {
+    static int on = -1;
+    if (on < 0) {
+        HMODULE nt = GetModuleHandleW(L"ntdll.dll");
+        on = nt && GetProcAddress(nt, "wine_get_version") != NULL;
+    }
+    return on;
+}
+
 static uint64_t process_mask(void) {
     DWORD_PTR proc, sys;
     return GetProcessAffinityMask(GetCurrentProcess(), &proc, &sys) ? (uint64_t)proc : 0;
@@ -361,7 +372,7 @@ int plat_thread_spawn(PlatThreadFn fn, void *arg, const char *name, size_t stack
 uint64_t plat_thread_affinity(PlatThread *t, uint64_t mask) {
     HANDLE h = t ? t->h : GetCurrentThread();
     uint64_t proc = process_mask();
-    ULONG ids[64], n = cpu_set_ids(mask & proc, ids);
+    ULONG ids[64], n = on_wine() ? 0 : cpu_set_ids(mask & proc, ids);
     if (!n) return (uint64_t)SetThreadAffinityMask(h, (DWORD_PTR)mask);   // no CPU sets: the mask, within the process's
     uint64_t was = thread_set_mask(h);
     if (!((mask & proc) == proc ? SetThreadSelectedCpuSets(h, NULL, 0) : SetThreadSelectedCpuSets(h, ids, n))) return 0;

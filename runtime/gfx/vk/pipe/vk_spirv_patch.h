@@ -25,4 +25,6 @@ uint32_t *spirv_depth_minus_w(const uint32_t *w, uint64_t n, uint64_t *out_n);
 uint32_t *spirv_fixup(const uint32_t *w, uint64_t n, uint64_t *out_n);
 uint32_t *spirv_clamp_shared(const uint32_t *w, uint64_t n, uint32_t limit, uint64_t *out_n, uint32_t *from,
                              uint32_t *to);
+// MaximallyReconvergesKHR on a module with subgroup ops (VK_KHR_shader_maximal_reconvergence); NULL: no such module
+uint32_t *spirv_reconverge(const uint32_t *w, uint64_t n, uint64_t *out_n);
 int uses_subgroup_ops(const uint32_t *w, uint64_t words);

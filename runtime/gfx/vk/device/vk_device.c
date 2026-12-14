@@ -373,6 +373,7 @@ typedef struct {
     VkPhysicalDeviceMemoryPriorityFeaturesEXT prio;
     VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT pageable;
     VkPhysicalDeviceMaintenance6FeaturesKHR m6;
+    VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR reconv;
 } FeatureChain;
 
 // FSR 4's Linux library (vk_tmp_ffx.cpp; fsr4-vk is one) records with descriptor buffers, and its "Auto" and "INT8"
@@ -512,6 +513,14 @@ static int create_device(void) {
     }
     // maintenance6 for uncompressed views over every layer of a BC image (vk_astc.c direct store).
     OPTIONAL_EXT(has_maint6, VK_KHR_MAINTENANCE_6_EXTENSION_NAME, m6, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES_KHR);
+    // Lanes that part at a branch meet again at its end, as BSSY and BSYNC make them on the console: the game's culling
+    // has one lane add to a counter inside an if and the others read its result after it (vk_spirv_patch.c).
+    // FZFR_VK_MAXIMAL_RECONVERGENCE=0 leaves it to the driver.
+    if (cfg_get("FZFR_VK_MAXIMAL_RECONVERGENCE") && !strcmp(cfg_get("FZFR_VK_MAXIMAL_RECONVERGENCE"), "0"))
+        rt_log("vk: maximal reconvergence off (FZFR_VK_MAXIMAL_RECONVERGENCE=0)");
+    else
+        OPTIONAL_EXT(has_maximal_reconvergence, VK_KHR_SHADER_MAXIMAL_RECONVERGENCE_EXTENSION_NAME, reconv,
+                     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR);
     if (has_ext(ep, ne, VK_EXT_MEMORY_BUDGET_EXTENSION_NAME)) { g_vk.has_memory_budget = 1; ext[n_ext++] = VK_EXT_MEMORY_BUDGET_EXTENSION_NAME; }
     // Memory priorities (vk_mem_prio.c), unless FZFR_VK_MEM_PRIORITY=0: which blocks stay in VRAM when it is full, and
     // with pageable memory (which needs the first) a block's priority can change later.
@@ -589,6 +598,7 @@ static int create_device(void) {
     if (fg_start)
         OPTIONAL_EXT(has_occupancy, VK_NV_COMPUTE_OCCUPANCY_PRIORITY_EXTENSION_NAME, occ,
                      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV);
+    int has_memreport = has_ext(ep, ne, VK_EXT_DEVICE_MEMORY_REPORT_EXTENSION_NAME);   // ep is gone by vkCreateDevice
     free(ep);
 
     // The driver fills the chain with what it supports; the same chain then enables all of it (robustBufferAccess
@@ -647,6 +657,8 @@ static int create_device(void) {
     if (g_vk.has_anti_lag && !c->antilag.antiLag) g_vk.has_anti_lag = 0;
     if (g_vk.has_memory_priority && !c->prio.memoryPriority) g_vk.has_memory_priority = 0;
     if (g_vk.has_maint6 && !c->m6.maintenance6) g_vk.has_maint6 = 0;
+    if (g_vk.has_maximal_reconvergence && !c->reconv.shaderMaximalReconvergence) g_vk.has_maximal_reconvergence = 0;
+    rt_log("vk: shader maximal reconvergence %s", g_vk.has_maximal_reconvergence ? "on" : "unavailable or off");
     if (g_vk.has_maint6) {
         VkPhysicalDeviceMaintenance6PropertiesKHR m6p = {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES_KHR};
         VkPhysicalDeviceProperties2 p2 = {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext = &m6p};
@@ -743,7 +755,7 @@ static int create_device(void) {
         qi[nqi++] = (VkDeviceQueueCreateInfo){.sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,
             .queueFamilyIndex = g_vk.clk_family, .queueCount = 1, .pQueuePriorities = &clk_prio};
     VkDeviceDeviceMemoryReportCreateInfoEXT *mr =
-        vk_memreport_setup(has_ext(ep, ne, VK_EXT_DEVICE_MEMORY_REPORT_EXTENSION_NAME), ext, &n_ext, &tail);
+        vk_memreport_setup(has_memreport, ext, &n_ext, &tail);
     if (mr) mr->pNext = &c->f2;
     VkDeviceCreateInfo di = {.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, .pNext = mr ? (void *)mr : (void *)&c->f2,
                              .queueCreateInfoCount = nqi,

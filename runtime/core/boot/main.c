@@ -703,7 +703,7 @@ static int usage(const char *argv0) {
 // Paths for a copied folder (tools/package_build.py). Per path: FZFR_EXEFS, FZFR_ROMFS, FZFR_PROFILE_DIR, else the
 // selected game folder (exefs, romfs, profile) if it exists, else the path baked in at build time. A relative
 // value is relative to the selected game folder.
-static char pp_exefs[PLAT_PATH_MAX * 2], pp_romfs[PLAT_PATH_MAX * 2], pp_profile[PLAT_PATH_MAX * 2];
+static char pp_exefs[PLAT_PATH_MAX * 2], pp_romfs[PLAT_PATH_MAX * 2];
 
 static const char *portable_path(const char *dir, const char *var, const char *sub, const char *must, char *out, size_t cap,
                                  const char *fallback) {
@@ -727,6 +727,12 @@ static void portable_paths(RtConfig *c) {
     // The RomFS: a romfs/ folder of loose files in the selected game folder, as exefs/ (FZFR_ROMFS, fzfr.ini's romfs and
     // --romfs may also name a .nup package, romfs.c).
     c->romfs = portable_path(exe, "FZFR_ROMFS", "romfs", NULL, pp_romfs, sizeof pp_romfs, c->romfs);
+#ifdef FZFR_DEBUG
+    // Use the isolated build-time profile even if a release profile exists beside the executable.
+    // An explicit --profile argument can still select a different test run.
+    rt_log("debug: using a separate profile by default (%s)", c->profile);
+#else
+    static char pp_profile[PLAT_PATH_MAX * 2];
     c->profile = portable_path(exe, "FZFR_PROFILE_DIR", "profile", ".", pp_profile, sizeof pp_profile, c->profile);
     if (!*c->profile) {   // the player's build bakes no path in: saves go to profile/ in the selected game folder
         snprintf(pp_profile, sizeof pp_profile, "%s/profile", exe);
@@ -744,6 +750,7 @@ static void portable_paths(RtConfig *c) {
         strcpy(sep, "/profile");
         if (strcmp(old, c->profile)) fs_host_migrate_profile(old, c->profile);
     }
+#endif
 }
 
 // Restart game (the menu): the same program again with its own arguments. On Windows a new process, which waits for

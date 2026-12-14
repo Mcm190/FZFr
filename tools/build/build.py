@@ -353,12 +353,12 @@ def port_version() -> str:
     return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
-def defaults_glue(exefs: Path, romfs: Path, dist: bool) -> str:
+def defaults_glue(exefs: Path, romfs: Path, dist: bool, profile: Path = ROOT / "build/profile") -> str:
     """defaults.c: the executable's own defaults, the game copy's paths (none in the player's build: the folders next
     to the executable, main.c portable_paths) and the port's version. The player's build gets rt_game_builtin here:
     it has no linked game code, gamelib.c loads the library."""
     out = ["// Defaults written by tools/build/build.py; do not edit.", '#include "gamelib.h"', '#include "host.h"', ""]
-    for name, path in (("exefs", exefs), ("romfs", romfs), ("profile", ROOT / "build/profile")):
+    for name, path in (("exefs", exefs), ("romfs", romfs), ("profile", profile)):
         out.append(f"const char rt_default_{name}[] = {c_string('' if dist else str(path.resolve()))};")
     out += [f"const char rt_port_version[] = {c_string(port_version())};", ""]
     if dist:
@@ -373,7 +373,8 @@ RT_EXPORTS = ("rt_dispatch", "rt_sj_owner", "rt_svc", "rt_udf", "rt_brk", "rt_ti
 
 def ninja_file(target: Target, gen: Path | None, out: Path, rt_extra: list[str], dist: Path | None,
                runtime_only: bool = False, ld_extra: list[str] | None = None,
-               sys_flags: list[str] | None = None, ld_libs: list[str] | None = None) -> str:  # fmt: skip
+               sys_flags: list[str] | None = None, ld_libs: list[str] | None = None,
+               debug: bool = False) -> str:  # fmt: skip
     """dist: the player's build into that folder, the runtime (FZFr, FZFr.exe) and the game code apart (fzfrgame.so,
     fzfrgame.dll); else build/FZFr with the game code linked in. runtime_only (with dist): the runtime alone, what a
     release ships and the CI builds, without the game's generated C. ld_libs: libraries the link names after the
@@ -473,7 +474,8 @@ def ninja_file(target: Target, gen: Path | None, out: Path, rt_extra: list[str],
         lines.append(f"build {ico}: icon {ROOT / 'tools/build/icon.py'}")
         lines.append(f"build {rt_objs[-1]}: rc {rc} | {rc.with_suffix('.manifest')} {ico}")
     if not dist:
-        lines.append(f"build {target.exe}: link {' '.join(rt_objs)} {' '.join(libs)}")
+        exe = target.exe.with_stem("FZFr-debug") if debug else target.exe
+        lines.append(f"build {exe}: link {' '.join(rt_objs)} {' '.join(libs)}")
         return "\n".join(lines) + "\n"
     exe = dist / target.exe.name
     tab = out / "rt/modules.o"
@@ -550,6 +552,7 @@ def main() -> None:
                     help="optimization level of the generated C (a measurement; with its own --out: the default "
                          "objects stay for the next default build)")  # fmt: skip
     ap.add_argument("--dry-run", action="store_true", help="write build.ninja and show what would run")
+    ap.add_argument("--debug", action="store_true", help="build FZFr-debug with runtime diagnostics and a separate profile")
     ap.add_argument(
         "--frame-pointers",
         action="store_true",
@@ -561,6 +564,8 @@ def main() -> None:
         help="runtime warnings fail the build (the CI: #1102 found 921 on Windows that nobody had seen)",
     )  # fmt: skip
     args = ap.parse_args()
+    if args.debug and args.dist:
+        ap.error("--debug is for local builds only")
     GEN_BASE_FLAGS[0] = GEN_FLAGS[0] = f"-O{args.gen_opt}"
     if args.gen is None and not args.runtime_only:
         try:
@@ -593,7 +598,7 @@ def main() -> None:
     sys_ld = [*sys_flags, f"-L{args.sysroot.resolve()}/usr/local/lib"] if args.sysroot else []
     sys_ld += pgo_ld
     cross = ARCH != HOST_ARCH and target is LINUX  # another CPU's build: its own dist and object folders
-    nov = "-noavx2" if args.cpu == "noavx2" else ""
+    nov = ("-noavx2" if args.cpu == "noavx2" else "") + ("-debug" if args.debug else "")
     dist = ROOT / "build/dist" / (args.target + (f"-{ARCH}" if cross else "") + nov) if args.dist else None
     args.out = args.out or ROOT / ("build/obj" + ("-dist" if dist else "") + ("-win" if target is WINDOWS else "")
                                    + (f"-{ARCH}" if cross else "") + nov)  # fmt: skip
@@ -610,7 +615,8 @@ def main() -> None:
     jobs = args.jobs or max(1, min(os.cpu_count() or 1, int(mem_total_gb() * 0.6 / args.job_mem_gb)))
     (args.out / "rt").mkdir(parents=True, exist_ok=True)
     glue = [
-        (args.out / "rt/defaults.c", defaults_glue(args.exefs, args.romfs, dist is not None)),
+        (args.out / "rt/defaults.c", defaults_glue(args.exefs, args.romfs, dist is not None,
+                                                    ROOT / ("build/profile-debug" if args.debug else "build/profile"))),
     ]
     if not args.runtime_only:
         glue.append((args.out / "rt/modules.c", module_glue(args.gen, args.exefs, dist is not None)))
@@ -622,13 +628,15 @@ def main() -> None:
     if dist:
         dist.mkdir(parents=True, exist_ok=True)
         (dist / "fzfrgame.id").write_text(game_id())
-    fp = ["-fno-omit-frame-pointer", "-mno-omit-leaf-frame-pointer"] if args.frame_pointers else []
+    fp = ["-fno-omit-frame-pointer", "-mno-omit-leaf-frame-pointer"] if args.frame_pointers or args.debug else []
+    if args.debug:
+        fp += ["-Og", "-DFZFR_DEBUG"]
     fp += ["-Werror"] if args.werror else []
     ninja = (
         # the lifted code and its library take the sysroot only for another CPU: an x86-64 release's stay as they were
         ninja_file(
             target, args.gen, args.out, fp + sys_flags, dist, args.runtime_only, sys_ld, sys_flags if cross else None,
-            pgo_libs,
+            pgo_libs, debug=args.debug,
         )  # fmt: skip
     )
     (args.out / "build.ninja").write_text(windows_host_ninja(ninja) if HOST_WINDOWS else ninja)

@@ -390,6 +390,7 @@ static const CfgRow rows[] = {
     K("USNAP_SSBO_ANY"),
     K("USNAP_TAKE_PAR"),
     K("USNAP_VBUF"),
+    K("VK_MAXIMAL_RECONVERGENCE"),
     K("VK_MEM_PRIORITY"),
     K("VK_MEM_PRIORITY_DRY"),
     K("VK_NO_FLOAT64"),

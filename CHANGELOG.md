@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
+- Fixed a crash after a race, when the results screen asked for the player's profile picture.
+- Fixed a crash that could happen at startup, when the graphics device was set up. Windows was the most likely to show it.
+- The Windows version now starts under Proton and Wine instead of closing while it loads.
+- Possible fix for missing trees and large stray shapes reported on an NVIDIA card: shaders that depend on GPU lanes joining again after a branch now ask the driver for it (`VK_KHR_shader_maximal_reconvergence`). This has not been confirmed on NVIDIA yet. `FZFR_VK_MAXIMAL_RECONVERGENCE=0` turns it off.
 - Corrected the game version shown in setup and at runtime to FAST Fusion 1.4 (`v262144`). FZFr 1.0.0 already accepted this build.
+- Added a debug build for developers, with AI driving and a track unlock tool (`tools/debug/README.md`).
 
 ## 1.0.0
 

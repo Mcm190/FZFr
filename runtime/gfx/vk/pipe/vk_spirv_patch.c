@@ -249,6 +249,41 @@ int uses_subgroup_ops(const uint32_t *w, uint64_t words) {
     return 0;
 }
 
+// Adds the MaximallyReconvergesKHR execution mode. The console joins a warp's lanes again at BSYNC; SPIR-V promises
+// nothing of the sort for a divergent branch. instance_cull*.shdr, voxelextract.shdr and the task shaders have one lane
+// atomicAdd the warp's count inside an if, then every lane read its result with a shuffle: lanes that have not joined
+// again read the register from before the add, and write their instance's matrix over another's or nowhere.
+uint32_t *spirv_reconverge(const uint32_t *w, uint64_t n, uint64_t *out_n) {
+    enum { OP_EXTENSION = 10, OP_EXECUTION_MODE = 16, OP_CAPABILITY = 17, MODE_MAXIMALLY_RECONVERGES = 6023 };
+    static const char name[32] = "SPV_KHR_maximal_reconvergence";
+    if (!uses_subgroup_ops(w, n)) return NULL;
+    uint64_t ext_at = 0, mode_at = 0;
+    uint32_t entry = 0;
+    for (uint64_t i = 5; i < n;) {
+        uint32_t op = w[i] & 0xffff, l = w[i] >> 16;
+        if (!l || i + l > n || op == SPV_OP_FUNCTION) break;
+        if (op == OP_EXTENSION && l >= 9 && !memcmp(w + i + 1, name, sizeof name)) return NULL;   // has it already
+        if (op == OP_CAPABILITY) ext_at = i + l;
+        if (op == SPV_OP_ENTRY_POINT && l >= 3) {
+            if (entry) return NULL;   // the translator writes one entry point
+            entry = w[i + 2], mode_at = i + l;
+        }
+        i += l;
+    }
+    if (!ext_at || !mode_at || mode_at < ext_at) return NULL;
+    enum { EXT_WORDS = 1 + sizeof name / 4, MODE_WORDS = 3 };
+    uint32_t *o = malloc((n + EXT_WORDS + MODE_WORDS) * 4), *p = o;
+    if (!o) return NULL;
+    memcpy(p, w, ext_at * 4), p += ext_at;
+    *p++ = (uint32_t)EXT_WORDS << 16 | OP_EXTENSION;
+    memcpy(p, name, sizeof name), p += sizeof name / 4;
+    memcpy(p, w + ext_at, (mode_at - ext_at) * 4), p += mode_at - ext_at;
+    *p++ = (uint32_t)MODE_WORDS << 16 | OP_EXECUTION_MODE, *p++ = entry, *p++ = MODE_MAXIMALLY_RECONVERGES;
+    memcpy(p, w + mode_at, (n - mode_at) * 4);
+    *out_n = n + EXT_WORDS + MODE_WORDS;
+    return o;
+}
+
 // Workgroup memory against the device's maxComputeSharedMemorySize, for the translator's smem (the largest workgroup
 // uint array, sized from the program's control section). FZFr declares 48 KiB in 168 compute programs; Adreno 7xx has
 // 32 KiB, and Turnip's compiler ends the process on such a shader (ir3.c ir3_get_reg_independent_max_waves: no workgroup

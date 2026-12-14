@@ -80,11 +80,31 @@ static void ov_user_count(Cpu *c) {
     if (n) *n = 1;
     ret_x(c, 0);
 }
-// Result LoadProfileImage(size_t *size, void *, size_t, const Uid &): the local user has no picture
+// LoadProfileImage(size_t *size, void *, size_t, const Uid &). The race results screen
+// aborts at main+0x112680 on any error. Supply a neutral 256x256 JPEG for the local account.
 static void ov_profile_image(Cpu *c) {
     uint64_t *size = arg_p(c, 0);
+    uint8_t *dst = arg_p(c, 1);
+    // Baseline 4:2:0, one quantization table and two one-symbol Huffman tables.
+    // Each 16x16 tile has six blocks, each encoded by two zero bits (DC delta 0, end of block).
+    static const uint8_t start[] = {0xff, 0xd8, 0xff, 0xdb, 0, 67, 0};
+    static const uint8_t frame[] = {
+        0xff, 0xc0, 0, 17, 8, 1, 0, 1, 0, 3, 1, 0x22, 0, 2, 0x11, 0, 3, 0x11, 0,
+        0xff, 0xc4, 0, 38, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0x10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0xff, 0xda, 0, 12, 3, 1, 0, 2, 0, 3, 0, 0, 63, 0,
+    };
+    enum { scan = 16 * 16 * 6 * 2 / 8, bytes = sizeof start + 64 + sizeof frame + scan + 2 };
     if (size) *size = 0;
-    ret_x(c, 124u | (100u << 9));   // module 124 (account)
+    if (!size || !dst || arg_x(c, 2) < bytes) { ret_x(c, 124u | (100u << 9)); return; }
+    memcpy(dst, start, sizeof start);
+    memset(dst + sizeof start, 1, 64);
+    memcpy(dst + sizeof start + 64, frame, sizeof frame);
+    memset(dst + bytes - scan - 2, 0, scan);
+    dst[bytes - 2] = 0xff;
+    dst[bytes - 1] = 0xd9;
+    *size = bytes;
+    ret_x(c, 0);
 }
 // void err::ShowError(ErrorCode): {u32 category, u32 number} in one register
 static void ov_show_error_code(Cpu *c) {

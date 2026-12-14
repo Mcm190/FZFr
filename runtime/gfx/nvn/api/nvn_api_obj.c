@@ -668,7 +668,14 @@ NVN_API(nvnWindowSetCrop) {
 uint64_t gfx_vsync_tick_ns(void);   // gfx_present.c: 1/FZFR_LOGIC_HZ s, or locked to the display's refresh
 int64_t gfx_pace_nudge_take(void);   // gfx_present.c: a move of the present phase to make, once
 static uint64_t present_period(const win_t *o) {
-    return (o->interval > 0 ? (uint64_t)o->interval : 1ull) * gfx_vsync_tick_ns() / (uint64_t)turbo_speed();
+    uint64_t period = (o->interval > 0 ? (uint64_t)o->interval : 1ull) * gfx_vsync_tick_ns() / (uint64_t)turbo_speed();
+#ifdef FZFR_DEBUG
+    // Model a slow renderer without changing the game's requested interval or the guest clock.
+    const char *cap = cfg_get("FZFR_DEBUG_RENDER_FPS");
+    int fps = cap ? atoi(cap) : 0;
+    if (fps >= 5 && fps <= 60 && period < 1000000000ull / fps) period = 1000000000ull / fps;
+#endif
+    return period;
 }
 
 // MacNativeGames nvn_pace.h: the present slot is the previous slot plus one period. Early: wait for the slot. Late by

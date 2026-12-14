@@ -526,6 +526,8 @@ VkShaderModule make_module(const uint32_t *w, uint64_t words) {
         free(fixed);
         fixed = clamped, w = fixed, words = fixed_n;
     }
+    uint32_t *joined = vk_ctx()->has_maximal_reconvergence ? spirv_reconverge(w, words, &fixed_n) : NULL;
+    if (joined) free(fixed), fixed = joined, w = fixed, words = fixed_n;
     VkShaderModuleCreateInfo ci = {.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = (size_t)words * 4, .pCode = w};
     VkShaderModule m = VK_NULL_HANDLE;
     VkResult r = vkCreateShaderModule(P.device, &ci, NULL, &m);

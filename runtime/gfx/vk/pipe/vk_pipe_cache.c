@@ -55,7 +55,7 @@ static void cache_tmp_cleanup(void) {
 // ---- the index: ids with their cache in the low 2 bits (0 P.cache, 1 P.delta, 2 P.delta_old; in the file 0 or 1)
 
 typedef struct { char magic[8]; uint32_t version, vendor, device; uint8_t uuid[VK_UUID_SIZE]; } IdxHeader;
-#define IDX_VERSION 1
+#define IDX_VERSION 2   // 2: modules with subgroup ops carry MaximallyReconvergesKHR (vk_spirv_patch.c)
 #define TAG_MASK 3ull
 
 static PlatMutex idx_lock = PLAT_MUTEX_INIT;

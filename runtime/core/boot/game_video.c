@@ -253,6 +253,22 @@ void game_video_file(void *data, uint64_t offset, uint64_t size) {
         rt_log("video: the game's scripts are not the known ones: its own Graphics option stays");
         return;
     }
+#ifdef FZFR_DEBUG
+    // Keep the camera and HUD on the local ship and let the game's AI drive it.
+    // sVehicle::updateStats copies sVehicle::isBot() into sPlayerStats.isBot on each update.
+    const char *bot = getenv("FZFR_DEBUG_FOLLOW_AI");
+    if (bot && !strcmp(bot, "1")) {
+        static const uint8_t returns[] = {0x24, 0xfa, 0xff, 1, 0, 0, 0, 0x18, 5, 11, 0,
+                                          0x24, 0xfa, 0xff, 0, 0, 0, 0, 0x18};
+        const uint32_t at = 0x901b1;
+        if (same(at, returns, sizeof returns)) {
+            V.base[at + 14] = 1;  // sVehicle::isBot false return -> true
+            rt_log("debug: following an AI-driven ship");
+        } else {
+            rt_log("debug: unknown vehicle script, AI driving disabled");
+        }
+    }
+#endif
     float sx, sy;
     now_set = wanted(&sx, &sy);
     write_modes(&now_set, sx, sy);

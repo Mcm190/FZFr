@@ -104,6 +104,7 @@ typedef struct VkCtx {
     int has_present_id;                     // VK_KHR_present_id with presentId: Reflex's markers name the presents
     int has_memory_priority;                // VK_EXT_memory_priority on: blocks get a priority (vk_mem_prio.c)
     int has_maint6;                         // VK_KHR_maintenance6 on
+    int has_maximal_reconvergence;          // VK_KHR_shader_maximal_reconvergence on (vk_spirv_patch.c)
     int has_block_view_layers;              // maintenance6 blockTexelViewCompatibleMultipleLayers: an uncompressed view
                                             // of a BC image may span its layers (vk_astc.c direct store)
     int has_pageable;                       // VK_EXT_pageable_device_local_memory on: it can change later

@@ -25,4 +25,19 @@ void frame_step_present(uint64_t display_ns, int interval) {
     if (interval < 1) interval = 1;
     atomic_store_explicit(&last_interval, interval, memory_order_relaxed);
     atomic_fetch_add_explicit(&ticks, (uint64_t)interval, memory_order_relaxed);
+#ifdef FZFR_DEBUG
+    // Count guest presents only. Generated frames never enter this function.
+    static uint64_t start, frames, steps;
+    uint64_t now = kern_now_ns();
+    if (start) {
+        frames++;
+        steps += interval;
+        if (now - start < 2000000000ull) return;
+        double seconds = (now - start) * 1e-9;
+        rt_log("debug: %.2f presents/s, %.2f interval ticks/s, interval %d, total ticks %llu",
+               frames / seconds, steps / seconds, interval, (unsigned long long)frame_step_ticks());
+    }
+    start = now;
+    frames = steps = 0;
+#endif
 }
