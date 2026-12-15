@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.5
+
+![Cuevas del Sol at 120 fps in 4K with FSR Quality, with the performance overlay](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.5/docs/images/fps-120.png)
+
+**Faster races: about 17% more fps at native 4K and 14% more with FSR Quality on the test PC.**
+
+| 4K, ultra, opening track | Before | Now | Change |
+| :--- | :---: | :---: | :---: |
+| Native 4K | 59.0 fps | 69.4 fps | **+17%** |
+| FSR Quality (2560 x 1440 to 4K) | 78.7 fps | 89.8 fps | **+14%** |
+
+- **Drawing uses more processor cores.** A visibility test the game makes every frame kept the preparation of all its draws on one thread. It now runs on several.
+- **The graphics card no longer idles between frames.** Each frame waited until the data of the one before was copied back to the game. Now only its last step waits.
+- **No more waits for tiny results.** The game reads a few 1 x 1 textures back from the graphics card every frame. Those copies are now made ahead of time.
+- **Less repeated work.** A large texture is no longer uploaded again when only unrelated data next to it changed, and calls from the game into FZFr no longer slow each other down when several threads make them.
+- Nothing to set: the changes are on by default.
+
+| Cuevas del Sol, 4K with FSR Quality | Opening track, native 4K |
+| :---: | :---: |
+| ![120 fps in the cave of Cuevas del Sol](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.5/docs/images/fps-120-cave.png) | ![The opening track at native 4K](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.5/docs/images/fps-native-4k.png) |
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, with the frame rate set to 120 and frame generation off. For the table, the three main changes were switched off and on every half second during the same race, so both columns saw the same track. The fourth was on throughout and is not counted. In a separate 4K race with FSR Quality, all three laps, the results and the start of the next track ran without errors. That next track, Cuevas del Sol, stayed at about 116 to 120 fps.
+
+- The gain depends on the PC and the track. At native 4K the graphics card is now the limit here.
+- Not tested with this version: split screen, online races, HDR, NVIDIA and Intel graphics cards, Windows and the Steam Deck. Only two tracks were raced. Please report anything that looks wrong.
+- The rare AMD GPU hang reported in 1.0.2 remains unresolved. It did not occur in these tests.
+
 ## 1.0.4
 
 ![FAST Fusion racing in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.4/docs/images/ultrawide.png)
