@@ -50,7 +50,7 @@ static const CfgRow rows[] = {
     S("VK_PRESENT", "display", "mailbox", "mailbox|fifo|immediate", LIVE),
     S("GPU_INDEX", "display", "", NULL, RESTART),
     S("PERF_OVERLAY", "display", "off", "off|fps|full", LIVE),
-    S("FPS", "display", "60", "60|30", LIVE),
+    S("FPS", "display", "60", "60|30|120", LIVE),
     S("LOGIC_HZ", "display", "60", "60|120|144|240", RESTART),
     S("LOW_LATENCY", "display", "1", "0|1", LIVE),
     // Linux: the "performance" power profile held while the game runs (core/boot/power_hold.c, #1081)
@@ -75,7 +75,7 @@ static const CfgRow rows[] = {
     S("HDR_SYSTEM", "display", "", NULL, LIVE),
     S("DEVICE_PROFILE", "display", "auto", "auto|desktop|deck", RESTART),
     S("RESOLUTION", "display", "auto", "auto|720|900|1080|1440|2160", LIVE),   // the output (core/boot/game_video.c); auto: the screen's
-    S("ASPECT", "display", "16:9", "16:9|window|21:9|32:9|48:9", RESTART),
+    S("ASPECT", "display", "16:9", "16:9|window|21:9|32:9", LIVE),   // the output's shape (core/boot/game_video.c); window: the window's, never narrower than 16:9
     S("HUD_POSITION", "display", "16:9", "16:9|edges", RESTART),   // the race HUD in the middle 16:9 or at the screen edges
     // temporal upscaling in the place of the game's own (vk_temporal.c): the engine is live, the quality sets the
     // game's 3D resolution (romfs_res.c) and applies at the next start

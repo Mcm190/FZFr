@@ -3,7 +3,7 @@
   <h1>FZFr</h1>
   <p><strong>A 100% native PC static recompilation of FAST Fusion — no emulator, no JIT</strong></p>
   <p>
-    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.3-ff4d6d?style=flat-square" alt="Release v1.0.3"></a>
+    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/badge/release-v1.4.0-ff4d6d?style=flat-square" alt="Release v1.4.0"></a>
     <img src="https://img.shields.io/badge/type-Static%20Recompilation-00c896?style=flat-square" alt="Static Recompilation">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
     <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
@@ -31,7 +31,8 @@ program — **no emulator, no JIT, and no external emulator host**.
 
 ## Features
 
-- **Native performance**: Static ARM64-to-C recompilation with native Vulkan 1.3 rendering — up to native **4K 60 fps**.
+- **Native performance**: Static ARM64-to-C recompilation with native Vulkan 1.3 rendering — up to native **4K**, at 30, 60 or **120 fps**.
+- **Ultrawide**: 21:9, 32:9 or the exact shape of your window, with more of the track on both sides.
 - **Modern upscaling & display options**: Built-in **AMD FSR 3.1** on every GPU, plus **AMD FSR 4** and **NVIDIA DLSS**
   where supported, frame generation, CAS sharpening, anisotropic filtering, HDR, VSync, and frame rate limits.
 - **Seamless in-game PC menu**: Open the PC settings at any time with **F1**, **Esc**, or **both sticks**, or straight
@@ -41,11 +42,13 @@ program — **no emulator, no JIT, and no external emulator host**.
 - **Self-contained one-click setup**: The release downloads bundle Clang, Zig, Python, shaderc, and every runtime
   library — nothing extra to install.
 
+![FAST Fusion racing in 21:9 through FZFr](docs/images/ultrawide.png)
+
 ## Download and play
 
 1. Download the setup for your system from [**Releases**](https://github.com/Mcm190/FZFr/releases/latest):
-   - **Windows**: `FZFr-Setup-1.0.3-windows.exe`
-   - **Linux**: `FZFr-Setup-1.0.3-x86_64.AppImage` (`chmod +x` first)
+   - **Windows**: `FZFr-Setup-1.4.0-windows.exe`
+   - **Linux**: `FZFr-Setup-1.4.0-x86_64.AppImage` (`chmod +x` first)
 2. Open it, pick your copy of the game (`.nup` or `exefs/` + `romfs/` folders) and a destination folder, then click **Build**.
 3. When it finishes, click **Play**, or **Desktop shortcut** to add a launcher icon. From then on, run `FZFr` (`FZFr.exe`
    on Windows) directly from that folder — the setup is no longer needed.
@@ -84,7 +87,12 @@ Graphics* row displays your active PC render settings and opens the menu directl
 | :---: | :---: |
 | ![FAST Fusion starting grid at native 4K](docs/images/race-grid.png) | ![High-speed racing through the track overpass](docs/images/gameplay-speed.png) |
 
-- Output resolution up to 4K, full screen, window size, VSync, and frame rate limit
+| Ultrawide, 21:9 | Aspect ratio in the PC settings |
+| :---: | :---: |
+| ![A wall ride in 21:9](docs/images/ultrawide-track.png) | ![The PC settings over a 21:9 race](docs/images/ultrawide-options.png) |
+
+- Output resolution up to 4K, full screen, window size, VSync, and 30, 60 or 120 fps
+- Aspect ratio: 16:9, 21:9, 32:9 or *Same as window*. On an ultrawide monitor choose *Same as window* to fill it exactly
 - **AMD FSR 3.1** on every graphics card, **FSR 4** and **NVIDIA DLSS** where supported, with Native AA and quality modes
 - Frame generation, sharpening, anisotropic filtering, and HDR
 - Key and controller button remapping, stick dead zone, audio volume, and menu language

@@ -157,6 +157,20 @@ msgid ""
 "smaller and upscaled to this: see Render resolution."
 msgstr ""
 
+msgctxt "UI_MENU_ASPECT"
+msgid "Aspect ratio"
+msgstr ""
+
+msgctxt "UI_MENU_ASPECT_DESC"
+msgid ""
+"The shape of the picture. A wider one shows more of the track on both sides; the race display and "
+"the menus keep their place in the middle."
+msgstr ""
+
+msgctxt "UI_MENU_ASPECT_WINDOW"
+msgid "Same as window"
+msgstr ""
+
 msgctxt "UI_MENU_PRESENT"
 msgid "Presentation"
 msgstr ""
@@ -231,7 +245,9 @@ msgid "Frame rate"
 msgstr ""
 
 msgctxt "UI_MENU_FPS_DESC"
-msgid "Frames per second. The race runs at its real speed at both."
+msgid ""
+"Frames per second. The race runs at its real speed at all of them. 120 also moves the ships 120 "
+"times a second: it needs a fast processor, and a screen of 120 Hz or more to show it."
 msgstr ""
 
 msgctxt "UI_MENU_FPS_AUTO"

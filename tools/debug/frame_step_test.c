@@ -6,9 +6,10 @@
 #include "host.h"
 
 static uint64_t now;
-static int speed = 1;
+static int speed = 1, rate = 60;
 uint64_t kern_now_ns(void) { return now; }
 int turbo_speed(void) { return speed; }
+int game_rate(void) { return rate; }
 
 static int picture(int interval) {
     uint64_t before = frame_step_ticks();
@@ -70,5 +71,28 @@ int main(void) {
     ticks = frame_step_ticks();
     frame_step_present(now, 2);
     assert(frame_step_ticks() - ticks == 2);
+
+    // 120 updates a second: the same game time at 120, 60, 43 and 24 pictures a second, in 60 Hz ticks
+    rate = 120;
+    static const int fps[] = {120, 60, 43, 24};
+    for (int k = 0; k < 4; k++) {
+        now += 1000000000;
+        for (int n = 0; !n || !(frame_step_draw(0, 5) & 2);) n++;
+        frame_step_present(now, 1);
+        uint64_t start = now;
+        ticks = frame_step_ticks();
+        int updates = 0;
+        for (int i = 1; i <= 10 * fps[k]; i++) {
+            now = start + i * 1000000000ull / fps[k];
+            int count = 1;
+            while (!(frame_step_draw(0, 5) & 2)) count++;
+            assert(count <= 8);
+            if (fps[k] == 120) assert(count == 1);
+            updates += count;
+            frame_step_present(now, 1);
+        }
+        assert(updates == 1200);
+        assert(frame_step_ticks() - ticks >= 599 && frame_step_ticks() - ticks <= 601);
+    }
     return 0;
 }

@@ -64,9 +64,9 @@ void settings_list_gpus(VkInstance inst) {
     g_gpu_n = (int)n;
 }
 
-// Window sizes: the common 16:9 sizes that fit the monitor, the 1920x1080 default and the current size.
-static const int kSizes[][2] = {{1280, 720}, {1366, 768}, {1600, 900}, {1920, 1080}, {2560, 1440}, {3200, 1800},
-                                {3840, 2160}, {5120, 2880}};
+// Window sizes: the common 16:9 and 21:9 sizes that fit the monitor, the 1920x1080 default and the current size.
+static const int kSizes[][2] = {{1280, 720}, {1366, 768}, {1600, 900}, {1920, 1080}, {2560, 1080}, {2560, 1440},
+                                {3440, 1440}, {3200, 1800}, {3840, 2160}, {5120, 2160}, {5120, 2880}};
 enum { MAX_SIZES = sizeof kSizes / sizeof *kSizes + 1 };
 
 static void row_window_size(void) {
@@ -291,9 +291,20 @@ static void tab_graphics(float scale) {
     opt_group(UI_MENU_GROUP_RESOLUTION);
     {
         static const char *const vals[] = {"auto", "720", "900", "1080", "1440", "2160"};
-        const char *names[] = {menu_text(UI_MENU_FPS_AUTO), "1280 x 720", "1600 x 900", "1920 x 1080", "2560 x 1440", "3840 x 2160 (4K)"};
+        static char sizes[sizeof(vals) / sizeof(vals[0])][24];   // as wide as the aspect ratio makes them
+        const char *names[sizeof(vals) / sizeof(vals[0])] = {menu_text(UI_MENU_FPS_AUTO)};
+        for (size_t i = 1; i < sizeof(vals) / sizeof(vals[0]); i++) {
+            int lines = atoi(vals[i]);
+            snprintf(sizes[i], sizeof sizes[i], lines == 2160 ? "%d x %d (4K)" : "%d x %d", game_video_columns(lines), lines);
+            names[i] = sizes[i];
+        }
         opt_choice_list("FZFR_RESOLUTION", UI_MENU_RESOLUTION, vals, names, sizeof(vals) / sizeof(vals[0]), UI_MENU_RESOLUTION_DESC);
         if (vk_vram_full()) opt_text(UI_MENU_VRAM_FULL, true);
+    }
+    {
+        static const char *const vals[] = {"16:9", "window", "21:9", "32:9"};
+        const char *names[] = {"16:9", menu_text(UI_MENU_ASPECT_WINDOW), "21:9", "32:9"};
+        opt_choice_list("FZFR_ASPECT", UI_MENU_ASPECT, vals, names, 4, UI_MENU_ASPECT_DESC);
     }
     row_temporal();
     row_render_resolution();
@@ -322,10 +333,9 @@ static void tab_graphics(float scale) {
     }
     opt_group(UI_MENU_GROUP_PERFORMANCE);
     {
-        static const char *const vals[] = {"60", "30"}, *const names[] = {"60", "30"};
-        opt_choice_list("FZFR_FPS", UI_MENU_FPS, vals, names, 2, UI_MENU_FPS_DESC);
+        static const char *const vals[] = {"30", "60", "120"};
+        opt_choice_list("FZFR_FPS", UI_MENU_FPS, vals, vals, 3, UI_MENU_FPS_DESC);
     }
-    // No "Logic rate" row (UI_MENU_LOGIC_HZ) until rates above 60 work: core/boot/game.c frame_logic_hz
     {   // frames made between the game's (gfx/vk/device/vk_framegen.c), live
         static const char *const vals[] = {"off", "auto", "2", "3", "4", "120"};
         const char *names[6] = {menu_text(UI_MENU_PERF_OFF), menu_text(UI_MENU_FPS_AUTO), "2x", "3x", "4x", "120 fps"};

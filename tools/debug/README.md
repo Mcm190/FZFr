@@ -36,8 +36,8 @@ limits rendering independently of the selected rate. In a race, expect about 24 
 on a wall clock. Repeat with `FZFR_FRAMEGEN=2 FZFR_TRACE=present` to check the roughly 48 Vulkan
 presents per second separately. The display's refresh rate can affect how evenly they appear.
 
-The engine runs up to four fixed updates per picture. Sustained rates below 15 FPS or a CPU that
-cannot run 60 updates per second can still cause slowdown. Long stalls reset the schedule. Set
+The engine runs up to four fixed updates per picture, eight with `FZFR_FPS=120`. Sustained rates below
+15 FPS or a CPU that cannot run the 60 (or 120) updates per second can still cause slowdown. Long stalls reset the schedule. Set
 `FZFR_FRAME_SKIP=0` at launch to compare the original fixed cadence. This patch requires regenerating
 the game code and rebuilding the runtime.
 

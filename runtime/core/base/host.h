@@ -375,6 +375,7 @@ int rt_knob(const char *name, const char *def);
 extern volatile uint64_t nvn_timestamp_last; // nvn_ext.c: the counter timestamp the game read last (ticks)
 void frame_step_present(uint64_t display_ns, int interval); // nvnQueuePresentTexture: the frame's display time and
                                                            // present interval (60 Hz ticks)
+int game_rate(void);   // the game's updates a second: 60 or 120 (FZFR_FPS; core/boot/game_video.c)
 int frame_present_interval(void);   // the interval of the game's last present (1-8), any thread: frame generation's rate
 int probe_dsu(void);                                       // dsu_probe.c: the DSU motion client against a fake server
 int probe_pads(void);                                      // pads_probe.c: players and their gamepads, traded (virtual gamepads)

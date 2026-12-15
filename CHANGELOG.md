@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.4.0
+
+![FAST Fusion racing in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide.png)
+
+- **Ultrawide.** A new *Aspect ratio* setting offers 16:9, 21:9, 32:9 and *Same as window*. The race shows more of the track on both sides instead of stretching or cropping. Choose *Same as window* on an ultrawide monitor to fill it exactly. The race display, menus and results keep their size in the middle of the picture.
+- **120 fps.** *Frame rate* now goes to 120. These are real game frames, not generated ones: the ships move 120 times a second. Physics, steering, boost, jumps and the camera were corrected so a race runs at the same speed and handles like it does at 60.
+- Both settings change at once, also during a race. 16:9 and 60 fps stay the default.
+- The window size list has 2560 x 1080, 3440 x 1440 and 5120 x 2160.
+
+| 21:9 | The new settings |
+| :---: | :---: |
+| ![A wall ride in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide-track.png) | ![The PC settings over a 21:9 race](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide-options.png) |
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT. Races ran at 21:9, through the results and into the next track, and briefly at 32:9. With the same scripted input, speeds and positions at 60 and 120 fps matched closely until the ship touched a wall. At 120 fps the race clock kept pace with a wall clock. Without upscaling, that PC drew about 76 to 86 fps at 3360 x 1440 and 93 to 114 fps at 2520 x 1080 on ultra quality in the opening track.
+
+- 120 fps needs a processor that can run 120 game updates a second. One that cannot will show the race in slow motion: choose 60. Seeing all the frames needs a screen of 120 Hz or more.
+- Collisions and other chance events can turn out differently at 120 fps. Some rolling or drifting objects beside the track may move a little faster.
+- Not tested with this version: split screen, online races, HDR, NVIDIA and Intel graphics cards, Windows and the Steam Deck. If something looks wrong, go back to 16:9 and 60 fps and please report it.
+- Some of the new menu texts are in English in the other languages until they are translated.
+- The rare AMD GPU hang reported in 1.0.2 remains unresolved.
+
 ## 1.0.3
 
 - Fixed slow motion when rendering falls below the selected 30 or 60 FPS. The game can now run up to four physics and gameplay updates per rendered frame to keep the race at normal speed.

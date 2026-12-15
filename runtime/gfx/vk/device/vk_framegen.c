@@ -911,10 +911,10 @@ int vk_fg_record(VkCommandBuffer cb, VkImage src, int sw, int sh, const int crop
 // only repeats or smears them; vis3, 15/11/2026: "duplicado cuando no hace falta"), else 1..VK_FG_MAX, at most what
 // the swapchain has room for
 // Whether m frames per game frame split the screen's refreshes evenly: every frame shown for the same whole number of
-// refreshes. The game runs at 60 / iv fps (its present interval, from the measured frame interval); m frames of it
-// at hz fit when hz * iv / (60 * m) is a whole number. 20 fps x2 on 60 Hz is 40 fps, frames held 1, 2, 1, 2
+// refreshes. The game runs at game_rate() / iv fps (its present interval, from the measured frame interval); m frames of it
+// at hz fit when hz * iv / (game_rate() * m) is a whole number. 20 fps x2 on 60 Hz is 40 fps, frames held 1, 2, 1, 2
 // refreshes: judder (Adrià 15/11/2026); 20 x3 and 15 x4 are 60, 15 x2 is 30. hz unknown: taken as fitting.
-// The game's interval in vsync ticks of FZFR_LOGIC_HZ (1/60 s by default; game.c frame_logic_hz): what it asked NVN for
+// The game's interval in vsync ticks of 1/game_rate() s: what it asked NVN for
 // (game.c), not a measure. lhz120tt2: read as 1/60 s at 120 Hz, interval 6 (20 fps) looked like 10 fps and got 4x
 // on a 60 Hz screen, whose GPU time pushed the interval up again. The average in F.interval lags ~8
 // frames behind a change (fga2: 41.9 ms at 20 fps), and steps between display times grow when a frame is late: a
@@ -927,7 +927,7 @@ static int game_ticks(void) {
 static int fits(int m) {
     double hz = vk_present_refresh_hz();
     if (hz <= 0) return 1;
-    double k = hz * game_ticks() / (60.0 * m);
+    double k = hz * game_ticks() / ((double)game_rate() * m);
     return k >= 0.97 && fabs(k - round(k)) < 0.03 * round(k);
 }
 
@@ -971,9 +971,9 @@ static int choose_mult(const char *v, int max_mult) {
     if (max_mult < 1) max_mult = 1;
     int m;
     if (!strcmp(v, "120")) {
-        // Target 120 shown fps without speeding up the game: 60 x2 or 30 x4. Unlike Auto this does not ask a
+        // Target 120 shown fps without speeding up the game: 60 x2 or 30 x4 (a game at 120 needs none). Unlike Auto this does not ask a
         // 240 Hz screen for 240 fps. Below 30 game fps, the existing four-frame limit takes precedence.
-        int iv = game_ticks(), n = 60;
+        int iv = game_ticks(), n = game_rate();
         m = (120 * iv + n / 2) / n;
         double hz = vk_present_refresh_hz();
         // Do not synthesize pictures the display cannot show; tolerate fractional rates such as 119.88 Hz.
@@ -1497,7 +1497,7 @@ int vk_fg_frame(VkImage src, int sw, int sh, const int crop[4], uint64_t at, VkI
     if (dump) dump_write(F.fence[slot]);
     // Keep the nominal spacing near the cap. When rendering falls behind, spread the flips across the
     // measured period: 24 fps at 2x needs 20.8 ms between pictures even with the game set to 60.
-    uint64_t period = (uint64_t)game_ticks() * 1000000000ull / 60;
+    uint64_t period = (uint64_t)game_ticks() * 1000000000ull / (uint64_t)game_rate();
     if (F.interval > period + period / 20) period = F.interval;
     *step = period / (uint64_t)n;
     F.frames++, F.made_total += (uint64_t)(n - 1);

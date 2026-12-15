@@ -47,6 +47,27 @@ site giveback main f7874 f9400aa8 9418a223   # ldr x8, [x21, #0x10] -> bl host_g
 site giveback main f57a0 f9400aa8 9418aa58   # same, the routine for pictures
 site giveback main f568c f9400a68 9418aaa1   # ldr x8, [x19, #0x10] -> bl host_give_back_target (+ 0x110): a camera's
 
+# Ultrawide (FZFR_ASPECT): a perspective camera takes its shape from its target, an orthographic one (the 2D: 1920 x 1080
+# units, centred) does not and was stretched with it. The host widens those that draw on the output.
+set wide FZFR_WIDE 1
+site wide main 6daa4 1e310c42 1e310c42 941ac9a3   # fcsel s2, s2, s17, eq; then bl host_ortho (+ 0x130): s4 right, s6 left
+# ComCamera::GetScreenCoordinatesNormalized's x, which the racers' name tags turn into 2D units
+site wide main 6df24 f9400bf3 aa1303e8 f9400bf3 941ac887   # ldr x19, [sp, #0x10]; x8 the camera, bl host_screen_x (+ 0x140)
+
+# The scripts' ComGeo::AddQuad and AddLine: a backdrop across all of 1920 units grows with the output (s0 and s3, its x)
+site wide main 18d2b8 bd402d31 bd402d31 94164ba6   # ldr s17, [x9, #0x2c]; bl host_backdrop (+ 0x150)
+site wide main 18cf04 bd402930 bd402930 94164c93   # ldr s16, [x9, #0x28]; bl host_backdrop
+
+# 120 fps (FZFR_FPS): the scripts' waits of more than one frame are in frames of 1/60 s
+set rate FZFR_RATE 1
+site rate main 156a7c f9222e88 f9222e88 941725b9   # str x8, [x20, #0x4458]; w9 the frames, bl host_yield (+ 0x160)
+# A CPhysicsSimpleBody (the ships) loses speed by a share every update: s8, s9 and s0, its axes' shares
+site rate main 125b78 2d478a61 2d478a61 9417e97e   # ldp s1, s2, [x19, #0x3c]; bl host_damping (+ 0x170)
+# the scripts' CPhysicsSimpleBody::ApplySimpleImpulse, s0 to s2 the push
+site rate main 186760 aa0803e0 aa0803e0 94166688   # mov x0, x8; bl host_impulse (+ 0x180)
+# and their CPhysicsBody::ApplyCentralImpulse(CVector)
+site rate main 1871b4 aa0803e0 aa0803e0 941663f3   # mov x0, x8; bl host_impulse
+
 # Keep the engine's fixed updates running when rendering falls behind. The host writes the engine's draw flag.
 set frameskip FZFR_FRAME_SKIP 1
 site frameskip main fac74 b9006a68 9418952b   # str w8, [x19, #0x68] -> bl host_frame_skip (+ 0x120)

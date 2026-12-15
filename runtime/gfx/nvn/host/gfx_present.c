@@ -281,7 +281,7 @@ static void pw_main(void *arg) {
         static int nudge = -1;
         if (nudge < 0) nudge = cfg_get("FZFR_PHASE_LOCK") && !strcmp(cfg_get("FZFR_PHASE_LOCK"), "nudge");
         int move = !nudge ? 0 : PW.cool ? (PW.cool--, 0)
-                 : spread > refresh * 0.45 && gfx_vsync_tick_ns() != VSYNC_NS / 60;
+                 : spread > refresh * 0.45 && gfx_vsync_tick_ns() != VSYNC_NS / (uint64_t)game_rate();
         if (move) {
             plat_xchg64(&g_nudge, (int64_t)(refresh * 0.5e6));
             PW.cool = 2, PW.moves++;
@@ -325,8 +325,8 @@ uint64_t gfx_vsync_tick_ns(void) {
     static int on;
     unsigned v = cfg_version();
     if (v != seen) seen = v, on = fg_pacing("FZFR_VSYNC_LOCK");
-    // the tick is 1/FZFR_LOGIC_HZ s (60 by default); locked, k display refreshes when the display runs at k times it
-    double hz = vk_present_refresh_hz(), n = 60.0;
+    // the tick is one update of the game (game_rate: 1/60 s, or 1/120); locked, k display refreshes when the display runs at k times it
+    double hz = vk_present_refresh_hz(), n = game_rate();
     if (on && hz > 40.0) {
         double k = floor(hz / n + 0.5);
         if (k >= 1.0 && fabs(hz / k - n) < 0.3 * n / 60.0) {
@@ -335,8 +335,8 @@ uint64_t gfx_vsync_tick_ns(void) {
             return t;
         }
     }
-    if (told) told = 0, rt_log("gfx: vsync tick back to %d Hz", 60);
-    return VSYNC_NS / 60;
+    if (told) told = 0, rt_log("gfx: vsync tick back to %.0f Hz", n);
+    return VSYNC_NS / (uint64_t)n;
 }
 
 // ---- swapchain and present state (g_pl)

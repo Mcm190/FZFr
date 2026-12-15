@@ -663,9 +663,9 @@ NVN_API(nvnWindowSetCrop) {
 }
 
 // ---------- Present pacing
-// The vsync thread ticks at a fixed rate whatever the monitor does (60 Hz, FZFR_LOGIC_HZ), so one game frame lasts
+// The vsync thread ticks at a fixed rate whatever the monitor does (game_rate: 60 Hz, or 120), so one game frame lasts
 // `interval` ticks; the turbo (core/hacks/turbo.c) makes them `turbo_speed` times shorter.
-uint64_t gfx_vsync_tick_ns(void);   // gfx_present.c: 1/FZFR_LOGIC_HZ s, or locked to the display's refresh
+uint64_t gfx_vsync_tick_ns(void);   // gfx_present.c: 1/game_rate() s, or locked to the display's refresh
 int64_t gfx_pace_nudge_take(void);   // gfx_present.c: a move of the present phase to make, once
 static uint64_t present_period(const win_t *o) {
     uint64_t period = (o->interval > 0 ? (uint64_t)o->interval : 1ull) * gfx_vsync_tick_ns() / (uint64_t)turbo_speed();
@@ -673,7 +673,7 @@ static uint64_t present_period(const win_t *o) {
     // Model a slow renderer without changing the game's requested interval or the guest clock.
     const char *cap = cfg_get("FZFR_DEBUG_RENDER_FPS");
     int fps = cap ? atoi(cap) : 0;
-    if (fps >= 5 && fps <= 60 && period < 1000000000ull / fps) period = 1000000000ull / fps;
+    if (fps >= 5 && fps <= 120 && period < 1000000000ull / fps) period = 1000000000ull / fps;
 #endif
     return period;
 }

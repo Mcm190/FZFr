@@ -38,6 +38,7 @@ int gfx_window_pause(int on);      // the pause key (core/hacks/pause.c): HOME a
 int gfx_window_paused(void);
 int gfx_window_lines(void);   // lines of the picture the window will show (monitor in fullscreen); 0 unknown
 int gfx_window_shape(int *w, int *h);   // its width and lines; 0 unknown (w and h then untouched)
+void gfx_aspect_set(float a);   // the output's width by its height when FZFR_ASPECT makes it wider than 16:9, else 0
 // The rectangle {x, y, w, h} of the game's 16:9 canvas in the last present (the picture, or its middle 16:9 with
 // FZFR_ASPECT: gfx_canvas_rect), as fractions of the window: the touch screen's panel (input/input_touch.c); the whole
 // window before the first present. Any thread.
