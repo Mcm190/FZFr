@@ -305,7 +305,15 @@ int vk_exec_cond_plan(VkCondPlan *cp, uint32_t op, const void *payload);
 void vk_exec_cond_use(const VkCondPlanned *d, int n);
 void vk_exec_xfer_again(int on);   // vk_exec_xfer.c: this thread records a chunk again (no events, no reports)
 // vk_exec_xfer.c: samples-passed counting is on (its queries must stay in replay order: no chunks).
+void vk_exec_oq_submit(void);   // a submission begins: takes FZFR_OQ_PAIR for all of it
 int vk_exec_oq_busy(void);
+// Samples-passed reports in chunks (FZFR_OQ_PAIR): a report of addr seen in op order, *first the open pair (0 none). 0:
+// the report opens or closes no pair, so the submission stays serial.
+int vk_exec_oq_scan(uint64_t *first, uint64_t addr);
+int vk_exec_oq_pairs(void);   // only pairs are counted: a reset outside one starts no counting and may go in a chunk
+#define VK_OQ_SLOTS 16
+typedef struct { uint32_t q[VK_OQ_SLOTS], n; } VkOqSlots;   // the query slots a chunk's first recording took
+void vk_exec_oq_chunk(VkOqSlots *slots, int second);        // this thread records a chunk (NULL: no longer)
 int vk_exec_oq_state(void);   // occlusion counting (bit 0) and a query open (bit 1): whether a draw begins one (FZFR_REUSE)
 // vk_usnap.c: uniform snapshot copies this thread dropped so far (FZFR_REPLAY_PAR's order check).
 uint64_t vk_usnap_thread_drops(void);

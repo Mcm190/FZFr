@@ -931,8 +931,15 @@ void vk_astc_release(void) {
         if (G.pipe) vkDestroyPipeline(c->device, G.pipe, NULL);
         if (G.enc) vkDestroyPipeline(c->device, G.enc, NULL);
         if (G.enc1) vkDestroyPipeline(c->device, G.enc1, NULL);
+        if (G.enc_img) vkDestroyPipeline(c->device, G.enc_img, NULL);
+        if (G.enc1_img) vkDestroyPipeline(c->device, G.enc1_img, NULL);
+        if (G.dec_img) vkDestroyPipeline(c->device, G.dec_img, NULL);
         if (G.layout) vkDestroyPipelineLayout(c->device, G.layout, NULL);
+        if (G.layout_img) vkDestroyPipelineLayout(c->device, G.layout_img, NULL);
+        if (G.layout_dec_img) vkDestroyPipelineLayout(c->device, G.layout_dec_img, NULL);
         if (G.dsl) vkDestroyDescriptorSetLayout(c->device, G.dsl, NULL);
+        if (G.dsl_img) vkDestroyDescriptorSetLayout(c->device, G.dsl_img, NULL);
+        if (G.dsl_dec_img) vkDestroyDescriptorSetLayout(c->device, G.dsl_dec_img, NULL);
         if (G.tab) vmaDestroyBuffer(c->vma, G.tab, G.tab_alloc);
         if (fx_buf) vmaDestroyBuffer(svma(), fx_buf, fx_alloc);
     }

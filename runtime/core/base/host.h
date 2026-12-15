@@ -125,7 +125,7 @@ const char *hostfn_name(uint64_t addr);                    // name registered at
 void hostfn_seal(void);                                    // build the dispatch table (rt_dispatch_init over every
                                                            // linked module); idempotent; registration ends here
 uint64_t hostfn_calls(void);                               // host-function calls so far, all threads
-void hostfn_report(void);                                  // call count per host function to stderr, busiest first
+void hostfn_report(void);                                  // FZFR_TRACE=host: call count per function, busiest first
 int hostfn_table_size(int observers);                      // linked HOST_OVERRIDE (0) / HOST_OBSERVER (1) entries
 const char *hostfn_table_name(int observers, int i);       // symbol of linked entry i, NULL past the end
 uint64_t rt_original(Cpu *c);                              // inside an observer: call the guest definition with the
@@ -316,6 +316,12 @@ static inline int kern_preempt_pending(const void *thread) { return __atomic_loa
 // the thread's second int, so the kernel knows whether a core owner runs game code at the top level.
 extern int kern_host_track;
 static inline int *kern_host_depth(void *thread) { return (int *)thread + 1; }
+// One writer per guest thread, including when it switches fibers. Only a stats query reads another thread's total.
+static inline void kern_count_host_call(void *thread) {
+    uint64_t *n = (uint64_t *)((uint8_t *)thread + 8);
+    __atomic_store_n(n, __atomic_load_n(n, __ATOMIC_RELAXED) + 1, __ATOMIC_RELAXED);
+}
+uint64_t kern_host_calls(void);
 void kern_host_left(void *thread);                         // back at depth 0 with a preempt request pending
 void kern_core_diag_frame(uint64_t frame, uint64_t interval_ns);   // perf_present, every present (also logs the
                                                            // asynchronous preemption counters)

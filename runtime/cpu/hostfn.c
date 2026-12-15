@@ -173,7 +173,7 @@ __attribute__((noinline)) static void hostfn_blocking(Cpu *c, GuestFn fn) {
 // FZFR_HOST_TIME=1: time every host function call takes on the guest thread that made it, the work done in series with
 // the game (01/11/2026: nothing serial that can run elsewhere). Inclusive: a host function that calls guest code
 // that calls another counts both. hostfn_time_report lists the costliest every 600 presents.
-static int host_time = -1;
+static int host_time, fast;
 
 __attribute__((noinline)) static void hostfn_timed(Cpu *c, int i) {
     HotSlot *h = &hot_slots[i];
@@ -231,16 +231,10 @@ void hostfn_time_window(uint64_t frame) {
 __attribute__((noinline)) static void hostfn_entry_slow(Cpu *c, int i) {
     HotSlot *h = &hot_slots[i];
     Slot *s = &slots[i];
-    if (__builtin_expect(host_time, 0)) {
-        if (host_time < 0) {
-            const char *e = cfg_get("FZFR_HOST_TIME");
-            host_time = e && *e && *e != '0';
-        }
-        if (host_time) {
-            __atomic_fetch_add(&slot_calls[i], 1, __ATOMIC_RELAXED);
-            hostfn_timed(c, i);
-            return;
-        }
+    if (host_time) {
+        __atomic_fetch_add(&slot_calls[i], 1, __ATOMIC_RELAXED);
+        hostfn_timed(c, i);
+        return;
     }
     uint64_t n = __atomic_fetch_add(&slot_calls[i], 1, __ATOMIC_RELAXED);
     if (__builtin_expect(!n && (rt_trace & RT_TRACE_HOSTCALL), 0)) {
@@ -258,31 +252,18 @@ __attribute__((noinline)) static void hostfn_entry_slow(Cpu *c, int i) {
     h->fn(c);
 }
 
-// 1.3 million calls a second in a 2-player race, most from the two threads that record the draws: the common call
-// reads its read-only hot slot, counts itself without a lock (in a separate array so fn's cache line stays shared) and
-// goes on. entry_slow: FZFR_HOST_TIME or FZFR_TRACE=host is on, the fast way is not plainly on, or none of it is known
-// yet. FZFR_HOSTFN_FAST (default 1; 0 the long way for every call, "ab").
-static int entry_slow = 1;
-
+// Draw workers call the same functions concurrently. Keep their totals on the thread's own cache line,
+// alongside host_depth. The diagnostic paths still count each function separately.
 static void hostfn_entry(Cpu *c) {
     uint64_t i = (c->pc - RT_HOSTFN_BASE) >> 4;
     if (__builtin_expect((c->pc & 15) || i >= (uint64_t)nslots, 0)) bad_entry(c);
     HotSlot *h = &hot_slots[i];
-    if (__builtin_expect(entry_slow | h->slow, 0)) {
-        if (host_time < 0) {
-            const char *e = cfg_get("FZFR_HOST_TIME");
-            host_time = e && *e && *e != '0';
-        }
-        static int fast = -1;
-        if (fast < 0) fast = rt_knob("HOSTFN_FAST", "1");
-        int diag = host_time || (rt_trace & RT_TRACE_HOSTCALL);
-        entry_slow = diag || fast != 1;
-        if (diag || h->slow || !RT_KNOB_ON(fast)) {
-            hostfn_entry_slow(c, (int)i);
-            return;
-        }
+    if (__builtin_expect(h->slow || (fast != 1 && !RT_KNOB_ON(fast)), 0)) {
+        hostfn_entry_slow(c, (int)i);
+        return;
     }
-    slot_calls[i]++;
+    if (c->thread) kern_count_host_call(c->thread);
+    else __atomic_fetch_add(&slot_calls[i], 1, __ATOMIC_RELAXED);
     if (__builtin_expect(kern_host_track && c->thread, 1)) {
         hostfn_tracked(c, h->fn);
         return;
@@ -306,6 +287,9 @@ uint64_t hostfn_address(GuestFn fn) {
 void hostfn_seal(void) {
     static RtModule mods[16];   // kept by the dispatcher
     if (sealed) return;
+    const char *time = cfg_get("FZFR_HOST_TIME");
+    host_time = time && *time && *time != '0';
+    fast = host_time || (rt_trace & RT_TRACE_HOSTCALL) ? 0 : rt_knob("HOSTFN_FAST", "1");
     const RtHostEntry *p = fns_start, *e = fns_stop;
     __asm__("" : "+r"(p), "+r"(e));
     for (; p < e; p++)
@@ -318,7 +302,7 @@ void hostfn_seal(void) {
 }
 
 uint64_t hostfn_calls(void) {
-    uint64_t n = 0;
+    uint64_t n = kern_host_calls();
     for (int i = 0; i < nslots; i++) n += __atomic_load_n(&slot_calls[i], __ATOMIC_RELAXED);
     return n;
 }

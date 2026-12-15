@@ -57,8 +57,8 @@ static uint64_t part_val;     // newest part value submitted
 static uint64_t wb_waits, wb_skips, wb_ns;   // sub_lock: parts that waited since the last log, waits already
                                              // satisfied, time waited
 
-static void wb_wait(uint64_t fence) {   // sub_lock held, before the queue lock
-    uint64_t need = vk_mem_wb_need_take(fence);
+static void wb_wait(uint64_t fence, int last) {   // sub_lock held, before the queue lock
+    uint64_t need = vk_mem_wb_need_take(fence, last);
     if (!need) return;
     if (need <= vk_sync_fence_done()) {
         wb_skips++;
@@ -635,7 +635,7 @@ VkCommandBuffer vk_sync_split_with(const VkCommandBuffer *extra, int nextra) {
                         .pCommandBufferInfos = pro ? cbi : cbi + 1};
     VkSemaphoreSubmitInfo sig[2] = {{.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO, .semaphore = part_sem,
                                      .value = part_val + 1, .stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT}};
-    wb_wait(cur_fence);
+    wb_wait(cur_fence, 0);
     simtrace("s1", cur_fence, 0, 0);   // FZFR_SIMTRACE: past the write-back wait
     vk_queue_lock();
     simtrace("s2", cur_fence, 0, 0);   // holding the queue
@@ -741,7 +741,7 @@ uint64_t vk_sync_submit(const uint64_t *handles, int n) {
                         .commandBufferInfoCount = (pro ? 1u : 0u) + (recorded ? 1u : 0u),
                         .pCommandBufferInfos = pro ? cbi : cbi + 1, .signalSemaphoreInfoCount = 3,
                         .pSignalSemaphoreInfos = sig};
-    wb_wait(fence);
+    wb_wait(fence, 1);
     vk_queue_lock();
     VkSparseOrder so = vk_sparse_order(fence, 1);   // sparse binds made for it, behind every earlier submission
     VkSemaphoreSubmitInfo bw = {.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO, .semaphore = so.wsem, .value = so.wait,

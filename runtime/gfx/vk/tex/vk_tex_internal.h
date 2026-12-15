@@ -26,6 +26,7 @@ typedef struct Tex {
     uint8_t place;                // TEX_PLACE_*: whose blocks alloc is in (vma_image), for the memory priorities
     VmaAllocation bound_to;       // the pool memory it is bound into
     uint32_t wgen;                // page generation of the last upload check
+    uint8_t *upload_tail;         // bytes on the last shared page at upload, kept after a write to just that page
     uint64_t texpre_ticket;       // vk_texpre.c: the queued cache read that filled it (0 none), checked by make_fresh
     uint32_t checked;             // submit_epoch of the last check from a draw binding
     uint32_t seen;                // submit_epoch of the last lookup of any kind (evict_idle: idle since then)
@@ -235,6 +236,8 @@ int image_texels(Tex *e, const Region *g, const NVNcopyRegion *r, uint8_t *mem, 
 // A read of an image region in two steps (vk_tex_wb.c): the copy into the open upload batch, then, once that batch is
 // done (vk_upload_flush(1)), its rows into mem (NULL: only the staging freed). Nothing between needs the texture lock.
 typedef struct { VkBuffer sb; VmaAllocation sa; uint8_t *stg; size_t slice, ib; uint32_t w; int rgb, fmt; } TexRead;
-int image_read_record(Tex *e, const Region *g, const NVNcopyRegion *r, TexRead *rd);   // 0: nothing to read
+// own: a submission's command buffer to copy in instead, behind a full barrier; its fence says when the rows are there.
+int image_read_record(Tex *e, const Region *g, const NVNcopyRegion *r, TexRead *rd, VkCommandBuffer own);   // 0: nothing to read
 void image_read_rows(const Region *g, TexRead *rd, uint8_t *mem);
+void tex_wb_shutdown(void);   // vk_tex_wb.c: the copies nobody took (FZFR_TEX_WB_AHEAD)
 int storage_texels(const tex_t *t, const Region *g, const NVNcopyRegion *r, uint8_t *mem, int write);

@@ -172,6 +172,7 @@ void destroy_tex(Tex *e) {
     if (binds || tail) vk_mem_defer_fence(prev);
     vk_mem_defer_use(0);
     free(e->gpu_base);
+    free(e->upload_tail);
     free(e);
 }
 

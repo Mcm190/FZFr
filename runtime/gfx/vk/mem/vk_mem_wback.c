@@ -151,7 +151,23 @@ static uint64_t *wb_leaf(uint64_t page) {
     return l;
 }
 
-uint64_t vk_mem_wb_need_take(uint64_t fence) {
+// FZFR_WB_ORDER_LATE (default 1; "ab"): GPU writes into a pool with a VRAM mirror reach the shadow in one copy at the
+// end of their submission (vk_mem_mirror_end), in its last part. The parts before it leave the shadow alone, so only the
+// last one waits for the earlier write-back; the GPU goes from one frame to the next meanwhile. All parts waited before:
+// at 4K the GPU stood idle from the end of a frame until its write-back was done, and then got the next one part by
+// part (FAST Fusion, RX 9070 XT: 12.5 ms for 9.6 ms of work). A submission that wrote a shadow itself (no mirror) still
+// waits at each part.
+static int wb_direct;   // this submission recorded a GPU write that does not go through a mirror
+
+void vk_mem_wb_direct(void) {
+    if (!__atomic_load_n(&wb_direct, __ATOMIC_RELAXED)) __atomic_store_n(&wb_direct, 1, __ATOMIC_RELEASE);
+}
+
+uint64_t vk_mem_wb_need_take(uint64_t fence, int last) {
+    static int late = -1;
+    if (late < 0) late = rt_knob("WB_ORDER_LATE", "1");
+    if (!last && RT_KNOB_ON(late) && !__atomic_load_n(&wb_direct, __ATOMIC_ACQUIRE)) return 0;   // kept for a later part
+    if (last) __atomic_store_n(&wb_direct, 0, __ATOMIC_RELAXED);
     uint64_t n = __atomic_exchange_n(&wb_need, 0, __ATOMIC_ACQ_REL);
     return n < fence ? n : 0;
 }

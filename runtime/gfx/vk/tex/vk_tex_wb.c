@@ -37,6 +37,79 @@ typedef struct {
     int ok;
 } WbRead;
 
+// FZFR_TEX_WB_AHEAD (default 1; "ab"): the targets that go back at their fence (wb_at_fence) are copied out at the end of
+// the submission that rendered them, so their texels are there when the fence is. Copied at the fence wait instead (0),
+// the copy queues behind whatever the GPU was given since: FAST Fusion reads 1x1 targets (its exposure) every frame, and
+// with the next frame already queued its main thread slept ~9 ms for 128 bytes, in one frame of three at 4K.
+// All under the texture lock. A copy is used only for the very render it was made of (Tex.gpu_seq).
+enum { AHEAD_MAX = 128, AHEAD_SUBMIT = 32 };   // copies kept, and made by one submission
+static struct { uint64_t seq, fence; uint32_t lv, ly; TexRead rd; } ahead[AHEAD_MAX];
+static int nahead;
+static uint64_t ahead_used, ahead_missed;
+
+static int wb_region(Tex *e, uint32_t lv, uint32_t ly, Region *g, NVNcopyRegion *r) {
+    const nvn_texdesc *d = &e->t.d;
+    int is3d = d->target == NVN_TEXTURE_TARGET_3D;
+    uint32_t nl = lv + e->pub.drop;   // the NVN level of image level lv
+    view_t v = {.set_levels = 1, .set_layers = 1, .base_level = (uint8_t)nl, .min_layer = (uint16_t)ly};
+    *r = (NVNcopyRegion){.width = (int)mip(d->width, nl),
+                         .height = d->target == 0 || d->target == 3 ? 1 : (int)mip(d->height, nl),
+                         .depth = is3d ? (int)mip(d->depth, nl) : 1};
+    return region_of(&e->t, &v, r, 0, 0, g);
+}
+
+static void wb_extent(const Tex *e, uint32_t *levels, uint32_t *layers) {
+    int linear = nvn_tex_is_linear(&e->t.d);
+    *levels = linear ? 1 : e->pub.levels;
+    *layers = linear || e->t.d.target == NVN_TEXTURE_TARGET_3D ? 1 : e->pub.layers;
+}
+
+int vk_texture_wb_ahead(VkCommandBuffer cb, uint64_t fence) {
+    static int mode = -1;
+    if (mode < 0) mode = rt_knob("TEX_WB_AHEAD", "1");
+    int on = RT_KNOB_ON(mode), made = 0;
+    lock();
+    uint64_t done = vk_sync_fence_done();
+    for (int i = 0; i < nahead;) {   // nobody waited for these: the game rendered over them, or the CPU rewrote them
+        if (ahead[i].fence > done || ahead[i].fence + 8 > fence) { i++; continue; }
+        image_read_rows(NULL, &ahead[i].rd, NULL);
+        ahead[i] = ahead[--nahead];
+    }
+    for (int i = 0; on && i < nowned && made < AHEAD_SUBMIT; i++) {
+        Tex *e = owned[i];
+        if (!e->gpu_dirty || e->gpu_fence != fence || !wb_at_fence(&e->t.d, e->t.L.size)) continue;
+        uint32_t levels, layers;
+        wb_extent(e, &levels, &layers);
+        for (uint32_t lv = 0; lv < levels; lv++)
+            for (uint32_t ly = 0; ly < layers && nahead < AHEAD_MAX && made < AHEAD_SUBMIT; ly++) {
+                Region g;
+                NVNcopyRegion r;
+                TexRead rd;
+                if (!wb_region(e, lv, ly, &g, &r) || !image_read_record(e, &g, &r, &rd, cb)) continue;
+                ahead[nahead].seq = e->gpu_seq, ahead[nahead].fence = fence;
+                ahead[nahead].lv = lv, ahead[nahead].ly = ly, ahead[nahead++].rd = rd;
+                made++;
+            }
+    }
+    unlock();
+    return made != 0;
+}
+
+static int ahead_take(const Tex *e, uint32_t lv, uint32_t ly, TexRead *rd) {
+    for (int i = 0; i < nahead; i++) {
+        if (ahead[i].seq != e->gpu_seq || ahead[i].lv != lv || ahead[i].ly != ly) continue;
+        if (ahead[i].fence > vk_sync_fence_done()) return 0;
+        *rd = ahead[i].rd;
+        ahead[i] = ahead[--nahead];
+        return 1;
+    }
+    return 0;
+}
+
+void tex_wb_shutdown(void) {   // the device is idle
+    while (nahead) image_read_rows(NULL, &ahead[--nahead].rd, NULL);
+}
+
 static int still_listed(const Tex *e, uint64_t addr) {
     for (int i = owned_lower(addr); i < nowned && owned[i]->pub.addr == addr; i++)
         if (owned[i] == e) return 1;
@@ -46,25 +119,21 @@ static int still_listed(const Tex *e, uint64_t addr) {
 // hit: oldest render first. Called holding the texture lock once (lock()), which it leaves and takes again.
 static void write_back_hits(Tex **hit, int k) {
     WbRead *rs = NULL;
-    int n = 0, cap = 0;
+    int n = 0, cap = 0, copies = 0;
     for (int i = 0; i < k; i++) {
         Tex *e = hit[i];
         int n0 = n;
-        const nvn_texdesc *d = &e->t.d;
-        int linear = nvn_tex_is_linear(d), is3d = d->target == NVN_TEXTURE_TARGET_3D;
-        uint32_t levels = linear ? 1 : e->pub.levels, layers = linear || is3d ? 1 : e->pub.layers;
+        uint32_t levels, layers;
+        wb_extent(e, &levels, &layers);
         for (uint32_t lv = 0; lv < levels; lv++)
             for (uint32_t ly = 0; ly < layers; ly++) {
-                uint32_t nl = lv + e->pub.drop;   // the NVN level of image level lv
-                view_t v = {.set_levels = 1, .set_layers = 1, .base_level = (uint8_t)nl, .min_layer = (uint16_t)ly};
                 if (n == cap && !(rs = realloc(rs, sizeof *rs * (size_t)(cap = cap ? 2 * cap : 16))))
                     rt_fatal("vk: out of memory for a texture write-back");
                 WbRead *w = &rs[n];
                 *w = (WbRead){.e = e, .addr = e->pub.addr, .seq = e->gpu_seq};
-                w->r = (NVNcopyRegion){.width = (int)mip(d->width, nl),
-                                       .height = d->target == 0 || d->target == 3 ? 1 : (int)mip(d->height, nl),
-                                       .depth = is3d ? (int)mip(d->depth, nl) : 1};
-                if (region_of(&e->t, &v, &w->r, 0, 0, &w->g) && image_read_record(e, &w->g, &w->r, &w->rd)) n++;
+                if (!wb_region(e, lv, ly, &w->g, &w->r)) continue;
+                if (ahead_take(e, lv, ly, &w->rd)) n++, ahead_used++;
+                else if (image_read_record(e, &w->g, &w->r, &w->rd, VK_NULL_HANDLE)) n++, copies++, ahead_missed++;
             }
         if (n == n0) e->gpu_dirty = 0;   // nothing of it can be read back (ASTC, packed depth-stencil)
     }
@@ -72,9 +141,16 @@ static void write_back_hits(Tex **hit, int k) {
         free(rs);
         return;
     }
-    unlock();
-    vk_upload_flush(1);
-    lock();
+    if ((rt_trace & RT_TRACE_PERF) && ahead_used + ahead_missed >= 2000) {
+        rt_log("vk: texture write-backs: %llu regions copied out by their own submission, %llu waited for a copy "
+               "(FZFR_TEX_WB_AHEAD)", (unsigned long long)ahead_used, (unsigned long long)ahead_missed);
+        ahead_used = ahead_missed = 0;
+    }
+    if (copies) {
+        unlock();
+        vk_upload_flush(1);
+        lock();
+    }
     for (int i = 0; i < n; i++) {   // all checked first: the writes below are CPU writes to the storage
         WbRead *w = &rs[i];
         if (!still_listed(w->e, w->addr)) continue;   // destroyed meanwhile

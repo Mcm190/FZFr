@@ -533,15 +533,19 @@ static void flush_note(PoolRec *r, uint64_t a, uint64_t b) {
 
 void vk_mem_gpu_wrote(const VkMemSpan *sp, uint64_t size) {
     PoolRec *r = sp->pool;
-    if (!vk_mirror_on || !r || !size || __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE) == MS_REFUSED) return;
+    if (!size) return;
+    if (!vk_mirror_on || !r || __atomic_load_n(&r->mstate, __ATOMIC_ACQUIRE) == MS_REFUSED) {
+        vk_mem_wb_direct();
+        return;
+    }
     int late = 0;
     plat_mutex_lock(&use_lock);
     if (r->mstate == MS_ON && sp->buffer == r->mbuf) {
         range_add(&wbl, &nwbl, &cwbl, r, sp->offset, size);
         if (merged(r)) mmerge_note(r, sp->offset, size);
-    } else if (sp->buffer == r->buf) {
-        r->dsub = msub;
-        late = r->mstate == MS_ON;
+    } else {
+        vk_mem_wb_direct();
+        if (sp->buffer == r->buf) r->dsub = msub, late = r->mstate == MS_ON;
     }
     plat_mutex_unlock(&use_lock);
     // Another chunk made the mirror after this one picked the imported buffer: the next sync copies the range.

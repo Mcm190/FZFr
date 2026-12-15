@@ -249,6 +249,8 @@ static void up_deswizzle(void *ctx, uint32_t i) {
 
 static void upload_(Tex *e);
 static void upload(Tex *e) {
+    free(e->upload_tail);
+    e->upload_tail = NULL;
     uint64_t t0 = tt_begin();
     upload_(e);
     tt_end(TT_UPLOAD, t0);
@@ -705,6 +707,21 @@ void upload_again(Tex *e) {
     if (e->pub.mirrored && !e->pub.gpu_owned) upload(e);
 }
 
+// A neighbour writes the last 512 bytes of a page shared with a 2048x2048 texture during races. Re-uploading
+// all 12 levels cost ~5.3 MiB a frame. Keep only the texture's part of that page, lazily on the first such
+// re-upload. Take the copy before reading the storage for upload so a later write still differs at the next check.
+static void upload_shared_tail(Tex *e, uint64_t page, size_t n) {
+    uint8_t bytes[4096];
+    mem_copy_out(bytes, page, n);
+    uint8_t *saved = e->upload_tail;
+    if (saved && !memcmp(saved, bytes, n)) return;
+    e->upload_tail = NULL;
+    upload(e);
+    if (!saved) saved = malloc(n);
+    if (saved) memcpy(saved, bytes, n);
+    e->upload_tail = saved;
+}
+
 // make_fresh for draw bindings: the page check answers from this submission's write-watch snapshot (vk_memory.c
 // vk_mem_changed_snap) instead of a system call per texture. A write the snapshot of the texture's region missed (made
 // after it, during this replay) keeps its write-watch bit and is caught by the next submission's snapshot.
@@ -713,7 +730,8 @@ void make_fresh_snap(Tex *e) {
     uint64_t sd0 = vk_exec_sd_on > 0 ? kern_now_ns() : 0;   // FZFR_SUBMIT_DATA
     uint32_t now;
     n_checks++;
-    int ch = vk_mem_changed_snap(e->pub.addr, e->t.L.size, e->uploaded ? e->wgen : 0, submit_epoch, &now);
+    uint64_t first;
+    int ch = vk_mem_changed_snap(e->pub.addr, e->t.L.size, e->uploaded ? e->wgen : 0, submit_epoch, &now, &first);
     e->wgen = now;
     if (!e->uploaded) {
         tex_pf_init_first(e);   // made ahead without its first barrier (FZFR_TEX_PREFETCH=create): before the copies
@@ -722,8 +740,18 @@ void make_fresh_snap(Tex *e) {
         return;
     }
     e->last_ch = ch;
-    if (e->texpre_ticket && vk_texpre_failed(e->texpre_ticket)) e->texpre_ticket = 0, ch = 1;   // its cache read failed
-    if (!(ch < 0 && e->t.mem && same_storage(e)) && ch) upload(e);   // not tracked: the hash decides
+    if (e->texpre_ticket && vk_texpre_failed(e->texpre_ticket)) {
+        upload(e);   // a failed cache read must always be retried
+    } else if (ch == 1) {
+        uint64_t end = e->pub.addr + e->t.L.size;
+        // The snapshot scans in address order. Only a hit on the very last page rules out all earlier writes.
+        if (first >= e->pub.addr && first < end && end - first < 4096) {
+            static int mode = -1;
+            if (mode < 0) mode = rt_knob("TEX_TAIL", "1");
+            if (RT_KNOB_ON(mode)) upload_shared_tail(e, first, end - first);
+            else upload(e);
+        } else upload(e);
+    } else if (ch < 0 && !(e->t.mem && same_storage(e))) upload(e);
     if (sd0) __atomic_fetch_add(&vk_exec_sd_fresh_ns, kern_now_ns() - sd0, __ATOMIC_RELAXED);
 }
 

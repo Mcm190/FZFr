@@ -265,6 +265,8 @@ void vk_texture_host_rewrote(uint64_t addr) {
     for (Tex *p = entries_at(addr); p; p = p->next_at) {
         if (p->released || !p->pub.mirrored || !p->pub.gpu_owned) continue;
         p->pub.gpu_owned = 0;
+        free(p->upload_tail);
+        p->upload_tail = NULL;
         p->gpu_dirty = 0;
         if (plat_inc32(&logged) <= 16)
             rt_log("vk: texture at %#llx (%ux%u fmt %#x flags %#x) takes its storage again over its GPU render",

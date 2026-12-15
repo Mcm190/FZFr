@@ -161,6 +161,13 @@ static PlatMutex pending_lock = PLAT_MUTEX_INIT;   // also the report groups
 // report into guest memory. Slots come from one ring; the completion thread reads and host-resets them
 // (hostQueryReset, Vulkan 1.2), so the replay records no reset commands. A full ring (no slot read back yet) leaves the
 // draw uncounted and the segment's count at least 1, as does a query still unavailable after its fence. Without hostQueryReset the counts stay 0.
+//
+// FAST Fusion resets the counter once a frame, draws ~2,900 times, reports to A, draws one proxy (main+0x26364) and
+// reports to A + 16; the only thing it does with the two is take the difference (main+0x11e890). Counting as above put
+// a precise query around every pass of the frame for that one draw and kept every submission out of FZFR_REPLAY_PAR.
+// So a report opens a pair, the report to the next counter record closes it, and only the draws between are counted:
+// a report's own value leaves out what was drawn before the pair, the difference is exact. A game that reports again
+// without closing the pair goes back to counting every draw. FZFR_OQ_PAIR (default 1; "ab"): 0 counts as above.
 #define OQ_N 4096
 #define LOG_ONCE(...) do { static volatile char once_; if (!__atomic_exchange_n(&once_, 1, __ATOMIC_RELAXED)) rt_log(__VA_ARGS__); } while (0)
 static VkQueryPool oq_pool;
@@ -168,13 +175,22 @@ static int oq_state;                     // 0 not set up, 1 counting available, 
 static VkQueryControlFlags oq_flags;
 static volatile uint8_t oq_busy[OQ_N];   // from begin until the completion thread read and reset the slot
 static uint32_t oq_next;                 // replay: next ring slot
-static int oq_counting;                  // replay: draws are counted (a reset since the last report, or oq_keep)
-static int oq_reported;                  // replay: a samples-passed report since the last reset
-static int oq_keep;                      // replay: the game reported twice without a reset: count every draw
-static int oq_open = -1;                 // replay: the slot whose query is active in the open pass
-static uint32_t *oq_seg;                 // replay: slots closed since the last report or reset
-static uint32_t oq_nseg, oq_capseg;
-static int oq_lost;                      // replay: the segment missed a draw (ring full)
+typedef struct {
+    int counting;                        // draws are counted (an open pair, or keep; without pairs, a reset since the last report)
+    int reported;                        // a samples-passed report since the last reset
+    int keep;                            // the game reported twice without a reset or a pair: count every draw
+    int open;                            // the slot whose query is active in the open pass, plus 1; 0 none
+    int lost;                            // the segment missed a draw (ring full)
+    uint64_t first;                      // the address of the open pair's first report, 0 none
+    uint32_t *seg, nseg, capseg;         // slots closed since the last report or reset
+    VkOqSlots *slots;                    // FZFR_REPLAY_PAR: the slots this chunk used, for its second recording
+    uint32_t nslot;                      // of them, taken by this recording
+} Oq;
+static Oq oq_main;                       // the serial replay's
+static _Thread_local Oq oq_chunk;        // a chunk's: it starts and ends with no pair open (vk_exec_oq_scan)
+static _Thread_local int oq_in_chunk;
+#define OQ (oq_in_chunk ? &oq_chunk : &oq_main)
+static _Thread_local int again;          // vk_exec_xfer_again
 static uint64_t oq_count;                // completion thread: samples since the last reset
 
 typedef struct { uint64_t addr; int reset, lost; uint32_t n; uint32_t q[]; } OqSegment;
@@ -205,42 +221,77 @@ static int oq_ready(void) {
 }
 
 static void oq_close(VkExec *ex) {
-    if (oq_open < 0) return;
-    vkCmdEndQuery(ex->cb, oq_pool, (uint32_t)oq_open);
+    Oq *o = OQ;
+    if (!o->open) return;
+    vkCmdEndQuery(ex->cb, oq_pool, (uint32_t)o->open - 1);
     ex->recorded++;
-    if (oq_nseg == oq_capseg) {
-        oq_capseg = oq_capseg ? oq_capseg * 2 : 64;
-        oq_seg = realloc(oq_seg, sizeof *oq_seg * oq_capseg);
-        if (!oq_seg) rt_fatal("vk: out of memory");
+    if (o->nseg == o->capseg) {
+        o->capseg = o->capseg ? o->capseg * 2 : 64;
+        o->seg = realloc(o->seg, sizeof *o->seg * o->capseg);
+        if (!o->seg) rt_fatal("vk: out of memory");
     }
-    oq_seg[oq_nseg++] = (uint32_t)oq_open;
-    oq_open = -1;
+    o->seg[o->nseg++] = (uint32_t)o->open - 1;
+    o->open = 0;
 }
 
 void vk_exec_oq_draw(VkExec *ex) {
-    if (!oq_counting || oq_open >= 0) return;
-    uint32_t q = oq_next % OQ_N;
-    if (__atomic_load_n(&oq_busy[q], __ATOMIC_ACQUIRE)) {
-        warn_once(W_QUERY, "occlusion query ring full: draws left uncounted");
-        oq_lost = 1;
-        return;
+    Oq *o = OQ;
+    if (!o->counting || o->open) return;
+    uint32_t q;
+    if (again) {   // the first recording is not submitted: its slots are still reset, and its segment reads them
+        if (!o->slots || o->nslot >= o->slots->n) return;
+        q = o->slots->q[o->nslot++];
+    } else {
+        q = __atomic_fetch_add(&oq_next, 1, __ATOMIC_RELAXED) % OQ_N;
+        if (__atomic_load_n(&oq_busy[q], __ATOMIC_ACQUIRE)) {
+            warn_once(W_QUERY, "occlusion query ring full: draws left uncounted");
+            o->lost = 1;
+            return;
+        }
+        oq_busy[q] = 1;
+        if (o->slots && o->slots->n < VK_OQ_SLOTS) o->slots->q[o->slots->n++] = q;
     }
-    oq_busy[q] = 1;
-    oq_next++;
     vkCmdBeginQuery(ex->cb, oq_pool, q, oq_flags);
     ex->recorded++;
-    oq_open = (int)q;
+    o->open = (int)q + 1;
 }
 
 void vk_exec_oq_pass_end(VkExec *ex) { oq_close(ex); }
 
-int vk_exec_oq_busy(void) { return oq_counting || oq_open >= 0 || oq_nseg; }
-int vk_exec_oq_state(void) { return (oq_counting != 0) | (oq_open >= 0) << 1; }
+int vk_exec_oq_busy(void) { return oq_main.counting || oq_main.open || oq_main.nseg; }
+int vk_exec_oq_state(void) { return (OQ->counting != 0) | (OQ->open != 0) << 1; }
+
+static int oq_pair;   // this submission's mode: the planner's scan, its walk and the chunks have to agree on it
+
+void vk_exec_oq_submit(void) {
+    static int mode = -1;
+    if (mode < 0) mode = rt_knob("OQ_PAIR", "1");
+    oq_pair = RT_KNOB_ON(mode);
+}
+
+int vk_exec_oq_pairs(void) { return oq_pair && oq_ready() && !vk_exec_oq_busy(); }
+
+int vk_exec_oq_scan(uint64_t *first, uint64_t addr) {
+    if (!vk_exec_oq_pairs() || nvn_gpu_only(addr)) return 0;
+    if (!*first) *first = addr;
+    else if (addr == *first + sizeof(NVNcounterData)) *first = 0;
+    else return 0;
+    return 1;
+}
+
+void vk_exec_oq_chunk(VkOqSlots *slots, int second) {
+    oq_in_chunk = slots != NULL;
+    if (!slots) return;
+    uint32_t *seg = oq_chunk.seg, cap = oq_chunk.capseg;
+    oq_chunk = (Oq){.seg = seg, .capseg = cap, .slots = slots};
+    if (!second) slots->n = 0;
+}
 
 void vk_exec_xfer_shutdown(void) {
     if (oq_state > 0) vkDestroyQueryPool(vk_ctx()->device, oq_pool, NULL);
-    oq_pool = VK_NULL_HANDLE, oq_state = 0, oq_next = 0, oq_counting = oq_reported = oq_keep = 0, oq_open = -1;
-    oq_nseg = 0, oq_lost = 0, oq_count = 0;
+    free(oq_main.seg);
+    oq_main = (Oq){0};
+    oq_pool = VK_NULL_HANDLE, oq_state = 0, oq_next = 0, oq_count = 0;
     memset((void *)oq_busy, 0, sizeof oq_busy);
 }
 
@@ -279,35 +330,45 @@ static void oq_cb(void *arg) {
 // Hands the segment to the completion thread with a report (addr; 0: no CPU-visible memory) or a reset.
 static void oq_segment(VkExec *ex, uint64_t addr, int reset) {
     oq_close(ex);
-    OqSegment *s = malloc(sizeof *s + sizeof *s->q * oq_nseg);
-    if (!s) rt_fatal("vk: out of memory");
-    s->addr = addr, s->reset = reset, s->lost = oq_lost, s->n = oq_nseg;
-    memcpy(s->q, oq_seg, sizeof *s->q * oq_nseg);
-    oq_nseg = 0, oq_lost = 0;
-    vk_completion_add(ex->fence, oq_cb, s);
+    Oq *o = OQ;
+    if (!again) {
+        OqSegment *s = malloc(sizeof *s + sizeof *s->q * o->nseg);
+        if (!s) rt_fatal("vk: out of memory");
+        s->addr = addr, s->reset = reset, s->lost = o->lost, s->n = o->nseg;
+        if (o->nseg) memcpy(s->q, o->seg, sizeof *s->q * o->nseg);
+        vk_completion_add(ex->fence, oq_cb, s);
+    }
+    o->nseg = 0, o->lost = 0;
 }
 
 static void reset_counter(VkExec *ex, const p_reset_counter *p) {
     if (p->type != NVN_COUNTER_TYPE_SAMPLES_PASSED || !oq_ready()) return;
     oq_segment(ex, 0, 1);
-    oq_counting = 1, oq_reported = 0;
+    Oq *o = OQ;
+    o->counting = !oq_pair || o->keep, o->reported = 0, o->first = 0;
 }
 
-// A samples-passed report: the segment goes with it (addr 0: no CPU-visible memory) and counting stops until the next
-// reset, unless reports came without resets before.
+// A samples-passed report: the segment goes with it (addr 0: no CPU-visible memory). It opens or closes a pair; another
+// report without a reset or a closed pair before it counts every draw from then on. Without pairs, counting stops.
 static void oq_report(VkExec *ex, uint64_t addr) {
     oq_segment(ex, addr, 0);
-    if (oq_reported && !oq_keep) {
-        oq_keep = 1;
+    Oq *o = OQ;
+    int pair = oq_pair;
+    if (pair && o->first && addr == o->first + sizeof(NVNcounterData)) {
+        o->first = 0, o->counting = o->keep = o->reported = 0;
+        return;
+    }
+    if (o->reported && !o->keep) {
+        o->keep = 1;
         rt_log("vk: samples passed reported twice without a reset: counting every draw from now on");
     }
-    oq_reported = 1;
-    if (!oq_keep) oq_counting = 0;
+    o->reported = 1, o->first = pair ? addr : 0;
+    o->counting = o->keep || o->first;
 }
 
 // FZFR_REPLAY_PAR: a chunk recorded a second time (vk_exec_xfer_again) leaves its events and counter reports to the
-// first recording's callbacks, already queued: signalled twice, an ADD event would count twice.
-static _Thread_local int again;
+// first recording's callbacks, already queued: signalled twice, an ADD event would count twice. A samples-passed report
+// still opens or closes its pair, so the draw between fills the query the first recording's callback reads.
 void vk_exec_xfer_again(int on) { again = on; }
 
 static void signal_event(VkExec *ex, const p_signal_event *p) {
@@ -319,8 +380,11 @@ static void signal_event(VkExec *ex, const p_signal_event *p) {
 }
 
 static void report_counter(VkExec *ex, const p_report_counter *p) {
-    if (again) return;
     int samples = p->type == NVN_COUNTER_TYPE_SAMPLES_PASSED && oq_ready();
+    if (again) {
+        if (samples) oq_report(ex, p->addr);
+        return;
+    }
     if (nvn_gpu_only(p->addr)) {   // CPU-invisible pool: no host memory behind it
         if (samples) oq_report(ex, 0);
         return;

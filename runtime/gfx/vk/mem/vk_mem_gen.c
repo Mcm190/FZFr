@@ -318,7 +318,8 @@ uint64_t snap_regions(uint64_t r0, uint64_t r1, uint32_t epoch) {
     return calls;
 }
 
-int vk_mem_changed_snap(uint64_t addr, uint64_t size, uint32_t since, uint32_t epoch, uint32_t *now) {
+int vk_mem_changed_snap(uint64_t addr, uint64_t size, uint32_t since, uint32_t epoch, uint32_t *now, uint64_t *first) {
+    *first = UINT64_MAX;
     if (!size) { *now = since; return 0; }
     uint64_t lo = addr & ~0xfffull, hi = (addr + size + 0xfff) & ~0xfffull;
     uint64_t r0 = lo >> SNAP_SHIFT, r1 = (hi - 1) >> SNAP_SHIFT;
@@ -347,7 +348,7 @@ int vk_mem_changed_snap(uint64_t addr, uint64_t size, uint32_t since, uint32_t e
         uint64_t a = r << REG_SHIFT > lo ? r << REG_SHIFT : lo, b = (r + 1) << REG_SHIFT < hi ? (r + 1) << REG_SHIFT : hi;
         for (; a < b && !changed; a += 1ull << GEN_PAGE_SHIFT) {
             uint32_t *s = gen_slot(a, 0);
-            if (s && *s > since) changed = 1;
+            if (s && *s > since) changed = 1, *first = a;
         }
     }
     *now = gen_now;   // every observation so far is in the table

@@ -16,8 +16,10 @@
 //   each reported at the fence by one thread only, vk_exec_written.c).
 // - Conditional rendering is a CPU-side decision at record time (vk_exec_xfer.c): the walk decides each condition in op
 //   order, with the submission's own earlier reports as pending, and the chunks use its decisions (a race frame has one).
-// - Kept serial: samples-passed counters (queries and their completion order; none in a race, walk1), and every
-//   diagnosis that times ops or passes or dumps a frame.
+// - Samples-passed reports go in chunks when they come in pairs (FZFR_OQ_PAIR, vk_exec_xfer.c): no cut inside a pair, so
+//   one thread records its queries, and the completions keep their order as every other one. FAST Fusion has one a race
+//   frame; before, it kept every submission serial. Any other use of the counter stays serial.
+// - Kept serial: every diagnosis that times ops or passes or dumps a frame.
 // - The uniform snapshot drops (vk_usnap_drop, ~0.5 per submission, walk1) are made where a chunk records them: a later
 //   chunk recorded first would bind the copy instead of the GPU's bytes (img-rev: whole frames black). Drops carry
 //   their replay position (vk_usnap.c), and the join records again, in order, each chunk that bound a copy at a
@@ -80,6 +82,7 @@ typedef struct {
     VkCompletionList done; // its completion callbacks, added in chunk order once every chunk is recorded
     VkExecFrame counters;  // its FZFR_TRACE=gfx frame counters, summed into vk_exec_frame_all at the join
     VkUsnapLog ulog;       // the uniform snapshot regions it bound from the copy and those it dropped
+    VkOqSlots oq;          // the occlusion queries its first recording took (vk_exec_xfer.c)
 } Chunk;
 
 typedef struct { VkCommandBuffer cb; uint64_t fence; } CbSlot;
@@ -119,6 +122,7 @@ static struct {
     uint32_t wdlayers;        // its layers
     VkImage dc_img;           // a layered depth image whose clears have begun and not reached every layer: no cut
     uint32_t dc_left;
+    uint64_t oq_first;        // the samples-passed pair open at the walk's op (vk_exec_oq_scan): no cut inside it
     // the job
     const uint64_t *handles;
     int n;
@@ -340,6 +344,7 @@ static void publish(int upto) {
 // while threads read them); it notes the texture slots for the check ahead, too. 0: the submission stays serial.
 static int prescan(const Pos *from, const uint64_t *handles, int n, int *nupd, int *ncond, int *nqueue) {
     Pos p = *from;
+    uint64_t oq = 0;
     *nupd = *ncond = *nqueue = 0;
     P.pre_draws = 0;
     while (settle(&p, handles, n)) {
@@ -349,7 +354,10 @@ static int prescan(const Pos *from, const uint64_t *handles, int n, int *nupd, i
         switch (h->op) {
         case OP_UPDATE_UB: ++*nupd; break;
         case OP_RENDER_COND: ++*ncond; break;
-        case OP_QUEUE: ++*nqueue; break;
+        case OP_QUEUE:
+            if (oq) return P.n_serial[WHY_QUEUE]++, 0;   // the next chunk starts there, inside a pair
+            ++*nqueue;
+            break;
         case OP_BIND_TEX:
             if (P.precheck) {
                 const p_bind_handles *b = nvn_op_payload(h);
@@ -357,16 +365,19 @@ static int prescan(const Pos *from, const uint64_t *handles, int n, int *nupd, i
             }
             break;
         case OP_REPORT_COUNTER:
-            if (((const p_report_counter *)nvn_op_payload(h))->type == NVN_COUNTER_TYPE_SAMPLES_PASSED)
+            if (((const p_report_counter *)nvn_op_payload(h))->type == NVN_COUNTER_TYPE_SAMPLES_PASSED &&
+                !vk_exec_oq_scan(&oq, ((const p_report_counter *)nvn_op_payload(h))->addr))
                 return P.n_serial[WHY_REPORT]++, 0;
             break;
         case OP_RESET_COUNTER:
-            if (((const p_reset_counter *)nvn_op_payload(h))->type == NVN_COUNTER_TYPE_SAMPLES_PASSED)
+            if (((const p_reset_counter *)nvn_op_payload(h))->type == NVN_COUNTER_TYPE_SAMPLES_PASSED &&
+                (oq || !vk_exec_oq_pairs()))
                 return P.n_serial[WHY_RESET]++, 0;
             break;
         default: break;
         }
     }
+    if (oq) return P.n_serial[WHY_REPORT]++, 0;   // left open for the next submission
     if (*nqueue > MAX_CHUNKS - 2) return P.n_serial[WHY_QUEUE]++, 0;
     return 1;
 }
@@ -413,7 +424,8 @@ static void serial_rest(void) {
 static int head_stop(const op_hdr *h, const void *a) {
     if (h->op == OP_RENDER_COND) return 1;
     if (h->op == OP_REPORT_COUNTER) return ((const p_report_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED;
-    if (h->op == OP_RESET_COUNTER) return ((const p_reset_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED;
+    if (h->op == OP_RESET_COUNTER)   // (the one that begins FAST Fusion's frame would end the head before its first draw)
+        return ((const p_reset_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED && !vk_exec_oq_pairs();
     return 0;
 }
 
@@ -566,6 +578,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
     P.plan_ops = 0;
     if (!P.ew_now) vk_exec_early_begin(ex0->fence);   // FZFR_EARLY_PART: what the submission writes, by position
     P.ndimg = P.dimg_over = 0, P.wdimg = P.dc_img = VK_NULL_HANDLE, P.wdlayers = P.dc_left = 0;
+    P.oq_first = 0;
     P.wq.n = 0, P.wq.cur = 0;   // as the serial replay's, per submission (vk_exec_record)
     if (!P.pipe_now) P.ntid = P.pre_from = 0;   // (with it, prescan noted and checked them all)
     if (P.precheck && !P.pipe_now)
@@ -595,7 +608,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
                 const p_set_rt *r = a;
                 const VkTexImage *di = r->depth ? vk_texture_get(r->depth) : NULL;
                 VkImage dimg = di ? di->image : VK_NULL_HANDLE;
-                int fits = P.nch + P.qleft < MAX_CHUNKS && (P.depth_off || ((!dimg || dimg != P.wdimg) && !P.dc_img));
+                int fits = P.nch + P.qleft < MAX_CHUNKS && !P.oq_first && (P.depth_off || ((!dimg || dimg != P.wdimg) && !P.dc_img));
                 if (P.head_now) {
                     if (fits && draws >= P.head_draws) {
                         if (!head_end(&at, w, draws)) return 0;
@@ -625,7 +638,8 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
             if (!vk_exec_state_op(w, h->op, a) && !vk_exec_bind_state(w, h->op, a)) vk_exec_xfer_state(w, h->op, a);
             break;
         case OP_REPORT_COUNTER:
-            if (((const p_report_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED) return bail(WHY_REPORT);
+            if (((const p_report_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED &&
+                !vk_exec_oq_scan(&P.oq_first, ((const p_report_counter *)a)->addr)) return bail(WHY_REPORT);
             vk_exec_cond_plan(&P.cplan, h->op, a);
             break;
         case OP_QUEUE:
@@ -633,6 +647,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
             // their states swap there (vk_exec.c queue_switch). The walk swaps its own and the next chunk starts after
             // the op, which the chunk ending at it skips: that chunk's end is the switch's pass end and full barrier.
             // Serial before (16/11/2026, #449: no 2-player submission went in chunks).
+            if (P.oq_first) return bail(WHY_QUEUE);
             if (P.qleft) P.qleft--;
             if (vk_exec_queue_swap(&P.wq, w, ((const p_queue *)a)->id) && !P.head_now) {
                 Chunk *c = &P.ch[P.nch - 1];
@@ -652,7 +667,8 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
             vk_exec_bind_state(w, h->op, a);
             break;
         case OP_RESET_COUNTER:
-            if (((const p_reset_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED) return bail(WHY_RESET);
+            if (((const p_reset_counter *)a)->type == NVN_COUNTER_TYPE_SAMPLES_PASSED &&
+                (P.oq_first || !vk_exec_oq_pairs())) return bail(WHY_RESET);
             break;
         case OP_RENDER_COND: {
             if (P.ncond == P.ccond) {
@@ -688,7 +704,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
                 }
                 if (due && P.dc_img && P.inpass) P.n_dchold++;
                 if (P.head_now ? 0 : P.cut_op ? 0 : P.cut ? draws == P.cut
-                             : due && P.inpass && P.nch + P.qleft < MAX_CHUNKS && !P.dc_img) {
+                             : due && P.inpass && P.nch + P.qleft < MAX_CHUNKS && !P.dc_img && !P.oq_first) {
                     P.plan_ops++, in_chunk = 0, chunk_add(&p, w), P.plan_ops--, P.n_inpass += !P.cut;
                     P.n_costcut += (uint64_t)by_cost;
                 }
@@ -700,6 +716,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
         P.plan_ops++;
     }
     P.plan_draws = draws;
+    if (P.oq_first) return bail(WHY_REPORT);   // left open for the next submission
     return P.head_now ? 2 : 1;
 }
 
@@ -788,6 +805,7 @@ static void chunk_record(int k, int t, int again) {
     c->ulog.nhit = c->ulog.nhpos = 0;
     vk_usnap_log(&c->ulog);
     vk_exec_xfer_again(again);
+    vk_exec_oq_chunk(&c->oq, again);
     vk_exec_chunk_begin(ex, P.dimg, c->dimg0);
     vk_exec_op_pos_set(c->op0);
     vk_exec_draw_upd_seed(ex, P.upd, c->upd0);
@@ -838,6 +856,7 @@ static void chunk_record(int k, int t, int again) {
     vk_exec_frame_cur = &vk_exec_frame_all;
     vk_usnap_log(NULL);
     vk_exec_xfer_again(0);
+    vk_exec_oq_chunk(NULL, 0);
     vk_mem_recording(t == 0 ? P.fence : 0);   // the replay thread goes on recording the submission
     c->drops = vk_usnap_thread_drops() - d0;
     uint64_t w = kern_now_ns() - w0, m = __atomic_load_n(&P.max_work_ns, __ATOMIC_RELAXED);

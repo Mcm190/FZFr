@@ -651,6 +651,37 @@ static int read_back(const tex_t *t, unsigned lv, uint8_t *const *lin, int gpu, 
     return 0;
 }
 
+// The last mip shares a page with other data. Bind through a slot so each submit checks the page snapshot.
+static int test_shared_tail(pool_t *pool) {
+    tex_t t = make_tex(pool, 0x6b000, 0x25, 128, 128, 4, 6);
+    uint8_t *lin[4] = {0};
+    if (fill_storage(&t, lin)) return 1;
+    uint64_t last = nvn_tex_level_offset(&t.d, 3);
+    GCHECK(last == 0x15000 && t.L.size - last < 4096, "shared-page texture layout");
+    vk_texture_register(6, &t, NULL);
+    vk_texture_new_submit();
+    GCHECK(vk_texture_by_id(6, NULL, NULL), "initial shared-page binding");
+    int mode = rt_knob("TEX_TAIL", "1");
+    uint64_t before, after;
+    for (int i = 0; i < 4; i++) {
+        // First neighbour write establishes the comparison bytes. The second must leave the image alone.
+        t.mem[t.L.size] ^= 1;
+        if (i == 2) t.mem[last] ^= 1, lin[3][0] ^= 1;
+        if (i == 3) t.mem[0] ^= 1, lin[0][0] ^= 1;
+        vk_texture_stats(NULL, NULL, &before);
+        vk_texture_new_submit();
+        GCHECK(vk_texture_by_id(6, NULL, NULL), "shared-page binding %d", i);
+        vk_texture_stats(NULL, NULL, &after);
+        GCHECK(after == before + (i != 1 || !RT_KNOB_ON(mode)), "shared-page binding %d: %llu re-uploads", i,
+               (unsigned long long)(after - before));
+        if (i >= 2 && read_back(&t, i == 2 ? 3 : 0, lin, 1, "shared-page write")) return 1;
+    }
+    vk_texture_release(&t);
+    for (int i = 0; i < 4; i++) free(lin[i]);
+    printf("probe-vkmem: shared page: neighbour writes checked, changes to the first and last mips read back correctly\n");
+    return 0;
+}
+
 static int test_textures(pool_t *tpool, pool_t *phys) {
     uint8_t *lin[4] = {0};
     // block-linear RGBA8 with 3 levels in a CPU-visible pool: uploaded through the GPU, read back from the image
@@ -1112,10 +1143,12 @@ static int test_gpu(void) {
     if (test_import(&pool) || test_readfile(pool.mem + 0x38000) || test_virtual(&phys, &virt)) return 1;
     if (vk_mem_shadow_on() && test_merge(&pool)) return 1;
     GCHECK(vk_pool_init(&tpool), "vk_pool_init of the texture pool");
-    if (test_textures(&tpool, &phys)) return 1;
+    if (test_textures(&tpool, &phys) || test_shared_tail(&tpool)) return 1;
     if (test_big_upload(h)) return 1;
     if (test_phys_full(h)) return 1;
-    if (test_freeze_import(h)) return 1;
+    // The GPU never accesses the guest pages in shadow mode. test_merge above covers that backing.
+    if (vk_mem_shadow_on()) printf("probe-vkmem: frozen import skipped (shadow storage active)\n");
+    else if (test_freeze_import(h)) return 1;
     if (test_prio_blocks(h)) return 1;
     const char *cap = cfg_get("FZFR_SHADOW_SUBMIT");   // a measurement, off by default
     if (vk_mem_shadow_on() && cap && !strcmp(cap, "1") && test_capture(&pool)) return 1;

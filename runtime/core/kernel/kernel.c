@@ -295,7 +295,18 @@ void thr_link(RtThread *t) {   // holding G
     g_created++;
 }
 
+static uint64_t exited_host_calls;
+
+uint64_t kern_host_calls(void) {
+    lock();
+    uint64_t n = exited_host_calls;
+    for (RtThread *t = g_all; t; t = t->all) n += __atomic_load_n(&t->host_calls, __ATOMIC_RELAXED);
+    unlock();
+    return n;
+}
+
 void thr_free(RtThread *t) {   // holding G; t has exited and its handle is closed
+    exited_host_calls += t->host_calls;
     g_svcs_exited += t->svcs;
     for (RtThread **p = &g_all; *p; p = &(*p)->all)
         if (*p == t) {

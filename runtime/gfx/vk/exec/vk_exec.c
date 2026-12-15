@@ -891,6 +891,7 @@ int vk_exec_record(VkCommandBuffer cb, const uint64_t *handles, int n, uint64_t 
     if (n) spec_all++;
     if (spec) spec_skipped++, vk_exec_frame.draws_seen += spec_draws[n];
     int diag = (op_timing > 0 && !par_draw_times()) || pt_on > 0;   // (kept serial)
+    vk_exec_oq_submit();
     int par = n && !spec ? vk_exec_par(ex, handles, n, diag) : spec ? 2 : 0;   // 2: FZFR_SPEC_CEIL, not walked
     if (par == 1) part_start = ex->recorded;   // chunks submitted
     else if (!par)
@@ -899,6 +900,7 @@ int vk_exec_record(VkCommandBuffer cb, const uint64_t *handles, int n, uint64_t 
     vk_exec_pass_end(ex);
     x_cur = x_here_ex = NULL;
     if (ex->recorded) vk_exec_barrier(ex);   // later submissions see this one's writes
+    if (n && vk_texture_small_dirty() && vk_texture_wb_ahead(ex->cb, fence)) ex->recorded++, vk_exec_barrier(ex);
     if (pt_on > 0 && n) vk_pt_submit_end(ex->cb, fence), ex->recorded++;
     if (sd_t0) sd_e = kern_now_ns();
     if (n) ex->recorded += vk_mem_mirror_end(ex->cb, fence), vk_usnap_end(fence);   // VRAM mirror bytes the GPU wrote go back to guest memory

@@ -47,3 +47,25 @@ To check the scheduler with a simulated clock, run from the repository root with
 clang -Iruntime/core/base -Iruntime/core/hacks -Iruntime/cpu tools/debug/frame_step_test.c runtime/core/boot/game.c -o build/frame_step_test
 build/frame_step_test
 ```
+
+## Comparing texture upload costs
+
+For a fullscreen 4K comparison, set these variables for a debug race with a fresh test profile.
+Use a new path for the frame log on each run.
+
+```sh
+FZFR_FULLSCREEN=1 FZFR_RESOLUTION=2160 FZFR_QUALITY=ultra FZFR_FPS=120 \
+FZFR_TEMPORAL=fsr3 FZFR_TEMPORAL_QUALITY=quality FZFR_FRAMEGEN=off \
+FZFR_TEX_TAIL=ab FZFR_AB=0.5 FZFR_TRACE=perf FZFR_FRAMES=build/texture-test.tsv \
+FZFR_DEBUG_FOLLOW_AI=1 build/FZFr-debug --profile build/texture-test.profile --play
+```
+
+For native 4K, change both temporal settings to `FZFR_TEMPORAL=off FZFR_TEMPORAL_QUALITY=native`.
+Check the output and 3D picture dimensions in the video log. With FSR Quality, expect 2560×1440
+rendering and 3840×2160 output.
+
+During racing, compare `interval_us` and `tex_us` between `ab=0` and `ab=1` within each two-second
+window. The four half-second periods run in A, B, B, A order. A uploads whenever a page was
+written. B uses the default optimization, comparing the texture bytes when only its last shared
+page was written. Exclude loading screens and screenshots. The GPU averages in the log cover
+60 frames each and can span both settings.

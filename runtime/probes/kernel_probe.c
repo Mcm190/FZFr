@@ -649,6 +649,30 @@ static void test_exit(Cpu *c) {
     CHECK(ok, "ExitThread unwinding (bad %d %d)", a.bad, b.bad);
 }
 
+// Several draw workers can enter the same host function at once. Count the calls after joining the
+// workers so the test also covers guest threads whose counters have already been retired.
+static uint64_t a_counter_worker, a_counter_call;
+enum { COUNTER_CALLS = 50000 };
+
+static void counter_call(Cpu *c) { (void)c; }
+
+static void counter_worker(Cpu *c) {
+    for (int i = 0; i < COUNTER_CALLS; i++) rt_call(c, a_counter_call, 0);
+    exit_thread(c);
+}
+
+static void test_host_calls(Cpu *c) {
+    uint32_t h[TICK_THREADS];
+    uint64_t before = hostfn_calls();
+    for (int i = 0; i < TICK_THREADS; i++) h[i] = create(c, a_counter_worker, NULL, 44, -2);
+    uint64_t start_ns = plat_now_ns();
+    for (int i = 0; i < TICK_THREADS; i++) start(c, h[i]);
+    for (int i = 0; i < TICK_THREADS; i++) join(c, h[i]);
+    uint64_t elapsed = plat_now_ns() - start_ns, calls = hostfn_calls() - before;
+    printf("host dispatch: %d threads x %d calls in %.3f ms\n", TICK_THREADS, COUNTER_CALLS, elapsed / 1e6);
+    CHECK(calls == TICK_THREADS * (COUNTER_CALLS + 1), "concurrent calls including thread entries: %llu", (unsigned long long)calls);
+}
+
 // ---- lifted code: main's PLT stub for nn::os::GetSystemTick -> lifted sdk -> rt_ticks
 typedef struct { uint64_t first, last; long bad; } TickJob;
 
@@ -725,6 +749,7 @@ static void probe_main(Cpu *c) {
     test_fibers(c);
     test_fiber_move(c);
     test_exit(c);
+    test_host_calls(c);
     test_lifted_ticks(c);
     test_exit_process(c);
 }
@@ -799,6 +824,8 @@ int probe_kernel(void) {
     a_fiber_exit_thread = hostfn_register("probe-kernel fiber exit thread", fiber_exit_thread);
     a_fiber_exit_fn = hostfn_register("probe-kernel fiber exit", fiber_exit_fn);
     a_tick_worker = hostfn_register("probe-kernel tick worker", tick_worker);
+    a_counter_worker = hostfn_register("probe-kernel counter worker", counter_worker);
+    a_counter_call = hostfn_register("probe-kernel counter call", counter_call);
     a_mover_fn = hostfn_register("probe-kernel moving fiber", mover_fn);
     a_mover_thread = hostfn_register("probe-kernel moving fiber thread", mover_thread);
     a_ender_fn = hostfn_register("probe-kernel ending fiber", ender_fn);
