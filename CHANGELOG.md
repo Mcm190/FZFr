@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.4.0
+## 1.0.4
 
-![FAST Fusion racing in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide.png)
+![FAST Fusion racing in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.4/docs/images/ultrawide.png)
 
 - **Ultrawide.** A new *Aspect ratio* setting offers 16:9, 21:9, 32:9 and *Same as window*. The race shows more of the track on both sides instead of stretching or cropping. Choose *Same as window* on an ultrawide monitor to fill it exactly. The race display, menus and results keep their size in the middle of the picture.
 - **120 fps.** *Frame rate* now goes to 120. These are real game frames, not generated ones: the ships move 120 times a second. Physics, steering, boost, jumps and the camera were corrected so a race runs at the same speed and handles like it does at 60.
@@ -11,7 +11,7 @@
 
 | 21:9 | The new settings |
 | :---: | :---: |
-| ![A wall ride in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide-track.png) | ![The PC settings over a 21:9 race](https://raw.githubusercontent.com/Mcm190/FZFr/v1.4.0/docs/images/ultrawide-options.png) |
+| ![A wall ride in 21:9](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.4/docs/images/ultrawide-track.png) | ![The PC settings over a 21:9 race](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.4/docs/images/ultrawide-options.png) |
 
 ### Testing and limits
 
