@@ -44,7 +44,7 @@ program — **no emulator, no JIT, and no external emulator host**.
 
 ![FAST Fusion racing in 21:9 through FZFr](docs/images/ultrawide.png)
 
-## Download and play
+## Download and play 
 
 1. Download the setup for your system from [**Releases**](https://github.com/Mcm190/FZFr/releases/latest):
    - **Windows**: `FZFr-Setup-1.0.4-windows.exe`
