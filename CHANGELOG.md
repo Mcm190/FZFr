@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.7
+
+**Faster when the processor is the limit: about 7% more fps in our test race.**
+
+| The same race, frame rate not capped | 1.0.6 | 1.0.7 | Change |
+| :--- | :---: | :---: | :---: |
+| Average | 130.3 fps | 139.9 fps | **+7%** |
+| Slowest 1% of frames | 11.4 ms | 10.2 ms | **-11%** |
+
+- **What was slow.** With a fast graphics card, the game can miss 120 fps while neither the card nor the processor looks busy. The game does most of its work on one thread, and everything else waits for it.
+- **What changed.** The setup now compiles the game code with stronger optimisation, so that thread finishes each frame sooner.
+- **The setup takes a little longer.** Compiling the game code took 78 seconds instead of 52 on the test PC. Run the new setup to get the faster version.
+- Nothing to set. If the graphics card is already at its limit, expect little or no change.
+
+Reported in [#3](https://github.com/Mcm190/FZFr/issues/3). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT. For the table, both versions ran the same race three times in turn with a simulated graphics card, so that only the processor set the speed. Separately, with the real graphics card, a full race, its results and most of the next track ran without errors.
+
+- This may not be enough for a steady 120 fps on every PC. The report came from Windows with an NVIDIA card and DLSS, which could not be tested here, so something else may slow it down there too.
+- Still below 120? Add the line `trace = perf` to the end of `fzfr.ini` in the game folder, play a race and attach `logs/fzfr.log` to a new issue.
+- Windows: the setup's compile step was checked and the game library loads under Wine. The game itself was not played on Windows.
+- Not tested with this version: the Steam Deck, NVIDIA and Intel graphics cards, split screen, online races and HDR.
+- The rare AMD GPU hang reported in 1.0.2 remains unresolved. It did not occur in these tests.
+
 ## 1.0.6
 
 **Fixes a crash on Linux with AMD graphics: the game closed with code 70 during play or while a race loaded.**
