@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.6
+
+**Fixes a crash on Linux with AMD graphics: the game closed with code 70 during play or while a race loaded.**
+
+- **The crash.** FZFr limits how much memory it gives the graphics card, mostly on PCs with integrated graphics. When a large block of the game's data no longer fitted under that limit, FZFr shared the game's own memory with the graphics card instead. AMD's Linux driver can refuse to work with memory shared that way, and the game closed, even with plenty of RAM free. The log ended with `vkQueueSubmit2 of a part of value ... failed (-4)` or `upload submit failed (-4)`.
+- **The fix.** FZFr now frees textures that are no longer used and tries again. If that is not enough, it goes a little over its own limit. On AMD under Linux it no longer shares memory in the way that caused the crash.
+- **Clearer crash logs.** When the graphics card stops responding, the reason and the driver's own message now come at the end of `fzfr.log`, where a short excerpt of the log includes them.
+- Nothing to set. Speed and picture are meant to be the same as in 1.0.5.
+
+Reported in [#4](https://github.com/Mcm190/FZFr/issues/4). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT. With FZFr's memory limit lowered on purpose, 1.0.5 crashed while a race loaded, with the same error as in the reports. With the fix, the same race ran to its third lap under the same limit. A race with the normal limit also ran without errors.
+
+- The fix has not been confirmed on the PCs that reported the crash. If the game still closes, please attach the whole `fzfr.log` and name your graphics card.
+- If the PC runs out of memory completely, the game can still close or miss some graphics.
+- Not tested with this version: integrated graphics, the Steam Deck, Windows, NVIDIA and Intel graphics cards, split screen, online races and HDR.
+- The rare AMD GPU hang reported in 1.0.2 is a different problem and remains unresolved.
+
 ## 1.0.5
 
 ![Cuevas del Sol at 120 fps in 4K with FSR Quality, with the performance overlay](https://raw.githubusercontent.com/Mcm190/FZFr/v1.0.5/docs/images/fps-120.png)
