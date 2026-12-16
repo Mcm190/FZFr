@@ -81,9 +81,40 @@ static void fault_log(void) {
                (unsigned long long)vendor[i].vendorFaultCode, (unsigned long long)vendor[i].vendorFaultData);
 }
 
+// Mesa says only on stderr why the kernel refused a submit ("radv/amdgpu: The CS has been rejected ...", "Not enough
+// memory for command submission", a context lost and by whose fault), and reports the device lost for each of them. Started
+// from RecompLauncher, stderr is the launcher's file and fzfr.log, the one players attach, lacked the line (issue #4).
+// Read before the program keys go to stderr too, logged after them.
+static char *driver_tail(void) {
+    static int done;
+    if (!rt_log_path() || __atomic_exchange_n(&done, 1, __ATOMIC_ACQ_REL)) return NULL;   // no log file: all on stderr
+    char *t = malloc(65536);
+    if (t && !plat_stderr_tail(t, 65536)) *t = 0;
+    return t;
+}
+
+static void driver_said(char *t) {
+    int left = 4;
+    for (char *p = t, *e; p && left; p = e) {
+        if ((e = strchr(p, '\n'))) *e++ = 0;
+        if (!strncmp(p, "radv/", 5) || !strncmp(p, "amdgpu:", 7)) rt_log("vk: the driver said: %.300s", p), left--;
+    }
+    free(t);
+}
+
+static void programs_log(void);
+
+// What says why comes last: a report made from the end of the log (RecompLauncher's issue text holds about 2000
+// characters) had only program keys (issue #4).
 void vk_exec_recent_log(void) {
+    char *said = driver_tail();
+    programs_log();
     fault_log();
     vk_crumbs_report();
+    driver_said(said);
+}
+
+static void programs_log(void) {
     uint32_t n = __atomic_load_n(&recent_at, __ATOMIC_ACQUIRE), from = n > RECENT_N ? n - RECENT_N : 0;
     plat_mutex_lock(&recent_lock);
     int rings = recent_nrings;

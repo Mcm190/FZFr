@@ -47,9 +47,9 @@ void shadow_alloc_flags(VkCtx *c, VmaAllocationCreateInfo *ai) {
     ai->preferredFlags = nc_mode ? VK_MEMORY_PROPERTY_HOST_COHERENT_BIT : VK_MEMORY_PROPERTY_HOST_CACHED_BIT;
 }
 
-void shadow_alloc_note(VkCtx *c, PoolRec *r) {
+void shadow_alloc_note(PoolRec *r) {
     VkMemoryPropertyFlags f = 0;
-    vmaGetAllocationMemoryProperties(c->vma, r->salloc, &f);
+    vmaGetAllocationMemoryProperties(shadow_vma(r), r->salloc, &f);
     r->snc = nc_mode == 1 || !(f & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
     static int logged;
     if (r->snc && !(f & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) && !logged++)
@@ -58,9 +58,9 @@ void shadow_alloc_note(VkCtx *c, PoolRec *r) {
 
 // VMA rounds the range to nonCoherentAtomSize and skips coherent memory.
 void shadow_flush(const PoolRec *r, uint64_t lo, uint64_t hi) {
-    if (r->snc && hi > lo) vmaFlushAllocation(vk_ctx()->vma, r->salloc, lo - r->import_lo, hi - lo);
+    if (r->snc && hi > lo) vmaFlushAllocation(shadow_vma(r), r->salloc, lo - r->import_lo, hi - lo);
 }
 
 void shadow_inval(const PoolRec *r, uint64_t lo, uint64_t hi) {
-    if (r->snc && hi > lo) vmaInvalidateAllocation(vk_ctx()->vma, r->salloc, lo - r->import_lo, hi - lo);
+    if (r->snc && hi > lo) vmaInvalidateAllocation(shadow_vma(r), r->salloc, lo - r->import_lo, hi - lo);
 }

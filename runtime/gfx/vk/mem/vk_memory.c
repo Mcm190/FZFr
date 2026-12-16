@@ -120,7 +120,8 @@ int vk_pool_init(pool_t *p) {
     } else {
         r->kind = POOL_IMPORT;
         mem_thaw((uintptr_t)p->mem, p->size);   // the import may need write access to the pages
-        ok = import_pool(c, r, (uintptr_t)p->mem, p->size);
+        for (int round = 0; (ok = import_pool(c, r, (uintptr_t)p->mem, p->size, round)) < 0; round++)
+            pool_relieve(p->size, round);
         if (!ok) {
             // Not fatal for the game: the pool works for the CPU, and vk_mem_resolve reports its addresses as unbacked.
             long n = plat_inc32(&n_import_failures);
@@ -354,11 +355,19 @@ static int resolve_locked(uint64_t addr, uint64_t size, VkMemSpan *out) {
     PoolRec *r = e ? e->buf : NULL;
     if (r && r->lazy) {   // first GPU use: make its storage under the exclusive lock, then look it up again
         plat_mutex_unlock_shared(&pool_lock);
-        plat_mutex_lock(&pool_lock);
-        e = pidx_find(&pool_index, (uintptr_t)addr, size);
-        r = e ? e->buf : NULL;
-        if (r && r->lazy) lazy_back(r);
-        plat_mutex_unlock(&pool_lock);
+        for (int round = 0;; round++) {
+            plat_mutex_lock(&pool_lock);
+            e = pidx_find(&pool_index, (uintptr_t)addr, size);
+            r = e ? e->buf : NULL;
+            uint64_t want = r && r->lazy && !lazy_back(r, round) ? r->size : 0;
+            plat_mutex_unlock(&pool_lock);
+            // Out of memory. Only a thread recording a submission waits for the GPU: a worker's wait (vk_usnap.c's
+            // merge) could be for a callback that needs the workers. Others go past the cap at once, and a pool that
+            // does not fit there either stays lazy for the recording thread.
+            if (!want) break;
+            if (vk_exec_recording_fence()) pool_relieve(want, round);
+            else if (round) break;
+        }
         plat_mutex_lock_shared(&pool_lock);
         e = pidx_find(&pool_index, (uintptr_t)addr, size);
         r = e ? e->buf : NULL;
@@ -500,6 +509,7 @@ void vk_mem_shutdown(void) {
     shadow_reset();
     mirror_reset(c);
     zc_shutdown(c);
+    shadow_over_stop();
     __atomic_add_fetch(&pool_gen, 1, __ATOMIC_RELEASE);
     nphys = 0;
     plat_mutex_unlock(&pool_lock);

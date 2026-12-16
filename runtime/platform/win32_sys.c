@@ -567,6 +567,11 @@ int plat_stderr_path(char *out, size_t cap) {
     return WideCharToMultiByte(CP_UTF8, 0, p, -1, out, (int)cap, NULL, NULL) != 0;
 }
 
+size_t plat_stderr_tail(char *out, size_t cap) {   // for Mesa's messages: Linux only
+    (void)out, (void)cap;
+    return 0;
+}
+
 int plat_fs_real_path(const char *path, char *out, size_t cap) {
     wchar_t w[WPATH];
     if (!widen(path, w, WPATH)) return 0;

@@ -141,16 +141,39 @@ static int import_refused(void) {
     return every > 0 && plat_inc32(&n) % every == 0;
 }
 
+// amdgpu refuses a whole submit (-EPERM, "The CS has been rejected") when it names an import whose guest pages were
+// protected or given back since, and RADV then reports the device lost: FZFR_SHADOW=0 ends every race load that way,
+// and so did each pool whose shadow did not fit (issue #4, 16/12/2026: "imported instead", then "upload submit failed
+// (-4)"; the same here with both heaps capped, RX 9070 XT, 23 GB of RAM free).
+static int import_refuses_submits(const VkCtx *c) {
+#ifdef __linux__
+    return c->props.vendorID == 0x1002;
+#else
+    (void)c;
+    return 0;
+#endif
+}
+
 // CPU-visible storage: the guest pages themselves become the buffer's memory (VK_EXT_external_memory_host), or a
 // shadow copy of them (vk_mem_shadow.c).
-int import_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size) {
+int import_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size, int round) {
     if (c->has_placed && placed_pool(c, r, addr, size)) return 1;
     if (zc_pool(c, r, addr, size)) return 1;
-    // A pool whose copy does not fit (FZFr: one of 2.4 GB, flags 0x24, over FZFR_GPU_MEM_LIMIT; run77-run78 died on it)
-    // is imported instead: the other paths check each pool's smap, so imported and shadowed pools mix.
+    // A pool whose copy does not fit: the caller frees what it can (pool_relieve) and asks again, from then on also past
+    // FZFR_GPU_MEM_LIMIT. Then it is imported instead (FZFr: one of 2.4 GB, flags 0x24; run77-run78 died on it), except
+    // where that loses the device: the other paths check each pool's smap, so imported and shadowed pools mix.
     // (Importing every CPU_NO_ACCESS pool too was tried, run82-run86: the pinned pages count in the process's memory
     // and it died sooner, frame 97-103 against 130.)
-    if (shadow_on && shadow_pool(c, r, addr, size)) return 1;
+    if (shadow_on) {
+        if (shadow_pool(c, r, addr, size, round > 0)) return 1;
+        if (round < POOL_RETRIES) return -1;
+        if (import_refuses_submits(c)) {
+            rt_log("vk: pool %#llx+%#llx: no memory for its shadow, and amdgpu refuses submits with an import: left "
+                   "without GPU storage, what the game draws from it is missing", (unsigned long long)addr,
+                   (unsigned long long)size);
+            return 0;
+        }
+    }
     if (import_host(c, r, addr, size)) return 1;
     // In import mode (Windows), a pool the driver refuses to import gets a shadow copy instead, and the shadow syncs and
     // write-backs start running for it (shadow_live). Without it the pool had no GPU storage: its addresses resolved as
@@ -161,7 +184,7 @@ int import_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size) {
     // in import mode (FZFR_SHADOW=0): the tt8 capture replayed had 57 without storage and died at a counter report "in
     // no memory pool"; with the fallback none, and the image the same as in the default shadow mode (0.0000, 6 frames;
     // with FZFR_IMPORT_FAIL=3 too), RX 6700 XT, 19/11/2026.
-    if (!shadow_on && shadow_pool(c, r, addr, size)) {
+    if (!shadow_on && shadow_pool(c, r, addr, size, 0)) {
         if (!__atomic_exchange_n(&shadow_live, 1, __ATOMIC_ACQ_REL))
             rt_log("mem: shadow storage for the pools whose host memory import fails (first: %#llx+%#llx)",
                    (unsigned long long)addr, (unsigned long long)size);
@@ -416,7 +439,7 @@ void destroy_rec(VkCtx *c, PoolRec *r) {
     if (r->mheld) vk_mem_prio_hold(r->mheld, 0), r->mheld = VK_NULL_HANDLE;   // before its block can go
     if (r->mbuf) vmaDestroyBuffer(c->vma, r->mbuf, r->malloc_);
     if (r->smap) mem_untrap(r->import_lo, r->import_hi - r->import_lo);   // trapped pages take their bytes from it
-    if (r->salloc) vmaDestroyBuffer(c->vma, r->buf, r->salloc), r->buf = VK_NULL_HANDLE;
+    if (r->salloc) vmaDestroyBuffer(shadow_vma(r), r->buf, r->salloc), r->buf = VK_NULL_HANDLE;
     if (r->placed) placed_release(c, r);
     if (r->buf) vkDestroyBuffer(c->device, r->buf, NULL);
     if (r->zc) zc_release(r);
@@ -447,11 +470,14 @@ static long n_lazy_backed;
 static int64_t lazy_backed_bytes;
 
 // pool_lock held exclusively. The storage is made on a copy of the record and published whole, so a resolve under
-// the shared lock never sees a buffer whose contents are not in it yet.
-void lazy_back(PoolRec *r) {
+// the shared lock never sees a buffer whose contents are not in it yet. 0: out of memory and the pool is still lazy;
+// the caller leaves pool_lock, calls pool_relieve and comes back with the next round, up to POOL_RETRIES.
+int lazy_back(PoolRec *r, int round) {
     PoolRec tmp = *r;
     mem_thaw(r->lo, r->size);
-    if (import_pool(vk_ctx(), &tmp, r->lo, r->size)) {
+    int made = import_pool(vk_ctx(), &tmp, r->lo, r->size, round);
+    if (made < 0) return 0;
+    if (made) {
         tmp.lazy = 0;
         *r = tmp;
         long n = ++n_lazy_backed;
@@ -465,4 +491,11 @@ void lazy_back(PoolRec *r) {
         rt_log("vk: lazy pool %#llx+%#llx flags %#x: no GPU storage (%d backing failures so far)",
                (unsigned long long)r->lo, (unsigned long long)r->size, r->flags, failures);
     }
+    return 1;
+}
+
+// First what the pool needs, then far more (all that is released or idle, as a rule). It waits for the GPU: not under pool_lock, which the
+// texture lock it takes comes before.
+void pool_relieve(uint64_t size, int round) {
+    vk_mem_relieve((round ? 16 : 2) * size + (8ull << 20), "a pool's shadow");
 }

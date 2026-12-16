@@ -62,7 +62,39 @@ static uint64_t s_late[3];                        // shadow_lock: bytes of the s
 // range's, another's), or never saw them, by their age at the sync (< 0.5 ms, < 2, more).
 static uint64_t s_none[5];
 
-int shadow_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size) {
+// Shadows past FZFR_GPU_MEM_LIMIT come from an allocator of their own, without its heap limits (as vk_astc.c's scratch
+// buffers). The cap keeps an integrated GPU from taking the system's RAM; a pool without a shadow ends the game.
+static VmaAllocator over_vma;   // pool_lock, or the one thread that sets up a pool without FZFR_LAZY_POOLS
+static int32_t over_n;
+
+static VmaAllocator over_allocator(const VkCtx *c) {
+    if (over_vma) return over_vma;
+    VmaAllocatorCreateInfo ai = {.physicalDevice = c->phys, .device = c->device, .instance = c->instance,
+                                 .vulkanApiVersion = VK_API_VERSION_1_3,
+                                 .flags = c->has_buffer_device_address ? VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT : 0};
+    if (vmaCreateAllocator(&ai, &over_vma) != VK_SUCCESS) over_vma = NULL;
+    return over_vma;
+}
+
+VmaAllocator shadow_vma(const PoolRec *r) { return r->sover ? over_vma : vk_ctx()->vma; }
+
+void shadow_over_stop(void) {   // vk_mem_shutdown, after every pool went
+    if (over_vma) vmaDestroyAllocator(over_vma);
+    over_vma = NULL, over_n = 0;
+}
+
+// FZFR_SHADOW_FAIL (a test, default 0): 1 the heaps count as full for every shadow, 2 the memory past the cap too.
+static int shadow_refused(void) {
+    static int v = -1;
+    if (v < 0) {
+        const char *e = cfg_get("FZFR_SHADOW_FAIL");
+        v = e && *e ? atoi(e) : 0;
+        if (v > 0) rt_log("vk: shadow allocations refused (FZFR_SHADOW_FAIL=%d, a test)", v);
+    }
+    return v > 0 ? v : 0;
+}
+
+int shadow_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size, int over) {
     r->import_lo = addr & ~0xfffull;
     r->import_hi = (addr + size + 0xfff) & ~0xfffull;
     uint64_t n = r->import_hi - r->import_lo;
@@ -72,17 +104,30 @@ int shadow_pool(VkCtx *c, PoolRec *r, uint64_t addr, uint64_t size) {
     VmaAllocationCreateInfo ai = {.flags = VMA_ALLOCATION_CREATE_MAPPED_BIT};
     shadow_alloc_flags(c, &ai);
     VmaAllocationInfo info;
-    VkResult res = vmaCreateBuffer(c->vma, &bi, &ai, &r->buf, &r->salloc, &info);
+    static int32_t nfail;
+    int fail = shadow_refused();
+    r->sover = 0;
+    VkResult res = fail ? VK_ERROR_OUT_OF_DEVICE_MEMORY : vmaCreateBuffer(c->vma, &bi, &ai, &r->buf, &r->salloc, &info);
+    if (res != VK_SUCCESS && over && fail < 2 && over_allocator(c)) {
+        ai.flags |= VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT;   // given back with the pool
+        res = vmaCreateBuffer(over_vma, &bi, &ai, &r->buf, &r->salloc, &info);
+        if (res == VK_SUCCESS) {
+            r->sover = 1;
+            rt_log("vk: pool %#llx+%#llx: shadow made past the GPU memory cap (%d so far)", (unsigned long long)addr,
+                   (unsigned long long)size, plat_inc32(&over_n));
+        }
+    }
     if (res != VK_SUCCESS) {
-        rt_log("vk: pool %#llx+%#llx: shadow allocation failed (%d)", (unsigned long long)addr, (unsigned long long)size,
-               (int)res);
+        if (plat_inc32(&nfail) <= 16)
+            rt_log("vk: pool %#llx+%#llx: shadow allocation failed (%d)%s", (unsigned long long)addr,
+                   (unsigned long long)size, (int)res, over ? ", also past the memory cap" : "");
         static int reported;
         if (reported++ < 3) vram_log_later();   // what holds the memory (lazy_back holds pool_lock here)
         r->buf = VK_NULL_HANDLE, r->salloc = NULL;
         return 0;
     }
     r->smap = info.pMappedData;
-    shadow_alloc_note(c, r);
+    shadow_alloc_note(r);
     gen_lock_x();
     r->sgen = gen_now;   // the copy below holds every write stamped so far; later stamps are copied again
     plat_mutex_unlock(&gen_lock);

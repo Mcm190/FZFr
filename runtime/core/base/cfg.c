@@ -345,6 +345,7 @@ static const CfgRow rows[] = {
     K("SHADOW"),
     K("SHADOW_AUTO_RUNS"),
     K("SHADOW_DRAWS"),
+    K("SHADOW_FAIL"),
     K("SHARED_FONTS"),
     K("SHOTS"),
     K("SHOTS_DIR"),

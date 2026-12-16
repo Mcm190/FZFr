@@ -233,30 +233,33 @@ void vk_crumbs_report_hang(void) {
 }
 
 // Both rings' newest started mark had also finished, and some mark was made: no marked work was running.
-static int crumbs_idle(const volatile uint32_t *w) { return w[0] == w[1] && w[2] == w[3] && (w[0] || w[2]); }
+static int crumbs_idle(const uint32_t *w) { return w[0] == w[1] && w[2] == w[3] && (w[0] || w[2]); }
 
 static void marker_report(void) {
     static const char *const what[2] = {"upload batches", "replay passes and dispatches"};
     rt_log("vk: GPU breadcrumbs (%u marks made): the hang lies after the last finished mark and up to the last started",
            __atomic_load_n(&seq, __ATOMIC_RELAXED));
+    uint32_t w[4] = {words[0], words[1], words[2], words[3]};   // the GPU may still write them (a hang report)
+    char a[256], b[256];
+    // every mark between them: the first not finished is the suspect (13/11/2026: 79 marks apart, only the two
+    // ends were named). Before the ends, which the end of the log then keeps.
     for (int k = 0; k < 2; k++) {
-        char a[256], b[256];
-        describe(words[2 * k], a, sizeof a);
-        describe(words[2 * k + 1], b, sizeof b);
-        rt_log("vk:   %s: last started %s", what[k], a);
-        rt_log("vk:   %s: last finished %s", what[k], b);
-        // every mark between them: the first not finished is the suspect (13/11/2026: 79 marks apart, only the two
-        // ends were named)
-        uint32_t fin = words[2 * k + 1], st = words[2 * k];
+        uint32_t fin = w[2 * k + 1], st = w[2 * k];
         for (uint32_t id = fin + 1; fin && id < st && id - fin <= 200; id++) {
             describe(id, a, sizeof a);
-            rt_log("vk:     between: %s", a);
+            rt_log("vk:     between, %s: %s", what[k], a);
         }
+    }
+    for (int k = 0; k < 2; k++) {
+        describe(w[2 * k], a, sizeof a);
+        describe(w[2 * k + 1], b, sizeof b);
+        rt_log("vk:   %s: last started %s", what[k], a);
+        rt_log("vk:   %s: last finished %s", what[k], b);
     }
     // Why: issue #557 (GTX 1080) lost the device with both rings at started == finished, so the two lines above named
     // finished work as if it were the hang. Queue work without marks is left: sparse binds, the prologue, the present.
-    if (!crumbs_idle(words)) return;
-    rt_log("vk:   every marked upload batch, pass and dispatch had finished: the hang is in queue work without marks "
-           "(sparse binds, prologues, presents)");
+    if (!crumbs_idle(w)) return;
+    rt_log("vk:   every marked upload batch, pass and dispatch had finished: a submit the kernel refused, or a hang in "
+           "queue work without marks (sparse binds, prologues, presents)");
     vk_sparse_last_bind_log();
 }

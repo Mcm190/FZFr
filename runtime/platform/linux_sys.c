@@ -175,6 +175,18 @@ int plat_stderr_path(char *out, size_t cap) {
     return 1;
 }
 
+size_t plat_stderr_tail(char *out, size_t cap) {
+    struct stat st;
+    if (fstat(2, &st) || !S_ISREG(st.st_mode)) return 0;
+    int fd = open("/proc/self/fd/2", O_RDONLY | O_CLOEXEC);   // its own offset; fd 2 may be write-only
+    if (fd < 0) return 0;
+    ssize_t n = pread(fd, out, cap - 1, st.st_size > (off_t)cap - 1 ? st.st_size - ((off_t)cap - 1) : 0);
+    close(fd);
+    if (n < 0) n = 0;
+    out[n] = 0;
+    return (size_t)n;
+}
+
 // ---- process
 
 // A game code build with --pgo gen (tools/build/build.py) carries clang's profile runtime: its counts are written here,
