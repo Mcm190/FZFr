@@ -63,7 +63,11 @@ NOAVX2_FLAGS = ["-march=x86-64-v2"]
 HOST_ARCH = {"amd64": "x86_64", "x64": "x86_64", "arm64": "aarch64"}.get(platform.machine().lower(),
                                                                           platform.machine().lower())  # fmt: skip
 ARCH = HOST_ARCH if HOST_ARCH in ARCH_FLAGS else "x86_64"
-GEN_BASE_FLAGS = ["-O1", "-fno-strict-aliasing", "-Wno-return-type", "-Wno-unused-label", "-fvisibility=hidden"]
+# -O2: in a race the game's main thread is the limit on a fast graphics card (issue #3). The same race, uncapped with a
+# simulated GPU (FZFR_GPU_SIM), a Ryzen 7 5800X, game code compiled by the setup, three runs each: 7.68 ms a frame at
+# -O1 with LIGHT_PASSES, 7.15 at -O2. Its compile step took 78 s instead of 52. With build.py's clang 23: 7.14 and 6.85,
+# and a recorded profile (--pgo) gave no more than -O2 (6.83).
+GEN_BASE_FLAGS = ["-O2", "-fno-strict-aliasing", "-Wno-return-type", "-Wno-unused-label", "-fvisibility=hidden"]
 # -fdeclspec: the FFX SDK's ffx_api.h (vk_tmp_ffx.cpp) marks its entry points __declspec(dllexport) on every platform,
 # which Clang only takes off Windows with this flag (SavageCore, PR 462: Linux, clang 22)
 RT_BASE_FLAGS = ["-O2", "-g", "-Wall", "-fdeclspec", "-fno-strict-aliasing"]
@@ -548,7 +552,7 @@ def main() -> None:
         "--sysroot", type=Path,
         help="Linux: compile and link against this sysroot (tools/build/sysroot.py: glibc 2.31, the release)",
     )  # fmt: skip
-    ap.add_argument("--gen-opt", choices=("1", "2", "3"), default="1",
+    ap.add_argument("--gen-opt", choices=("1", "2", "3"), default="2",
                     help="optimization level of the generated C (a measurement; with its own --out: the default "
                          "objects stay for the next default build)")  # fmt: skip
     ap.add_argument("--dry-run", action="store_true", help="write build.ninja and show what would run")

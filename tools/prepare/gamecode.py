@@ -86,7 +86,7 @@ def compile_game(
     dest = dest or game
     gen, obj = work / "generated", work / "obj"
     windows = target == "windows"
-    # -O1 without its module passes (build.LIGHT_PASSES: 27 % less compile CPU); in each object's key with the flags
+    # at -O1 without its module passes (build.LIGHT_PASSES: 27 % less compile CPU); in each object's key with the flags
     flags = [*build.GEN_FLAGS, *build.light_flags(cc), *([] if windows else ["-fPIC"])]
     v2 = cpu_level() == "v2"
     if v2:
@@ -101,8 +101,9 @@ def compile_game(
                  .replace("-march=armv8.2-a+fp16+rcpc+dotprod+crc",
                           "-mcpu=generic+v8_2a+fullfp16+rcpc+dotprod+crc+reserve_x18")
                  for f in flags if f != "-ffixed-x18"]  # fmt: skip
-        flags += ["-Xclang", "-O1", "-fno-vectorize", "-fno-slp-vectorize", "-fomit-frame-pointer", "-g0",
-                  "-fno-sanitize=all"]  # fmt: skip
+        flags += ["-Xclang", build.GEN_FLAGS[0], "-fomit-frame-pointer", "-g0", "-fno-sanitize=all"]
+        if build.GEN_FLAGS[0] == "-O1":
+            flags += ["-fno-vectorize", "-fno-slp-vectorize"]  # as clang -O1
     srcs = sorted(p for mod in build.gen_modules(gen) for p in (gen / mod).glob("*.c"))
     obj.mkdir(parents=True, exist_ok=True)
     (obj / "modules.c").write_text(build.module_glue(gen, exefs, True))
