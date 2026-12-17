@@ -53,8 +53,8 @@ typedef struct { void *fn; uint32_t first, n; const void *v; } A_Targets;
 typedef struct { PFN_vkUpdateDescriptorSetWithTemplate fn; VkDevice dev; VkDescriptorSet set; VkDescriptorUpdateTemplate tpl;
                  const void *data; } A_UpdTpl;
 
-extern VkCommandBuffer rec_cb;   // the part being recorded (set while the recorder is idle)
-extern int rec_live;             // producer: rec_begin started the recorder for rec_cb
+extern VkCommandBuffer rec_cb;       // the part being recorded (set while the recorder is idle)
+extern _Thread_local int rec_live;   // this thread is the producer (between rec_begin and rec_end)
 extern uint32_t lz[256];         // FZFR_REC_DIFF: words of the packet being built hashed as zero in the loose hash
 extern int nlz;
 #define OWNED(cb) (rec_live && (cb) == rec_cb)

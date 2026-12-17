@@ -18,7 +18,8 @@ void rec_begin(VkCommandBuffer cb);   // the submitting thread, sub_lock held
 void rec_end(void);                   // waits for the recorder; no-op when rec_begin did not start it
 void rec_drain(void);                 // waits until the recorder made every call queued so far
 // The submitting thread records directly for a section whose extension or driver calls must stay on this thread.
-// suspend drains the part first and returns the state resume must restore; it does not end the replay part.
+// suspend drains the part first and returns the state resume must restore; it does not end the replay part. No-op on
+// any other thread (such as a replay chunk worker).
 int rec_suspend(void);
 void rec_resume(int saved);
 struct PlatThread *vk_rec_thread(void);   // the thread "vk recorder" once started, else NULL (vk_place.c places it)

@@ -24,7 +24,12 @@ static volatile int32_t sleeping;         // the recorder waits for wake_ev
 static PlatEvent wake_ev;              // auto-reset
 static uint64_t put_h;                 // producer: words written (published up to head)
 VkCommandBuffer rec_cb;
-int rec_live;
+// Thread-local so only the thread between rec_begin and rec_end owns the recorder: chunk threads (FZFR_REPLAY_PAR)
+// record their own command buffers, and vk_tmp_game_upscale calls rec_suspend there; with a process-global rec_live
+// it cleared the replay thread's flag and raced with put_h / rec_end, letting rec_end skip draining before
+// vkEndCommandBuffer / rec_begin of the next part, so "vk recorder" ran vkCmdEndRendering on an ended or empty
+// command buffer (#9, 1.0.9).
+_Thread_local int rec_live;
 static PlatThread *rec_thread;
 static uint64_t last_pk;               // producer: the header word of the last packet (FZFR_REC_DIFF)
 uint32_t lz[256];
@@ -150,7 +155,7 @@ void rec_pub(void) {
 }
 
 void rec_drain(void) {
-    if (!rec_thread || __atomic_load_n(&tail, __ATOMIC_ACQUIRE) == put_h) return;
+    if (!rec_live || !rec_thread || __atomic_load_n(&tail, __ATOMIC_ACQUIRE) == put_h) return;
     uint64_t t0 = now_ns();
     __atomic_store_n(&head, put_h, __ATOMIC_RELEASE);
     wake();
@@ -161,13 +166,15 @@ void rec_drain(void) {
 }
 
 int rec_suspend(void) {
-    int saved = rec_live;
+    if (!rec_live) return 0;
     rec_drain();
     rec_live = 0;
-    return saved;
+    return 1;
 }
 
-void rec_resume(int saved) { rec_live = saved; }
+void rec_resume(int saved) {
+    if (saved) rec_live = 1;
+}
 
 PlatThread *vk_rec_thread(void) { return __atomic_load_n(&rec_thread, __ATOMIC_ACQUIRE); }
 
