@@ -233,7 +233,11 @@ typedef enum {
     // the new one's theme and contrast, and the classic start screen's card that offers the new one (launcher.cpp)
     UI_SETUP_HEADING, UI_SETUP_INTRO, UI_SETUP_CHOOSE_GAME, UI_SETUP_FOLDER, UI_SETUP_LOOSE, UI_SETUP_BUILD,
     UI_SETUP_UPDATE, UI_SETUP_TIME, UI_SETUP_BUILDING, UI_SETUP_READY, UI_SETUP_WHERE, UI_SETUP_READY_HELP, UI_LAUNCH_STEP_INSTALL,
-    UI_MENU_LAST_ID = UI_LAUNCH_STEP_INSTALL,
+    // the setup window's optional FSR 4 card (Linux, setup_window.cpp): its title, its line when none is chosen or one is
+    // in the game folder already, its button that takes the choice back, MISSING "... %s" (the folder picked), and the
+    // setup's error when the library is not one (ERR_FSR4 "... %s": the path; tools/prepare/prepare.py find_fsr4)
+    UI_SETUP_FSR4, UI_SETUP_FSR4_NONE, UI_SETUP_FSR4_KEPT, UI_SETUP_FSR4_CLEAR, UI_SETUP_FSR4_MISSING, UI_SETUP_ERR_FSR4,
+    UI_MENU_LAST_ID = UI_SETUP_ERR_FSR4,
     UI_TEXT_COUNT
 } UiTextId;
 

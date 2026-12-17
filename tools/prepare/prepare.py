@@ -16,10 +16,12 @@ The result is a folder that runs by itself: start FZFr in it.
 Output: one event per line on stdout, for the window: "step <name>", "progress <done> <total>", "skip <name>", "done",
 "error <code> <detail>". The window has its own text for each code: nogame (no game in the folder or file), encrypted
 (exefs/main is not a decrypted NSO), version (a build this port does not know), romfs (files missing), space (the drive
-is too full), source (a package that does not open), failed (a tool's message) and io (the system's). logs/setup.log in
+is too full), source (a package that does not open), fsr4 (no FSR 4 library at the path --fsr4 gave), failed (a tool's
+message) and io (the system's). logs/setup.log in
 the game folder has everything the tools said. Exit codes: 0 done, 1 failed, 2 bad command line.
 
 Usage: python prepare.py --source DIR|FILE.nup --game DIR [--runtime DIR] [--jobs N] [--target linux|windows]
+                         [--fsr4 DIR|FILE]
 """
 
 import faulthandler
@@ -49,6 +51,7 @@ import argparse  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import os  # noqa: E402
+import platform  # noqa: E402
 import shutil  # noqa: E402
 import ssl  # noqa: E402
 import subprocess  # noqa: E402
@@ -89,6 +92,8 @@ STEPS = ("exefs", "romfs", "generate", "compile", "shaders", "warm", "install")
 GENERATOR = [*sorted((ROOT / "recomp").glob("*.py")), *sorted((ROOT / "recomp").glob("patches-*.txt"))]
 COMPILER = [*GENERATOR, ROOT / "tools/build/build.py", ROOT / "tools/prepare/gamecode.py"]
 LIBRARY = {"linux": "fzfrgame.so", "windows": "fzfrgame.dll"}
+FSR4_LIB = "amd_fidelityfx_upscaler_vk.so"  # the name the runtime looks for (vk_tmp_ffx.cpp FSR4_LIB)
+ELF_MACHINE = {"x86_64": 62, "amd64": 62, "aarch64": 183, "arm64": 183}
 PROGRAM = {"linux": "FZFr", "windows": "FZFr.exe"}
 
 if _LOGGED:
@@ -227,6 +232,75 @@ def install(game: Path, runtime: Path, work: Path, target: str) -> None:
     shutil.rmtree(work, ignore_errors=True)
 
 
+def find_fsr4(given: Path, target: str) -> Path:
+    """Linux's FSR 4 library from --fsr4: the file itself, or a folder that has amd_fidelityfx_upscaler_vk.so in it (as
+    a fsr4-vk build unpacks, with licenses/ beside it). AMD publishes none for Linux, so it is the player's own; it has
+    to be a 64-bit ELF shared object for this machine, else the game would only say so at its first race."""
+    if target != "linux":
+        raise Failed(
+            "FSR 4's own library is for Linux: on Windows FSR 4 comes with FSR 3.1's files", "fsr4", str(given)
+        )
+    lib = given / FSR4_LIB if given.is_dir() else given
+    try:
+        with open(lib, "rb") as f:
+            head = f.read(20)
+    except OSError:
+        raise Failed(f"no {FSR4_LIB} in {given}", "fsr4", str(given)) from None
+    machine_id = ELF_MACHINE.get(platform.machine().lower())
+    if (len(head) < 20 or head[:4] != b"\x7fELF" or head[4] != 2 or head[5] != 1
+            or int.from_bytes(head[16:18], "little") != 3
+            or (machine_id and int.from_bytes(head[18:20], "little") != machine_id)):  # fmt: skip
+        raise Failed(f"{lib} is not a 64-bit Linux library for {platform.machine()}", "fsr4", str(lib))
+    return lib
+
+
+def set_ini(ini: Path, section: str, key: str, value: str) -> None:
+    """key = value in [section] of fzfr.ini, the rest of the file as it was: the key's line replaced, else a line added
+    after the section's last setting, else the section added at the end."""
+    try:
+        lines = ini.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        lines = []
+    cur, at, hit = None, None, None
+    for i, line in enumerate(lines):
+        t = line.strip()
+        if t.startswith("[") and t.endswith("]"):
+            cur = t[1:-1].strip().lower()
+            if cur == section and at is None:
+                at = i + 1
+        elif cur == section and t and not t.startswith(("#", ";")):
+            at = i + 1
+            if t.split("=", 1)[0].strip().lower() == key:
+                hit = i
+    if hit is not None:
+        lines[hit] = f"{key} = {value}"
+    elif at is not None:
+        lines.insert(at, f"{key} = {value}")
+    else:
+        lines += ([""] if lines and lines[-1].strip() else []) + [f"[{section}]", f"{key} = {value}"]
+    tmp = ini.with_name(ini.name + ".part")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp.replace(ini)
+
+
+def install_fsr4(game: Path, lib: Path) -> None:
+    """The player's FSR 4 library into the game folder, where the game looks for it (vk_tmp_fsr4_library_path), with the
+    licenses/ that came with it, and FSR 4 made the upscaler: the game falls back to FSR 3.1 on a card it cannot run on."""
+    out = game / FSR4_LIB
+    if lib.resolve() != out.resolve():
+        part = out.with_name(out.name + ".part")
+        shutil.copy2(lib, part)
+        part.replace(out)
+    licenses = lib.parent / "licenses"
+    if licenses.is_dir() and licenses.resolve() != (game / "licenses").resolve():
+        for f in sorted(p for p in licenses.rglob("*") if p.is_file()):
+            dest = game / "licenses" / f.relative_to(licenses)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dest)
+    set_ini(game / "fzfr.ini", "display", "temporal", "fsr4")
+    print(f"install: FSR 4 from {lib}, temporal = fsr4", file=sys.stderr)
+
+
 def check_game(game: Path, target: str) -> None:
     """The finished program loads its game library: a setup that says it is done leaves a game that starts."""
     if (target == "windows") != (os.name == "nt"):
@@ -253,6 +327,8 @@ def main() -> None:
     ap.add_argument("--cc", help="the C compiler command (default: the package's zig cc, else clang)")
     ap.add_argument("--glslc", help="(default: the package's, else glslc on PATH)")
     ap.add_argument("--target", choices=("linux", "windows"), default="windows" if os.name == "nt" else "linux")
+    ap.add_argument("--fsr4", type=Path, help="Linux: the player's FSR 4 library, or the folder it is in; copied into "
+                    "the game and made the upscaler")  # fmt: skip
     args = ap.parse_args()
     own_children()
     hold_awake()
@@ -285,6 +361,7 @@ def main() -> None:
         emit("step", "check")
         cc = args.cc.split() if args.cc else default_cc(game, args.target)
         glslc = args.glslc or default_glslc(game)
+        fsr4 = find_fsr4(args.fsr4.absolute(), args.target) if args.fsr4 else None  # before the long steps
         exefs_src, romfs_src, version = check(src, game, runtime)
         done = state["done"]
         if (vkey := package_key(romfs_src)) and done.get("verify") != vkey:
@@ -339,6 +416,8 @@ def main() -> None:
                     key = None  # tried again by the next setup
             elif step == "install":
                 install(game, runtime, work, args.target)
+                if fsr4:
+                    install_fsr4(game, fsr4)
                 check_game(game, args.target)
             if key:
                 done[step] = key

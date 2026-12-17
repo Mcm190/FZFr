@@ -1702,3 +1702,29 @@ msgstr ""
 msgctxt "UI_LAUNCH_STEP_INSTALL"
 msgid "Put the game together"
 msgstr ""
+
+msgctxt "UI_SETUP_FSR4"
+msgid "AMD FSR 4 (optional)"
+msgstr ""
+
+msgctxt "UI_SETUP_FSR4_NONE"
+msgid "The folder with your amd_fidelityfx_upscaler_vk.so"
+msgstr ""
+
+msgctxt "UI_SETUP_FSR4_KEPT"
+msgid "Already in the game folder: kept"
+msgstr ""
+
+msgctxt "UI_SETUP_FSR4_CLEAR"
+msgid "No FSR 4"
+msgstr ""
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_SETUP_FSR4_MISSING"
+msgid "There is no amd_fidelityfx_upscaler_vk.so in %s"
+msgstr ""
+
+#. printf format: keep every %... conversion, in the same order.
+msgctxt "UI_SETUP_ERR_FSR4"
+msgid "the FSR 4 library cannot be used: %s"
+msgstr ""

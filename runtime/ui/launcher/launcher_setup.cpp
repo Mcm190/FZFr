@@ -118,7 +118,7 @@ static int SDLCALL reader(void *) {
     return 0;
 }
 
-void setup_start(const char *exe_dir, const char *game_dir, const char *source) {
+void setup_start(const char *exe_dir, const char *game_dir, const char *source, const char *fsr4) {
     if (!g_lock) g_lock = SDL_CreateMutex();
     if (setup_state().running) return;
     char python[1200], script[1200];
@@ -131,8 +131,11 @@ void setup_start(const char *exe_dir, const char *game_dir, const char *source) 
         return;
     }
     // -I: no user site packages or PYTHON* variables, nothing from the working directory
-    const char *args[] = {python, "-I", script, "--game", game_dir, "--runtime", exe_dir, "--source", source, nullptr};
-    rt_log("setup: %s %s --game %s --runtime %s --source %s", python, script, game_dir, exe_dir, source);
+    bool with_fsr4 = fsr4 && *fsr4;
+    const char *args[] = {python,   "-I",   script, "--game", game_dir, "--runtime", exe_dir, "--source", source,
+                          with_fsr4 ? "--fsr4" : nullptr, fsr4, nullptr};
+    rt_log("setup: %s %s --game %s --runtime %s --source %s%s%s", python, script, game_dir, exe_dir, source,
+           with_fsr4 ? " --fsr4 " : "", with_fsr4 ? fsr4 : "");
     g_proc = proc_spawn(args, true);
     if (!g_proc) {
         set_finished(-1, "", SDL_GetError());

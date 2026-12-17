@@ -1,9 +1,12 @@
 // The setup window: the player's copy of the game on one line, the folder to build it in on the next, Build. Then the
 // build's steps with their progress, and at the end Play. The work itself is tools/prepare/prepare.py in the package's
 // own Python (launcher_setup.cpp); nothing of the game is in the package. There is nothing to configure here: the game
-// has its own settings menu. Keyboard and controller reach every button (ImGui's navigation).
+// has its own settings menu. The one exception is Linux's FSR 4, an optional third card: AMD publishes no library for
+// Linux, so the player points at their own and the setup builds it in. Keyboard and controller reach every button
+// (ImGui's navigation).
 #include <SDL3/SDL.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -49,6 +52,9 @@ static struct {
     ImFont *title, *head;
     char exe_dir[1024];
     char source[1024], folder[1024];
+    char fsr4[1024];        // Linux: the folder of the player's FSR 4 library, built into the game; empty: none
+    char fsr4_note[1200];   // why the folder last picked for it was not taken
+    bool fsr4_kept;         // folder holds an FSR 4 library from before, which a build without one keeps
     bool built_before;      // folder holds an earlier build: only what changed is done again
     Uint32 picked;          // a dialog's answer, as an event: SDL may give it on another thread
     bool picking, quit, focus_next;
@@ -66,6 +72,9 @@ static ImU32 lerp(ImU32 a, ImU32 b, float t) {
     return ImGui::ColorConvertFloat4ToU32(
         ImVec4(x.x + (y.x - x.x) * t, x.y + (y.y - x.y) * t, x.z + (y.z - x.z) * t, x.w + (y.w - x.w) * t));
 }
+
+enum { PICK_SOURCE, PICK_FOLDER, PICK_FSR4 };   // what a dialog's answer is for (picked)
+static const char FSR4_LIB[] = "amd_fidelityfx_upscaler_vk.so";   // the name the game looks for (vk_tmp_ffx.cpp)
 
 // ---- paths
 static void exe_dir(char *out, size_t cap) {
@@ -97,12 +106,27 @@ static void set_folder(const char *picked) {
     else snprintf(W.folder, sizeof W.folder, "%s", picked);
     join(state, sizeof state, W.folder, "setup-state.json");
     W.built_before = SDL_GetPathInfo(state, nullptr);
+    join(state, sizeof state, W.folder, FSR4_LIB);
+    W.fsr4_kept = SDL_GetPathInfo(state, nullptr);
+}
+
+// The folder picked for FSR 4: taken when the library is in it (prepare.py checks it is one), else said why not.
+static void set_fsr4(const char *picked) {
+    char lib[1200];
+    join(lib, sizeof lib, picked, FSR4_LIB);
+    SDL_PathInfo info;
+    if (SDL_GetPathInfo(lib, &info) && info.type == SDL_PATHTYPE_FILE) {
+        snprintf(W.fsr4, sizeof W.fsr4, "%s", picked);
+        W.fsr4_note[0] = 0;
+    } else {
+        snprintf(W.fsr4_note, sizeof W.fsr4_note, menu_text(UI_SETUP_FSR4_MISSING), picked);
+    }
 }
 
 static void SDLCALL picked(void *which, const char *const *files, int) {
     SDL_Event e = {};
     e.type = W.picked;
-    e.user.code = which ? 1 : 0;   // 1: the folder to build in
+    e.user.code = (int)(intptr_t)which;   // PICK_*
     e.user.data1 = files && files[0] ? SDL_strdup(files[0]) : nullptr;
     if (!SDL_PushEvent(&e)) SDL_free(e.user.data1);
 }
@@ -306,7 +330,7 @@ static void failure(const SetupState &st, char *out, size_t cap) {
         {"version", UI_SETUP_ERR_VERSION},     {"romfs", UI_SETUP_ERR_ROMFS},         {"failed", UI_SETUP_ERR_FAILED},
         {"io", UI_SETUP_ERR_IO},               {"stopped", UI_SETUP_ERR_STOPPED},     {"cancelled", UI_SETUP_ERR_CANCELLED},
         {"no_setup", UI_SETUP_ERR_NO_SETUP},   {"moved", UI_SETUP_ERR_MOVED},         {"mismatch", UI_SETUP_ERR_MISMATCH},
-        {"space", UI_SETUP_ERR_SPACE}};
+        {"space", UI_SETUP_ERR_SPACE},         {"fsr4", UI_SETUP_ERR_FSR4}};
     char why[600];
     snprintf(why, sizeof why, "%s", st.error);
     for (const auto &w : kWhy)
@@ -318,7 +342,7 @@ static void start(void) {
     W.t0 = SDL_GetTicks(), W.t1 = 0;
     W.note[0] = 0;
     SDL_CreateDirectory(W.folder);
-    setup_start(W.exe_dir, W.folder, W.source);
+    setup_start(W.exe_dir, W.folder, W.source, W.fsr4);
 }
 
 // ---- the pages of the right side
@@ -356,7 +380,7 @@ static void page_choose(const SetupState &st) {
                UI_SETUP_CHOOSE_GAME)) {
         W.picking = true;
         browse_dialog(W.win, BROWSE_FILE, menu_text(UI_SETUP_CHOOSE_GAME), nullptr, "Switch 2 package (.nup)", "nup;nx",
-                      picked, nullptr);
+                      picked, (void *)(intptr_t)PICK_SOURCE);
     }
     if (choice(2, UI_SETUP_FOLDER, W.folder, "", UI_LAUNCH_PICK)) {
         W.picking = true;
@@ -367,11 +391,26 @@ static void page_choose(const SetupState &st) {
             if (!sep || sep == at) break;
             *sep = 0;
         }
-        browse_dialog(W.win, BROWSE_FOLDER, menu_text(UI_SETUP_FOLDER), at, nullptr, nullptr, picked, W.folder);
+        browse_dialog(W.win, BROWSE_FOLDER, menu_text(UI_SETUP_FOLDER), at, nullptr, nullptr, picked,
+                      (void *)(intptr_t)PICK_FOLDER);
     }
+#ifndef _WIN32
+    if (choice(3, UI_SETUP_FSR4, W.fsr4, menu_text(W.fsr4_kept ? UI_SETUP_FSR4_KEPT : UI_SETUP_FSR4_NONE),
+               UI_LAUNCH_PICK)) {
+        W.picking = true;
+        browse_dialog(W.win, BROWSE_FOLDER, menu_text(UI_SETUP_FSR4), W.fsr4[0] ? W.fsr4 : nullptr, nullptr, nullptr,
+                      picked, (void *)(intptr_t)PICK_FSR4);
+    }
+    if (W.fsr4_note[0]) wrapped(LOOK_WARN, W.fsr4_note);
+    if (W.fsr4[0]) {
+        if (ImGui::Button(menu_text(UI_SETUP_FSR4_CLEAR))) W.fsr4[0] = 0;
+        ImGui::SameLine();
+    }
+#endif
     if (ImGui::Button(menu_text(UI_SETUP_LOOSE))) {   // exefs/ and romfs/ folders instead of one file
         W.picking = true;
-        browse_dialog(W.win, BROWSE_FOLDER, menu_text(UI_SETUP_LOOSE), nullptr, nullptr, nullptr, picked, nullptr);
+        browse_dialog(W.win, BROWSE_FOLDER, menu_text(UI_SETUP_LOOSE), nullptr, nullptr, nullptr, picked,
+                      (void *)(intptr_t)PICK_SOURCE);
     }
     ImGui::Dummy(ImVec2(0, 4 * s));
     if (!setup_available(W.exe_dir)) wrapped(LOOK_BAD, menu_text(UI_LAUNCH_NO_TOOLS));
@@ -575,6 +614,7 @@ int setup_window_run(void) {
     // tests: the choices and the build without a click
     if (const char *e = getenv("FZFR_SETUP_SOURCE")) snprintf(W.source, sizeof W.source, "%s", e);
     if (const char *e = getenv("FZFR_SETUP_FOLDER")) set_folder(e);
+    if (const char *e = getenv("FZFR_SETUP_FSR4")) set_fsr4(e);
     if (!W.shot_at || getenv("FZFR_SETUP_FIND")) finddumps_start(W.exe_dir, "");
     if (getenv("FZFR_SETUP_GO")) start();
     bool was_running = false, shown = false;
@@ -595,7 +635,8 @@ int setup_window_run(void) {
             if (e.type == W.picked) {
                 W.picking = false;
                 if (const char *path = (const char *)e.user.data1) {
-                    if (e.user.code) set_folder(path);
+                    if (e.user.code == PICK_FOLDER) set_folder(path);
+                    else if (e.user.code == PICK_FSR4) set_fsr4(path);
                     else snprintf(W.source, sizeof W.source, "%s", path);
                 }
                 SDL_free(e.user.data1);

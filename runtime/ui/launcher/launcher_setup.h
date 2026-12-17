@@ -19,7 +19,8 @@ typedef struct {
 int setup_available(const char *exe_dir);   // the Python and the script are there
 // The package's Python and tools/<rel> (import.py), for pages that run scripts like the setup does.
 int setup_tool(const char *exe_dir, const char *rel, char *python, char *script, size_t cap);
-// Starts building source (a package or the folder with exefs/ and romfs/) into game_dir.
-void setup_start(const char *exe_dir, const char *game_dir, const char *source);
+// Starts building source (a package or the folder with exefs/ and romfs/) into game_dir. fsr4 (Linux; NULL or empty:
+// none): the player's FSR 4 library or the folder it is in, copied into the game and made its upscaler.
+void setup_start(const char *exe_dir, const char *game_dir, const char *source, const char *fsr4);
 void setup_cancel(void);
 SetupState setup_state(void);                // a copy, any time
