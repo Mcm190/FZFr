@@ -22,7 +22,7 @@ program — **no emulator, no JIT, and no external emulator host**.
 - **Native PC Runtime**: A lightweight C/C++ runtime implements the console OS, audio, input, and NVN2-to-Vulkan
   layer directly on Windows and Linux.
 
-> [!IMPORTANT]
+> [!IMPORTANT] 
 > **You need your own legally dumped copy of FAST Fusion.** Nothing from the game is in this repository or in the
 > downloads: no code, no art, no music, no keys. FZFr does not download games or decrypt them, and will not work without
 > a copy you made yourself.
