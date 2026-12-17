@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.9
+
+**Fixes a crash at the end of a race with DLSS or FSR 3.1.**
+
+- **The crash.** As a race ended, the game could close with `FATAL: access violation` on the `vk chunks` thread. It happened only some of the time.
+- **The cause.** On the frame where the race ends, the game upscales its picture twice, once at the race's size and once at the smaller size of the results screen. Since 1.0.5, FZFr prepares a frame's drawing on several processor threads. Those two upscales could then run at the same moment and both rebuild the same image, and one undid the other's work halfway through.
+- **The fix.** A frame with more than one upscale is now prepared on one thread. Race frames have one, so they still use several threads and keep the speed of 1.0.5.
+- Nothing to set. Speed and picture are meant to be the same as in 1.0.8.
+
+Reported in [#6](https://github.com/Mcm190/FZFr/issues/6). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, with FSR 3.1 at 1080p. A temporary check in 1.0.8 caught the two upscales on the frame where the race ends. With the fix, a championship race ran through its finish and results into the next race, and the log shows that frame prepared on one thread.
+
+- The crash did not happen on this PC before the fix either, because it depends on timing. The fix has not been confirmed on the PC that reported it. If the game still closes at the end of a race, please attach the whole `fzfr.log`.
+- Not tested with this version: Windows, DLSS, the Steam Deck, NVIDIA and Intel graphics cards, split screen and online races.
+
 ## 1.0.8
 
 **HDR can now be turned off in the menu.**
