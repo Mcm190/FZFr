@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.8
+
+**HDR can now be turned off in the menu.**
+
+- **The problem.** When Windows has HDR on for your display, FZFr shows the game in HDR, and many monitors then switch to their HDR mode. Until now the only way to stop that was to edit `fzfr.ini`.
+- **The fix.** Open the PC settings (**F1**, **Esc**, or both sticks) and go to **Graphics → Screen → HDR**:
+  - **Automatic** (the default) shows the game in HDR when the display is in HDR, as before.
+  - **Off** always shows it in SDR.
+  - The change applies at once, without a restart. A note under Automatic says whether HDR is in use right now.
+- Nothing else changes. Speed and picture are meant to be the same as in 1.0.7.
+
+Reported in [#8](https://github.com/Mcm190/FZFr/issues/8). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT: the new row appears in the Graphics tab with the right note for a display that is not in HDR.
+
+- Switching between HDR and SDR was not tested on an HDR display with this version. The switch uses the same code as the `hdr` setting in `fzfr.ini`, which is unchanged since 1.0.0.
+- Not tested with this version: Windows, the Steam Deck, NVIDIA and Intel graphics cards, split screen and online races.
+
 ## 1.0.7
 
 **Faster when the processor is the limit: about 7% more fps in our test race.**
