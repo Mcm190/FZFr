@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.11
+
+**Improves race performance on Windows by pipelining CPU, replay, and GPU work.**
+
+- **The slowdown.** On Windows, even fast machines could miss 120 fps during races while neither the CPU nor the GPU appeared maxed out (for example, ~110 fps with ~2.3 ms guest CPU, ~2.3 ms replay recording, and ~4.5 ms GPU work).
+- **The cause.** On Linux, `FZFR_EARLY_READ` defaults to `3`, which automatically turned `FZFR_SUBMIT_CATCHUP` off so the game, replay recording, and GPU overlap across frames. On Windows, `FZFR_EARLY_READ` defaults to `0`, which left `FZFR_SUBMIT_CATCHUP` on: every `nvnQueueSubmitCommands` blocked the render thread until both replay recording and GPU execution finished (~72–76% of each frame spent waiting on a fence), adding guest CPU, replay, and GPU times end-to-end instead of overlapping them.
+- **The fix.** `FZFR_SUBMIT_CATCHUP` now defaults to off (`0`) on both Windows and Linux. FAST Fusion already paces pipelining via swapchain acquire waits (`FZFR_ACQUIRE_GPU`), keeps replay within one frame (`FZFR_REPLAY_ASYNC`), and recorded zero early-read waits across Linux race runs. `FZFR_SUBMIT_CATCHUP=1` remains available as an environment override if needed.
+- Nothing to set. Linux performance is unchanged (`FZFR_SUBMIT_CATCHUP` was already off there).
+
+Reported in [#5](https://github.com/Mcm190/FZFr/issues/5). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT at 720p uncapped with `FZFR_EARLY_READ=0` (matching Windows defaults): race frames ran at ~123–143 fps (`7.0–8.1 ms` interval, `0.4–2.1 ms` render-thread fence wait, 1-frame replay overlap) compared to ~72–75 fps (`13.3–13.9 ms` interval, `8.0–8.3 ms` fence wait) with `FZFR_SUBMIT_CATCHUP=1` on the same track, with clean visuals across laps 1–2. Both the Linux and Windows runtimes compiled cleanly with `--werror`.
+
+- Not tested directly on a Windows PC or NVIDIA GPU; if you see any visual glitches on Windows with 1.0.11, please attach `fzfr.log` and check whether `FZFR_SUBMIT_CATCHUP=1` changes it.
+- Not tested with this version: playing on Windows, DLSS, the Steam Deck, NVIDIA and Intel graphics cards, split screen and online races.
+
 ## 1.0.10
 
 **Fixes a random crash during races with FSR 3.1 or DLSS.**
