@@ -358,6 +358,7 @@ void rt_patches_init(void);                                // after ldr_load: sw
 void rt_patch_hosts(void);                                 // before the dispatch table: the host entry points the
                                                            // patch page holds (hostfn_seal)
 void rt_patch_switch(int set, int on);                     // at run time (live settings): each site takes the new code
+void rt_patches_follow_cfg(void);                          // once a present: the sets the Graphics rows switch
                                                            // the next time it runs
 int64_t frame_step_world_us(void);                         // since the first present, -1 before it
 void run_end_ask(void);                                    // ctl exit (diag/run_end.c): the run ends

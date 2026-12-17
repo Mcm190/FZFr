@@ -1718,3 +1718,30 @@ msgstr ""
 msgctxt "UI_SETUP_ERR_FSR4"
 msgid "the FSR 4 library cannot be used: %s"
 msgstr ""
+
+msgctxt "UI_MENU_MOTION_BLUR"
+msgid "Motion blur"
+msgstr ""
+
+msgctxt "UI_MENU_MOTION_BLUR_DESC"
+msgid "The game's blur of the picture at speed. Off keeps every frame sharp. Applies at once."
+msgstr ""
+
+msgctxt "UI_MENU_VIGNETTE"
+msgid "Vignette"
+msgstr ""
+
+msgctxt "UI_MENU_VIGNETTE_DESC"
+msgid ""
+"The game's darkening of the picture's edges. Off keeps the corners as bright as the middle. "
+"Applies at once."
+msgstr ""
+
+msgctxt "UI_MENU_CHROMATIC"
+msgid "Chromatic aberration"
+msgstr ""
+
+msgctxt "UI_MENU_CHROMATIC_DESC"
+msgid ""
+"The game's colour fringes towards the picture's edges, as from a camera lens. Applies at once."
+msgstr ""

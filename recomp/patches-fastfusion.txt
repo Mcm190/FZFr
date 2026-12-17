@@ -71,3 +71,18 @@ site rate main 1871b4 aa0803e0 aa0803e0 941663f3   # mov x0, x8; bl host_impulse
 # Keep the engine's fixed updates running when rendering falls behind. The host writes the engine's draw flag.
 set frameskip FZFR_FRAME_SKIP 1
 site frameskip main fac74 b9006a68 9418952b   # str w8, [x19, #0x68] -> bl host_frame_skip (+ 0x120)
+
+# The game's vignette, chromatic aberration and motion blur, each one a Graphics row (#2). A set takes away what its
+# row shows, so the row's off switches it on (runtime/core/boot/patches.c kShown). Each site gives the effect a strength
+# of 0 in place of its object's field (the script property tables at 0x682a50 and 0x683290), so the shader's term is
+# nothing. C3dFxHdrTonemap's draw fills its uniform block HdrTonemap: vignetteStrength (+0x94) and chromaticScale
+# (+0xb0, the colour fringe's offset, in pixels or of the picture)
+set novignette FZFR_NO_VIGNETTE 0
+site novignette main 24494 bd4096a5 1e2703e5   # ldr s5, [x21, #0x94] -> fmov s5, wzr
+set nochromatic FZFR_NO_CHROMATIC 0
+site nochromatic main 24508 bd40b2a6 1e2703e6   # ldr s6, [x21, #0xb0] -> fmov s6, wzr
+# C3dFxMotionblur's draw (uniform block Motionblur): stretch (+0x40), the blur's length along x and along y. The motion
+# vector passes the upscalers use are other draws and keep running.
+set nomotionblur FZFR_NO_MOTION_BLUR 0
+site nomotionblur main 25160 bd4042c0 1e2703e0   # ldr s0, [x22, #0x40] -> fmov s0, wzr
+site nomotionblur main 25170 bd4042c0 1e2703e0   # the same for y

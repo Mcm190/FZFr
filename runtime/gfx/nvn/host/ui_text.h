@@ -237,7 +237,10 @@ typedef enum {
     // in the game folder already, its button that takes the choice back, MISSING "... %s" (the folder picked), and the
     // setup's error when the library is not one (ERR_FSR4 "... %s": the path; tools/prepare/prepare.py find_fsr4)
     UI_SETUP_FSR4, UI_SETUP_FSR4_NONE, UI_SETUP_FSR4_KEPT, UI_SETUP_FSR4_CLEAR, UI_SETUP_FSR4_MISSING, UI_SETUP_ERR_FSR4,
-    UI_MENU_LAST_ID = UI_SETUP_ERR_FSR4,
+    // the Graphics tab's rows for the game's post effects (settings_tabs.cpp tab_graphics, core/boot/patches.c)
+    UI_MENU_MOTION_BLUR, UI_MENU_MOTION_BLUR_DESC, UI_MENU_VIGNETTE, UI_MENU_VIGNETTE_DESC, UI_MENU_CHROMATIC,
+    UI_MENU_CHROMATIC_DESC,
+    UI_MENU_LAST_ID = UI_MENU_CHROMATIC_DESC,
     UI_TEXT_COUNT
 } UiTextId;
 

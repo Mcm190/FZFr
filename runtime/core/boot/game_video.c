@@ -414,6 +414,7 @@ int game_video_interval(Cpu *c, int interval) {
 }
 
 void game_video_present(void) {
+    rt_patches_follow_cfg();   // the Vignette, Chromatic aberration and Motion blur rows (patches.c)
     if (!V.main) return;
     if (V.forced && atomic_load(&set_up)) memcpy(V.main + UNCHANGED, kUnchanged, sizeof kUnchanged), V.forced = 0;
     unsigned v = cfg_version();

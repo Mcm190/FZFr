@@ -105,6 +105,10 @@ static const CfgRow rows[] = {
     S("TEX_QUALITY", "graphics", "full", "full|half|quarter", RESTART),
     S("DETAIL_DISTANCE", "graphics", "2", "1|1.5|2|3|4", RESTART),
     S("SHADOW_SIZE", "graphics", "console", "console|1024|2048|3072|4096", RESTART),
+    // the game's own post effects, each off with a patch set (patches.c kShown, #2): on as the console shows them
+    S("MOTION_BLUR", "graphics", "1", "0|1", LIVE),
+    S("VIGNETTE", "graphics", "1", "0|1", LIVE),
+    S("CHROMATIC_ABERRATION", "graphics", "1", "0|1", LIVE),
     // Sound, Controls, Menu
     S("VOLUME", "audio", "100", "0..100", LIVE),
     S("AUDIO_CHANNELS", "audio", "auto", "auto|2|6", RESTART),

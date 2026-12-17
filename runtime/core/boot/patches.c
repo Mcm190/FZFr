@@ -17,6 +17,17 @@
 #include "host.h"
 #include "platform/platform.h"
 
+// Sets that take away what a Graphics row shows (patches-fastfusion.txt, #2): the row's off is the set's on. They follow
+// the row at start and while the game runs (rt_patches_follow_cfg), and their own switch (FZFR_NO_*) is not read.
+static const struct { const char *set, *key; } kShown[] = {
+    {"novignette", "FZFR_VIGNETTE"}, {"nochromatic", "FZFR_CHROMATIC_ABERRATION"}, {"nomotionblur", "FZFR_MOTION_BLUR"}};
+
+static const char *shown_key(const char *set) {
+    for (size_t k = 0; k < sizeof kShown / sizeof *kShown; k++)
+        if (!strcmp(set, kShown[k].set)) return kShown[k].key;
+    return NULL;
+}
+
 void rt_patches_init(void) {
     const RtGame *g = rt_game();
     if (!g->npatch_sets) return;
@@ -27,9 +38,10 @@ void rt_patches_init(void) {
     list[0] = 0;
     for (int i = 0; i < g->npatch_sets; i++) {
         const RtPatchSet *s = &g->patch_sets[i];
-        const char *e = cfg_get(s->env);
+        const char *e = cfg_get(s->env), *shown = shown_key(s->name);
         // a set with a row in the settings table takes its default from there; the generated default serves the rest
-        g->patch_on[i] = (uint8_t)(cfg_meta(s->env) ? cfg_bool(s->env) : e && *e ? strcmp(e, "0") != 0 : s->on);
+        if (shown) g->patch_on[i] = (uint8_t)!cfg_bool(shown);
+        else g->patch_on[i] = (uint8_t)(cfg_meta(s->env) ? cfg_bool(s->env) : e && *e ? strcmp(e, "0") != 0 : s->on);
         n += (size_t)snprintf(list + n, sizeof list - n, "%s%s %s", i ? ", " : "", s->name, g->patch_on[i] ? "on" : "off");
         if (n >= sizeof list) n = sizeof list - 1;
     }
@@ -44,4 +56,17 @@ void rt_patch_hosts(void) {
 void rt_patch_switch(int set, int on) {
     const RtGame *g = rt_game();
     if (set >= 0 && set < g->npatch_sets) __atomic_store_n(&g->patch_on[set], (uint8_t)(on != 0), __ATOMIC_RELAXED);
+}
+
+// Once a present (game_video_present): the kShown sets switched as their rows are now, when a setting changed.
+void rt_patches_follow_cfg(void) {
+    static unsigned seen;
+    unsigned v = cfg_version();
+    if (v == seen) return;
+    seen = v;
+    const RtGame *g = rt_game();
+    for (int i = 0; i < g->npatch_sets; i++) {
+        const char *shown = shown_key(g->patch_sets[i].name);
+        if (shown) rt_patch_switch(i, !cfg_bool(shown));
+    }
 }

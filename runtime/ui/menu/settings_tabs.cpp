@@ -318,7 +318,14 @@ static void tab_graphics(float scale) {
     row_render_resolution();
     {
         static const char *const pv[] = {"default", "j", "k", "l", "m"};
-        const char *pn[5] = {menu_text(UI_MENU_DLSS_PRESET_DEFAULT), "J", "K", "L", "M"};
+        // Default names the model it stands for, so K under DLAA reads as NVIDIA's choice beside L and M (#2): the one
+        // NVIDIA's SDK gives the quality mode, as vk_temporal.c's run_upscaler reports it (Performance M, Ultra
+        // Performance L, the others K)
+        const char *tq = cfg_value("FZFR_TEMPORAL_QUALITY");
+        char dflt[64];
+        snprintf(dflt, sizeof dflt, "%s (%c)", menu_text(UI_MENU_DLSS_PRESET_DEFAULT),
+                 !strcmp(tq, "performance") ? 'M' : !strcmp(tq, "ultra") ? 'L' : 'K');
+        const char *pn[5] = {dflt, "J", "K", "L", "M"};
         if (!strcmp(cfg_value("FZFR_TEMPORAL"), "dlss"))
             opt_choice_list("FZFR_DLSS_PRESET", UI_MENU_DLSS_PRESET, pv, pn, 5, UI_MENU_DLSS_PRESET_DESC);
         static const char *const cv[] = {"off", "on"};   // CAS on the upscaler's picture (vk_temporal.c), live
@@ -339,6 +346,10 @@ static void tab_graphics(float scale) {
         const char *names[5] = {menu_text(UI_MENU_ANISO_GAME), "2x", "4x", "8x", "16x"};
         opt_choice_list("FZFR_ANISO", UI_MENU_ANISO, vals, names, 5, UI_MENU_ANISO_DESC);
     }
+    // the game's post effects, live (core/boot/patches.c, #2)
+    opt_toggle("FZFR_MOTION_BLUR", UI_MENU_MOTION_BLUR, UI_MENU_MOTION_BLUR_DESC);
+    opt_toggle("FZFR_VIGNETTE", UI_MENU_VIGNETTE, UI_MENU_VIGNETTE_DESC);
+    opt_toggle("FZFR_CHROMATIC_ABERRATION", UI_MENU_CHROMATIC, UI_MENU_CHROMATIC_DESC);
     opt_group(UI_MENU_GROUP_PERFORMANCE);
     {
         static const char *const vals[] = {"30", "60", "120"};
