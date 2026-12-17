@@ -412,6 +412,24 @@ msgctxt "UI_MENU_PICTURE_FIT_STRETCH"
 msgid "Stretch"
 msgstr ""
 
+msgctxt "UI_MENU_HDR"
+msgid "HDR"
+msgstr ""
+
+msgctxt "UI_MENU_HDR_DESC"
+msgid ""
+"Auto shows the game in HDR when the display is in HDR (on Windows, Use HDR in the display "
+"settings). Off always shows it in SDR, and the display stays in its own mode."
+msgstr ""
+
+msgctxt "UI_MENU_HDR_ACTIVE"
+msgid "in use: HDR"
+msgstr ""
+
+msgctxt "UI_MENU_HDR_INACTIVE"
+msgid "in use: SDR, the display is not in HDR"
+msgstr ""
+
 msgctxt "UI_MENU_SHARPNESS"
 msgid "FSR sharpness"
 msgstr ""

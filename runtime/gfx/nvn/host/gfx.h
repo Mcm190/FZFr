@@ -25,6 +25,7 @@ void gfx_vsync_bind(uint64_t system_event);                // nn::vi vsync event
 float gfx_hdr_headroom(void);   // peak over paper white for the RenoDX programs (gfx_hdr.c); 0: unknown
 int gfx_rdx_patch(uint32_t *w, uint64_t n, uint32_t id, float v);   // a RenoDX program's constant (gfx_rdx.c)
 int gfx_hdr_output(uint16_t *peak, uint16_t *white);       // 1: the window shows HDR10 (peak, paper white nits)
+int gfx_hdr_active(void);   // 1: the swapchain is HDR10 now; no side effects (the menu's HDR row)
 // 1: a game window on the display of that SDL window (the start screen's) would get HDR10: FZFR_HDR is not off and the
 // display is in HDR, or the window system cannot tell (the surface then decides at the start)
 int gfx_hdr_expected(void *sdl_window);

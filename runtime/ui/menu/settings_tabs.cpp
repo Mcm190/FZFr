@@ -131,6 +131,12 @@ static const char *present_note(void) {
     return note;
 }
 
+// The HDR row's note under Auto: whether the window is HDR10 now (gfx_hdr.c follows the display live); NULL under Off.
+static const char *hdr_note(void) {
+    if (!strcmp(cfg_value("FZFR_HDR"), "off")) return nullptr;
+    return menu_text(gfx_hdr_active() ? UI_MENU_HDR_ACTIVE : UI_MENU_HDR_INACTIVE);
+}
+
 // ---- the tabs
 
 // The card the game runs on: FZFR_GPU_INDEX, else the first dedicated one, as the device pick prefers; 0 without a list
@@ -287,6 +293,8 @@ static void tab_graphics(float scale) {
     opt_choice("FZFR_VK_PRESENT", UI_MENU_PRESENT, present, 3, UI_MENU_PRESENT_DESC, present_note());
     static const UiTextId fit[] = {UI_MENU_PICTURE_FIT_KEEP, UI_MENU_PICTURE_FIT_STRETCH};
     opt_choice("FZFR_PICTURE_FIT", UI_MENU_PICTURE_FIT, fit, 2, UI_MENU_PICTURE_FIT_DESC);
+    static const UiTextId hdr[] = {UI_MENU_FPS_AUTO, UI_MENU_PERF_OFF};   // FZFR_HDR auto|off, live (gfx_present.c)
+    opt_choice("FZFR_HDR", UI_MENU_HDR, hdr, 2, UI_MENU_HDR_DESC, hdr_note());
     row_gpu();
     opt_group(UI_MENU_GROUP_RESOLUTION);
     {
