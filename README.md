@@ -3,7 +3,7 @@
   <h1>FZFr</h1>
   <p><strong>A 100% native PC static recompilation of FAST Fusion — no emulator, no JIT</strong></p>
   <p>
-    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.11-ff4d6d?style=flat-square" alt="Release v1.0.11"></a>
+    <a href="https://github.com/Mcm190/FZFr/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.12-ff4d6d?style=flat-square" alt="Release v1.0.12"></a>
     <img src="https://img.shields.io/badge/type-Static%20Recompilation-00c896?style=flat-square" alt="Static Recompilation">
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms: Windows and Linux">
     <img src="https://img.shields.io/badge/graphics-Vulkan%201.3-ac162c?style=flat-square" alt="Vulkan 1.3">
@@ -47,8 +47,8 @@ program — **no emulator, no JIT, and no external emulator host**.
 ## Download and play 
 
 1. Download the setup for your system from [**Releases**](https://github.com/Mcm190/FZFr/releases/latest):
-   - **Windows**: `FZFr-Setup-1.0.11-windows.exe`
-   - **Linux**: `FZFr-Setup-1.0.11-x86_64.AppImage` (`chmod +x` first)
+   - **Windows**: `FZFr-Setup-1.0.12-windows.exe`
+   - **Linux**: `FZFr-Setup-1.0.12-x86_64.AppImage` (`chmod +x` first)
 2. Open it, pick your copy of the game (`.nup` or `exefs/` + `romfs/` folders) and a destination folder, then click **Build**.
 3. When it finishes, click **Play**, or **Desktop shortcut** to add a launcher icon. From then on, run `FZFr` (`FZFr.exe`
    on Windows) directly from that folder — the setup is no longer needed.
@@ -94,7 +94,10 @@ Graphics* row displays your active PC render settings and opens the menu directl
 - Output resolution up to 4K, full screen, window size, VSync, and 30, 60 or 120 fps
 - Aspect ratio: 16:9, 21:9, 32:9 or *Same as window*. On an ultrawide monitor choose *Same as window* to fill it exactly
 - **AMD FSR 3.1** on every graphics card, **FSR 4** and **NVIDIA DLSS** where supported, with Native AA and quality modes
+- On Linux, the setup can build FSR 4 in: choose the folder with your own `amd_fidelityfx_upscaler_vk.so` (AMD
+  publishes no Linux build) on its optional *AMD FSR 4* card
 - Frame generation, sharpening, anisotropic filtering, and HDR
+- Motion blur, vignette and chromatic aberration, each switchable under *Options → Graphics*
 - Key and controller button remapping, stick dead zone, audio volume, and menu language
 
 ## Controls

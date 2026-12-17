@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.12
+
+**Adds switches for motion blur, vignette and chromatic aberration, and lets the Linux setup build FSR 4 in.**
+
+- **Motion blur, Vignette, Chromatic aberration.** New rows under *Options → Graphics* turn off each of the game's own
+  post effects. They apply at once, mid-race, and stay on by default to keep the console's look. Each one sets the
+  effect's strength to 0 where the game hands it to the shader. The motion vectors that DLSS and FSR use keep working.
+- **FSR 4 in the Linux setup.** AMD publishes no FSR 4 library for Linux. The setup window now has an optional
+  *AMD FSR 4* card: choose the folder holding your own `amd_fidelityfx_upscaler_vk.so` (a fsr4-vk build, for example).
+  The build copies it into the game with its licenses and makes FSR 4 the upscaler. On a card that cannot run FSR 4
+  the game still falls back to FSR 3.1. From the command line it is `prepare.py --fsr4 DIR`.
+- **DLSS model names its default.** The DLSS row's *Default* now shows the model it stands for, *Default (K)* under DLAA,
+  Quality and Balanced. Presets J, K, L and M have been selectable there since 1.0.0, once *AI upscaling* is DLSS.
+
+Requested in [#2](https://github.com/Mcm190/FZFr/issues/2). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT. A full setup with the FSR 4 card built a game that
+started with `temporal = fsr4` and ran FSR 4 (4.1.1 FP8) in races. Races were run full screen at 4K with FSR 4 Quality
+(2560x1440 -> 3840x2160): all three switches changed the picture live, at a steady 60 fps and ~9.5 ms GPU work either
+way. Forcing a large strength at each patched site drew an unmistakable vignette and colour split, which confirms
+they are the live ones. Both the Linux and Windows runtimes compiled cleanly with `--werror`.
+
+- Vignette and chromatic aberration are subtle during most races, so their switches change little on many tracks.
+- Not tested with this version: playing on Windows, DLSS, the Steam Deck, NVIDIA and Intel graphics cards, split
+  screen and online races.
+
 ## 1.0.11
 
 **Improves race performance on Windows by pipelining CPU, replay, and GPU work.**
