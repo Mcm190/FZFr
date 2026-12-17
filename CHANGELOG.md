@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.13
+
+**Restores the console's draw distance for trees, rocks and other scenery.**
+
+- **Less pop-in.** Since 1.0.0 the game believed its GPU was overloaded on every PC and cut the distances at which
+  trees, rocks and props change detail and appear to 30% of the console's. Distant scenery popped in close and faded in
+  with a visible dither. The game now reads its real GPU load and keeps the console's full distances.
+
+Reported in [#10](https://github.com/Mcm190/FZFr/issues/10). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, in races on Cuevas del Sol full screen at 4K with FSR 4
+Quality. The game's GPU load reads 3-6% where it read infinite, and its distance multiplier stays at 1.0 where it fell
+to 0.3 within the first lap. The far canyon, its trees and the bridge are now drawn where there was sky. GPU work per
+frame rose from about 7.8 to 9.0 ms, still a steady 60 fps.
+
+- More scenery is drawn, so slower graphics cards and the Steam Deck do a little more work per frame than before.
+- Not tested with this version: playing on Windows, the Steam Deck, NVIDIA and Intel graphics cards, split screen and
+  online races.
+
 ## 1.0.12
 
 **Adds switches for motion blur, vignette and chromatic aberration, and lets the Linux setup build FSR 4 in.**
