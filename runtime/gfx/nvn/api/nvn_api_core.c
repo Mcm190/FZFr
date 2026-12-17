@@ -953,11 +953,11 @@ NVN_API(nvnQueueSubmitCommands) {
         early_watch_submit(f);
         simtrace("sub", f, (uint64_t)n, 0);
     }
-    // FZFR_SUBMIT_CATCHUP (default 1, 0 when FZFR_EARLY_READ waits: Linux; "ab"): the submit returns once its replay and GPU work are done, as on the console,
-    // where the GPU runs a submit right after it and what it writes (timestamps the game decides what to draw with,
-    // among others) is there when the CPU reads it. With the replay ~3 submits behind, trees and cacti flickered dark for
-    // one frame (lf9: 1 such frame with it, ~32 without in the same stretch). It costs ~6 ms a frame (37 against 31 in
-    // the race, lf8-lf9); Adrià chose it over the flicker (06/11/2026). 0: the replay runs behind, as before.
+    // FZFR_SUBMIT_CATCHUP (default 0; 1, "report" or "ab"): when on, the submit returns once its replay and GPU work are
+    // done, as on the console, where the GPU runs a submit right after it and what it writes is there when the CPU reads
+    // it. Left off by default: waiting on every submit serializes guest CPU, replay and GPU work (preventing 120 fps on
+    // Windows where FZFR_EARLY_READ defaults to 0), while FAST Fusion pipelines against acquire waits (FZFR_ACQUIRE_GPU)
+    // and recorded 0 early-read waits across Linux race runs.
     // FZFR_SUBMIT_CATCHUP=report: only submits that report a samples-passed count wait (occlusion queries, whose results
     // the CPU reads back: here they reach memory at the fence, a frame later than on the console). One census line every
     // 1,500 submits.
@@ -973,7 +973,7 @@ NVN_API(nvnQueueSubmitCommands) {
     if (catchup < 0) {
         const char *e = cfg_get("FZFR_SUBMIT_CATCHUP");
         only_reports = e && !strcmp(e, "report");
-        catchup = only_reports ? 1 : rt_knob("SUBMIT_CATCHUP", mem_early_waits() ? "0" : "1");
+        catchup = only_reports ? 1 : rt_knob("SUBMIT_CATCHUP", "0");
         rt_log("nvn: submits wait for their replay and GPU work%s (FZFR_SUBMIT_CATCHUP)",
                !catchup ? ": off" : catchup == 2 ? " in the B blocks" : only_reports ? " when they report samples passed" : "");
     }
