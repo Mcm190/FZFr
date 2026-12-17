@@ -643,7 +643,7 @@ NVN_API(nvnWindowFinalize) { (void)c; }
 NVN_API(nvnWindowSetPresentInterval) {
     win_t *o = WN(c);
     int v = (int)arg_x(c, 1);
-    if (!(v = game_video_interval(c, v))) return;
+    if (!(v = game_video_interval(c, v, o->interval))) return;
     // the first changes only: the game's own choice alternates 1 and 2 at 30-60 fps, 1269 lines in a run (fl124a);
     // game.c's speed lines count the changes after
     static unsigned logged;

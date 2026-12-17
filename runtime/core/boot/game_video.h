@@ -8,7 +8,8 @@ extern "C" {
 // out_w x out_h has FZFR_ASPECT's shape
 typedef struct { int out_w, out_h, render_w, render_h, mode, fps; } GameVideo;   // mode: 2 low .. 5 ultra
 void game_video_file(void *data, uint64_t offset, uint64_t size);   // what the game read of one of its files
-int game_video_interval(Cpu *c, int interval);   // nvnWindowSetPresentInterval's: the interval meant, 0 none
+int game_video_interval(Cpu *c, int interval, int now);   // nvnWindowSetPresentInterval's (now: the window's): the
+                                                          // interval meant, 0 none
 void game_video_hosts(uint64_t page);            // the host functions the code patches call, in the patch page
 void game_video_present(void);                   // every present: a changed setting reaches the game
 int game_video_render_size(const char *quality, int *w, int *h);   // what a FZFR_TEMPORAL_QUALITY draws at now; 0 unknown

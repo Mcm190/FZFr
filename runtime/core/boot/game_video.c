@@ -394,14 +394,19 @@ static uint8_t *module_at(const Cpu *c, uint32_t at) {
     return (uint8_t *)(uintptr_t)(*(const uint64_t *)(uintptr_t)(c->x[29] - 8) - at);
 }
 
-int game_video_interval(Cpu *c, int interval) {
+int game_video_interval(Cpu *c, int interval, int now) {
     if (interval < PANEL || interval > TWICE) return interval;
-    *(int32_t *)(uintptr_t)(c->x[0] - DEVICE_WINDOW + DEVICE_INTERVAL) = 0;   // the next marker comes through too
+    // The device keeps the interval in effect, not the marker, so the next marker comes through too. The engine also
+    // divides its GPU load by it (CGameEngine::GetGpuPercent): a 0 there read as an infinite load, and the scripts'
+    // sGpuLodMul cut the distances of every track's trees and rocks to its least, 0.3 of the console's (#10).
+    int32_t *kept = (int32_t *)(uintptr_t)(c->x[0] - DEVICE_WINDOW + DEVICE_INTERVAL);
     if (interval == OPEN_MENU || interval == PANEL) {
+        *kept = now > 0 ? now : 1;
         V.menu = module_at(c, interval == PANEL ? CALL_PANEL : CALL_MENU);
         if (interval == OPEN_MENU) menu_open_graphics();
         return 0;
     }
+    *kept = interval == ONCE ? 1 : 2;
     if (!V.main) {
         uint64_t top = *(const uint64_t *)(uintptr_t)c->x[25], vars = *(const uint64_t *)(uintptr_t)c->x[24];
         int64_t at = (int64_t)top - *(const int32_t *)(uintptr_t)c->x[23] - SAVED_VAR;
