@@ -342,9 +342,21 @@ static void publish(int upto) {
 // Ops the walk cannot leave once chunks are handed out, counted first (one pass over the submission, no state): a
 // samples-passed report or reset (serial), the queue switches (cuts kept for them) and the arrays' sizes (no realloc
 // while threads read them); it notes the texture slots for the check ahead, too. 0: the submission stays serial.
+// More than one game upscale (a copy with up set) keeps it serial too: each rebuilds the upscaler's own images when
+// its size differs (vk_temporal.c own_image_x), and two on chunk threads at once rebuilt the same one, one clearing
+// it while the other was inside vmaCreateImage: a NULL allocation bound, an access violation in VMA's
+// BindImageMemory (#6, 1.0.7). The game sends two in the frame where a race ends and the picture becomes 0.9 as
+// tall (1920x972 at 1080p; seen 17/12/2026 in a championship race with FSR 3.1); a race frame has one, which still
+// goes in a chunk.
+static int two_upscales(void) {
+    static int told;
+    if (told++ < 4) rt_log("vk: replay chunks: a submission with two game upscales recorded on one thread");
+    return P.n_serial[WHY_TEMPORAL]++, 0;
+}
 static int prescan(const Pos *from, const uint64_t *handles, int n, int *nupd, int *ncond, int *nqueue) {
     Pos p = *from;
     uint64_t oq = 0;
+    int ups = 0;
     *nupd = *ncond = *nqueue = 0;
     P.pre_draws = 0;
     while (settle(&p, handles, n)) {
@@ -354,6 +366,9 @@ static int prescan(const Pos *from, const uint64_t *handles, int n, int *nupd, i
         switch (h->op) {
         case OP_UPDATE_UB: ++*nupd; break;
         case OP_RENDER_COND: ++*ncond; break;
+        case OP_COPY_T2T:
+            if (((const p_copy_t2t *)nvn_op_payload(h))->up && ++ups > 1) return two_upscales();
+            break;
         case OP_QUEUE:
             if (oq) return P.n_serial[WHY_QUEUE]++, 0;   // the next chunk starts there, inside a pair
             ++*nqueue;
@@ -584,6 +599,7 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
     if (P.precheck && !P.pipe_now)
         for (int s = 0; s < NVN_BIND_STAGES; s++) tid_note(ex0->tex[s], NVN_TEX_SLOTS);
     Pos p = {0, 0, nvn_op_first(handles[0]), {0}};
+    int ups = 0;   // game upscales: two keep the submission serial (prescan's rule, for the walk without it)
     chunk_add(&p, w);
     vk_exec_shadow_walk(&P.shc, NULL, VK_SHADOW_BEGIN);
     int draws = 0, in_chunk = 0;
@@ -708,8 +724,12 @@ static int plan(const VkExec *ex0, const uint64_t *handles, int n, int C) {
                     P.plan_ops++, in_chunk = 0, chunk_add(&p, w), P.plan_ops--, P.n_inpass += !P.cut;
                     P.n_costcut += (uint64_t)by_cost;
                 }
-            } else if (!vk_exec_state_op(w, h->op, a) && !vk_exec_bind_state(w, h->op, a)) {
-                vk_exec_xfer_state(w, h->op, a);
+            } else {
+                // With FZFR_REPLAY_PAR_PIPE the prescan has ruled this out already (a bail here would come after
+                // chunks are out); a head's upscale is recorded before any chunk, so it does not count
+                if (h->op == OP_COPY_T2T && !P.pipe_now && ((const p_copy_t2t *)a)->up && ++ups > 1)
+                    return bail(WHY_TEMPORAL);
+                if (!vk_exec_state_op(w, h->op, a) && !vk_exec_bind_state(w, h->op, a)) vk_exec_xfer_state(w, h->op, a);
             }
         }
         if (P.head_now && vk_exec_op(P.ex, h)) vk_exec_drew(P.ex);

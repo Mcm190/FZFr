@@ -699,7 +699,9 @@ static float halton(uint32_t i, uint32_t b) {
     return r;
 }
 
-int vk_tmp_in_order(void) { return 0; }   // the whole upscale is one copy op (vk_tmp_game_upscale): no state between draws
+// The whole upscale is one copy op (vk_tmp_game_upscale): no state between draws. A submission with two of them stays
+// serial all the same (vk_exec_par.c prescan): both would rebuild the upscaler's images at once.
+int vk_tmp_in_order(void) { return 0; }
 
 void vk_tmp_viewport(const VkExec *ex, VkViewport *v) {
     (void)ex;
