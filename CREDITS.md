@@ -2,7 +2,7 @@
 
 ## mkw-recomp
 
-FZFr started from [mkw-recomp](https://github.com/adriadam10/mkw-recomp) by Adrià
+FZFr started from [mkw-recomp](https://github.com/adriadam10/mkw-recomp) by Adrià 
 ([@adriadam10](https://github.com/adriadam10)), at commit `ae0b507`. The generator in `recomp/`, the runtime in `runtime/`,
 the shader translator in `sm86/`, the tools in `tools/`, the in-game menu and its translations in `i18n/` are that
 project's work, changed here for FAST Fusion. MIT licence: [LICENSE.mkw-recomp](LICENSE.mkw-recomp).
