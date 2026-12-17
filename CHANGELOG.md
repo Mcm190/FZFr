@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.10
+
+**Fixes a random crash during races with FSR 3.1 or DLSS.**
+
+- **The crash.** Partway through a race, the game could close with `FATAL: access violation` on the `vk recorder` thread (reading address `0x130` inside the graphics driver during `vkCmdEndRendering`). It happened only when two threads hit a narrow timing window.
+- **The cause.** Since 1.0.5, FZFr prepares a frame's drawing across several processor threads while the main replay thread forwards its own part to the `vk recorder` thread. When a worker thread ran the FSR 3.1 or DLSS upscale on its own command buffer, it suspended a single process-wide recorder flag shared with the replay thread. If that happened right as the replay thread finished its first part, the replay thread could skip waiting for `vk recorder` to drain before closing the command buffer and starting the next one, leaving `vk recorder` to call `vkCmdEndRendering` on an ended or empty command buffer.
+- **The fix.** The recorder's active flag is now per thread, so suspending and resuming the recorder only affects the thread that actually owns it and is a no-op on worker threads.
+- Nothing to set. Speed and picture are meant to be the same as in 1.0.9.
+
+Reported in [#9](https://github.com/Mcm190/FZFr/issues/9). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, with FSR 3.1 at 1080p. A temporary check on 1.0.9 caught chunk worker threads calling `rec_suspend` over 3,800 times and clearing the replay thread's flag before `rec_end` over 900 times in 25 seconds of racing. With the fix, a full 3-lap championship race ran through results into the next track (over 40,000 FSR 3.1 frames) without error, a separate Vulkan validation run logged no threading or render-pass errors, and the Windows runtime cross-compiled cleanly.
+
+- The crash itself depends on narrow timing and did not happen on this PC before the fix; it has not been verified on the Windows / NVIDIA PC that reported it. If the game still closes during a race, please attach the whole `fzfr.log`.
+- Not tested with this version: playing on Windows, DLSS, the Steam Deck, NVIDIA and Intel graphics cards, split screen and online races.
+
 ## 1.0.9
 
 **Fixes a crash at the end of a race with DLSS or FSR 3.1.**
