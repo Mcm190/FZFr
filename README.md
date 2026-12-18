@@ -27,7 +27,7 @@ program — **no emulator, no JIT, and no external emulator host**.
 > downloads: no code, no art, no music, no keys. FZFr does not download games or decrypt them, and will not work without
 > a copy you made yourself.
 
-![FAST Fusion running natively on PC at 4K through FZFr](docs/images/gameplay.png) 
+![FAST Fusion running natively on PC at 4K through FZFr](docs/images/gameplay.png)
 
 ## Features 
 
