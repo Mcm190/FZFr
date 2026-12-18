@@ -350,6 +350,11 @@ static void tab_graphics(float scale) {
     opt_toggle("FZFR_MOTION_BLUR", UI_MENU_MOTION_BLUR, UI_MENU_MOTION_BLUR_DESC);
     opt_toggle("FZFR_VIGNETTE", UI_MENU_VIGNETTE, UI_MENU_VIGNETTE_DESC);
     opt_toggle("FZFR_CHROMATIC_ABERRATION", UI_MENU_CHROMATIC, UI_MENU_CHROMATIC_DESC);
+    {   // the share of the console's scenery distances, from the next race (core/boot/patches.c draw_distance, #10)
+        static const char *const vals[] = {"30", "50", "75", "100"};
+        const char *names[4] = {"30 %", "50 %", "75 %", menu_text(UI_MENU_DRAW_DISTANCE_CONSOLE)};
+        opt_choice_list("FZFR_DRAW_DISTANCE", UI_MENU_DRAW_DISTANCE, vals, names, 4, UI_MENU_DRAW_DISTANCE_DESC);
+    }
     opt_group(UI_MENU_GROUP_PERFORMANCE);
     {
         static const char *const vals[] = {"30", "60", "120"};

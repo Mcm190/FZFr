@@ -109,6 +109,9 @@ static const CfgRow rows[] = {
     S("MOTION_BLUR", "graphics", "1", "0|1", LIVE),
     S("VIGNETTE", "graphics", "1", "0|1", LIVE),
     S("CHROMATIC_ABERRATION", "graphics", "1", "0|1", LIVE),
+    // the share of the console's distances at which trees, rocks and other scenery change detail and go (patches.c
+    // draw_distance, #10): 100 as the console draws them
+    S("DRAW_DISTANCE", "graphics", "100", "30|50|75|100", LIVE),
     // Sound, Controls, Menu
     S("VOLUME", "audio", "100", "0..100", LIVE),
     S("AUDIO_CHANNELS", "audio", "auto", "auto|2|6", RESTART),

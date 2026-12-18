@@ -1678,3 +1678,17 @@ msgctxt "UI_MENU_CHROMATIC_DESC"
 msgid ""
 "The game's colour fringes towards the picture's edges, as from a camera lens. Applies at once."
 msgstr ""
+
+msgctxt "UI_MENU_DRAW_DISTANCE"
+msgid "Draw distance"
+msgstr ""
+
+msgctxt "UI_MENU_DRAW_DISTANCE_DESC"
+msgid ""
+"How far away trees, rocks and other scenery are drawn and keep their detail. Lower is a little "
+"easier on the graphics card, with simpler trees and more pop-in. Applies from the next race."
+msgstr ""
+
+msgctxt "UI_MENU_DRAW_DISTANCE_CONSOLE"
+msgid "Console (100 %)"
+msgstr ""

@@ -28,11 +28,24 @@ static const char *shown_key(const char *set) {
     return NULL;
 }
 
+// The Draw distance row's factor, which the drawdistance set's sites multiply ComInstance's static LOD distance multiply
+// by (patches-fastfusion.txt, #10): a float in the patch page. An instance reads it as it sets its LOD up, so a change
+// reaches the scenery of the next race
+#define DRAW_DISTANCE 0x800
+
+static void draw_distance(const RtGame *g) {
+    float f = (float)cfg_int_in("FZFR_DRAW_DISTANCE", 30, 100) / 100;
+    uint32_t bits;
+    memcpy(&bits, &f, sizeof bits);
+    __atomic_store_n((uint32_t *)(uintptr_t)(g->patch_page + DRAW_DISTANCE), bits, __ATOMIC_RELAXED);
+}
+
 void rt_patches_init(void) {
     const RtGame *g = rt_game();
     if (!g->npatch_sets) return;
     if (!plat_mem_commit(g->patch_page, 0x1000))
         rt_fatal("patches: cannot commit the patch page at %#llx", (unsigned long long)g->patch_page);
+    draw_distance(g);
     char list[512];
     size_t n = 0;
     list[0] = 0;
@@ -58,13 +71,15 @@ void rt_patch_switch(int set, int on) {
     if (set >= 0 && set < g->npatch_sets) __atomic_store_n(&g->patch_on[set], (uint8_t)(on != 0), __ATOMIC_RELAXED);
 }
 
-// Once a present (game_video_present): the kShown sets switched as their rows are now, when a setting changed.
+// Once a present (game_video_present): the kShown sets switched as their rows are now, and the draw distance's factor,
+// when a setting changed.
 void rt_patches_follow_cfg(void) {
     static unsigned seen;
     unsigned v = cfg_version();
     if (v == seen) return;
     seen = v;
     const RtGame *g = rt_game();
+    if (g->npatch_sets) draw_distance(g);
     for (int i = 0; i < g->npatch_sets; i++) {
         const char *shown = shown_key(g->patch_sets[i].name);
         if (shown) rt_patch_switch(i, !cfg_bool(shown));

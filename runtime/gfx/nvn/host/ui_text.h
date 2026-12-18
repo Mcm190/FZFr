@@ -240,7 +240,10 @@ typedef enum {
     // the Graphics tab's rows for the game's post effects (settings_tabs.cpp tab_graphics, core/boot/patches.c)
     UI_MENU_MOTION_BLUR, UI_MENU_MOTION_BLUR_DESC, UI_MENU_VIGNETTE, UI_MENU_VIGNETTE_DESC, UI_MENU_CHROMATIC,
     UI_MENU_CHROMATIC_DESC,
-    UI_MENU_LAST_ID = UI_MENU_CHROMATIC_DESC,
+    // the Graphics tab's Draw distance row (settings_tabs.cpp tab_graphics, core/boot/patches.c draw_distance, #10) and
+    // the name of its 100 %
+    UI_MENU_DRAW_DISTANCE, UI_MENU_DRAW_DISTANCE_DESC, UI_MENU_DRAW_DISTANCE_CONSOLE,
+    UI_MENU_LAST_ID = UI_MENU_DRAW_DISTANCE_CONSOLE,
     UI_TEXT_COUNT
 } UiTextId;
 

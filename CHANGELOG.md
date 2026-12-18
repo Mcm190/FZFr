@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.14
+
+**Adds a Draw distance setting for weaker graphics cards.**
+
+- **Draw distance.** A new row under *Options → Graphics* lowers the distances at which trees, rocks and other scenery
+  are drawn and keep their detail: 75%, 50% or 30% of the console's. The default stays at the console's full distances.
+  Lower values mean simpler trees and more pop-in. A change applies from the next race, or when you retry one.
+
+Requested in [#10](https://github.com/Mcm190/FZFr/issues/10). Thank you!
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, in Time Attack on one track at 4K with FSR 4 Quality.
+Over the same 40 seconds, GPU work per frame was 8.46 ms at the console's distances, 8.36 ms at 50% and 8.26 ms at 30%,
+one run each.
+
+- Expect a small gain: about 2% at 30% in this test. Render resolution and Quality are the first settings to lower.
+  The gain on slower graphics cards and on other tracks was not measured.
+- The new row is in English in every menu language for now.
+- Not tested with this version: playing on Windows, the Steam Deck, NVIDIA and Intel graphics cards, split screen and
+  online races.
+
 ## 1.0.13
 
 **Restores the console's draw distance for trees, rocks and other scenery.**

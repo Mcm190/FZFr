@@ -86,3 +86,14 @@ site nochromatic main 24508 bd40b2a6 1e2703e6   # ldr s6, [x21, #0xb0] -> fmov s
 set nomotionblur FZFR_NO_MOTION_BLUR 0
 site nomotionblur main 25160 bd4042c0 1e2703e0   # ldr s0, [x22, #0x40] -> fmov s0, wzr
 site nomotionblur main 25170 bd4042c0 1e2703e0   # the same for y
+
+# Draw distance (Graphics row, #10). ComInstance's static LOD distance multiply is one float (0x6c01e8, through the GOT
+# at 0x6abc18) that the scripts set (sGpuLodMul::processInstanceLodOffset: 1 on the PC; sSkyOcclusion::onCreate: 10, so
+# its capture from above has everything) and the engine's start sets to 1 without them. An instance reads it when it
+# sets its LOD up (as it is made, and ComInstance::resetLod): max(its own floor, +0x98, and the multiply) times its LOD
+# and cull distances. Both of those reads take the multiply times the row's factor, a float the runtime keeps in the
+# patch page at 0x800 (patches.c draw_distance), up to a multiply of 1. From there to 2 the factor fades out, so the
+# sky's 10 stays as it is: m * f + clamp(m - 1, 0, 1) * (m - m * f), without flags (one flag-using word a site).
+set drawdistance FZFR_DRAW_DISTANCE_SCALE 1
+site drawdistance main 7726c bd400101 bd400101 @page:x9 bd480122 1e220822 1e2e1003 1e233824 1e235884 1e2703e5 1e254884 1e223825 1f050881   # ldr s1, [x8], the multiply: s1 = that blend
+site drawdistance main 773c4 bd400101 bd400101 @page:x9 bd480122 1e220822 1e2e1003 1e233824 1e235884 1e2703e5 1e254884 1e223825 1f050881   # the same in resetLod's set-up
