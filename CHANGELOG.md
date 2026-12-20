@@ -74,8 +74,9 @@ without new game code, wrong copies, and starting the game.
 
 - Not tested on an integrated graphics card, an NVIDIA card or Windows. The crash in #13 was not reproduced here.
 - Not tested inside the RecompLauncher app itself, or on the Steam Deck.
-- On Windows, RecompLauncher cannot run the setup by itself yet. Use the setup program as before. The Windows setup was
-  compiled but not run for this version.
+- On Windows, RecompLauncher cannot run the setup by itself yet. Use the setup program as before.
+- The Windows setup's build ran from start to finish under Wine on Linux, but not on a real Windows PC. The fix for #14 was
+  tested there too, with window IDs as large as the ones that failed.
 
 ## 1.0.15
 
