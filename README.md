@@ -13,7 +13,7 @@
 </div>
 
 **FZFr** is a **full static recompilation** that turns your own copy of **FAST Fusion** into a true native x86-64 PC
-program — **no emulator, no JIT, and no external emulator host**.
+program — **no emulator, no JIT, and no external emulator host**. 
 
 - **ARM64 → C → Native x86-64**: Every function in the game's executables (`exefs/`) is statically lifted ahead of time
   into C and compiled with Clang/Zig into a standard native PC binary.
