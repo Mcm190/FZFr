@@ -2,7 +2,30 @@
 
 ## 1.0.16
 
-**RecompLauncher on Linux now sets up, starts and updates FZFr by itself.**
+**Lighter shadows by default, less memory on integrated graphics, and automatic setup in RecompLauncher on Linux.**
+
+### Lower GPU use
+
+- **Shadows are back to the size they had up to 1.0.12.** The game draws smaller shadows when the graphics card is
+  overloaded. Until 1.0.12 a bug made it think that was always the case. Fixing that in 1.0.13 restored the draw distance,
+  but also doubled the width and height of the shadow maps at *Ultra*, which the notes did not say.
+- **New: Shadow resolution.** This row under *Options → Graphics* is set to **Half** by default. Choose **Console** for the
+  sharper shadows of 1.0.13 to 1.0.15. A change applies after a restart.
+- **Check Render resolution too.** It makes a much bigger difference. At a 4K output, *Native* (DLAA) took more than twice
+  the GPU time of *Balanced* in our test.
+
+Reported in [#12](https://github.com/Mcm190/FZFr/issues/12). Thank you!
+
+### Less memory on integrated graphics
+
+- An integrated graphics card uses the PC's own memory. When little is left, FZFr now gives back textures the game no
+  longer uses. It also reserves memory in smaller blocks. This is aimed at the crash with code 70 and the message "Not
+  enough memory for command submission".
+- If the PC is still almost out of memory when the game stops, the end of `fzfr.log` now says so.
+
+Reported in [#13](https://github.com/Mcm190/FZFr/issues/13). Thank you!
+
+### RecompLauncher on Linux
 
 - **Easy Setup.** Pick your copy of the game once. RecompLauncher checks it, builds the game and starts it. You no longer
   choose a build folder or change the program it starts.
@@ -26,9 +49,21 @@ Thanks to the RecompLauncher player who reported this.
 
 ### Testing and limits
 
-Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT by running the unpacked AppImage with the arguments and
-variables RecompLauncher uses: a first build, updates with and without new game code, wrong copies, and starting the game.
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT.
 
+GPU time per frame at the start line of Cuevas del Sol, 4K output, *Ultra*, FSR 3.1:
+
+| Render resolution | 1.0.12 | Console shadows | Half shadows |
+| --- | --- | --- | --- |
+| Balanced | 5.79 ms | 6.77 ms | 5.98 ms |
+| Native | 12.83 ms | 13.96 ms | 13.15 ms |
+
+With the integrated graphics settings forced on, the same race held 6.9 GB of GPU memory in place of 8.5 GB.
+
+RecompLauncher: we ran the unpacked AppImage with the arguments and variables it uses, for a first build, updates with and
+without new game code, wrong copies, and starting the game.
+
+- Not tested on an integrated graphics card, an NVIDIA card or Windows. The crash in #13 was not reproduced here.
 - Not tested inside the RecompLauncher app itself, or on the Steam Deck.
 - On Windows, RecompLauncher cannot run the setup by itself yet. Use the setup program as before. The Windows setup was
   compiled but not run for this version.

@@ -4,6 +4,7 @@
 #include "host.h"
 #include "vk.h"
 #include "vk_tex_internal.h"
+#include "vk_defaults.h"
 #include "platform/platform.h"
 
 // ---------------------------------------------------------------- eviction under VRAM pressure (discrete GPUs)
@@ -148,4 +149,75 @@ void tex_pressure(void) {
                (unsigned long long)(s.allocs >> 20), (unsigned long long)(s.usage >> 20), out,
                (unsigned long long)(freed >> 20), (unsigned long long)(host >> 20), n, (unsigned long long)passes,
                (unsigned long long)n_out, (unsigned long long)(bytes_out >> 20));
+}
+
+// ---------------------------------------------------------------- system RAM running out (integrated GPUs)
+// An integrated GPU's memory is system RAM. FZFR_GPU_MEM_LIMIT's default bounds what the runtime takes of it, but the
+// other programs' share is not known: on a 15 GB PC with 543 MiB left, amdgpu found no memory for a submit, RADV said
+// "Not enough memory for command submission" and reported the device lost, which nothing can recover from (#13). No
+// allocation had failed, so vk_texture_trim had never run, while the textures the game had let go of held 1.2 GiB (a
+// race at 1080 lines, 20/12/2026).
+// So, once a second, the system's free RAM: under the line (vk_default_ram_low_mib), what vk_texture_trim drops when an
+// allocation fails goes before one does. Only entries nothing looked up for a while, as the game takes many back within
+// frames. No spare blocks are held meanwhile (vk_headroom.c), until a quarter over the line is free again.
+// FZFR_RAM_LOW=<MiB>: that line, on any GPU; 0 turns it off.
+#define RAM_PERIOD_NS 1000000000ull
+#define RAM_AFTER_NS 5000000000ull   // after a pass: the images go once the parts sent are done, and the blocks after them
+#define RAM_RELEASED_AGE 120         // submits
+#define RAM_IDLE_AGE 600
+static int ram_low;
+int vk_ram_low(void) { return __atomic_load_n(&ram_low, __ATOMIC_RELAXED); }
+
+void tex_ram_low(void) {
+    static int64_t line = -1;
+    static uint64_t next, passes, all;
+    uint64_t now = plat_now_ns();
+    if (now < next || !line) return;
+    next = now + RAM_PERIOD_NS;
+    VkCtx *c = vk_ctx();
+    if (!c || !c->vma) return;
+    float used, total, proc;
+    plat_mem_info(&used, &total, &proc);
+    if (total <= 0) return;
+    if (line < 0) {
+        const char *e = cfg_get("FZFR_RAM_LOW");
+        int set = e && *e;
+        line = set ? atoll(e) : c->props.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+             ? (int64_t)vk_default_ram_low_mib((uint64_t)total) : 0;
+        if (line < 0) line = 0;
+        if (line) rt_log("vk: textures the game let go of are given back under %lld MiB of free system RAM (FZFR_RAM_LOW)",
+                         (long long)line);
+        if (!line) return;
+    }
+    int64_t left = (int64_t)(total - used);
+    if (left >= line) {
+        if (left >= line + line / 4) __atomic_store_n(&ram_low, 0, __ATOMIC_RELAXED);
+        return;
+    }
+    __atomic_store_n(&ram_low, 1, __ATOMIC_RELAXED);
+    uint64_t bytes = 0;
+    int n = 0;
+    for (Tex *e = rel_head, *after; e; e = after) {
+        after = e->rel_next;
+        if (age_of(e) <= RAM_RELEASED_AGE) continue;
+        bytes += e->rel_bytes, n++;
+        destroy_idle(e);
+    }
+    for (uint32_t i = 0; i < by_key.cap; i++) {
+        Tex *e = by_key.vals ? by_key.vals[i] : NULL;
+        if (!e || !e->alloc || !e->pub.mirrored || e->pub.gpu_owned || e->gpu_dirty || e->released ||
+            age_of(e) <= RAM_IDLE_AGE)
+            continue;
+        VmaAllocationInfo vi = {0};
+        vmaGetAllocationInfo(c->vma, e->alloc, &vi);
+        bytes += vi.size, n++;
+        destroy_idle(e);
+        i--;   // the table shifted an entry into this slot
+    }
+    next = now + RAM_AFTER_NS;
+    all += bytes;
+    if (++passes <= 8 || !(passes & (passes - 1)))
+        rt_log("vk: %lld MiB of system RAM free, under %lld: %d textures given back (%llu MiB; %llu in all), %.2f ms",
+               (long long)left, (long long)line, n, (unsigned long long)(bytes >> 20), (unsigned long long)(all >> 20),
+               (plat_now_ns() - now) / 1e6);
 }

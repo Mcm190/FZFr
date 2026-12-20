@@ -106,3 +106,15 @@ uint64_t vk_default_rt_early_mib(uint32_t lines, uint32_t aspect_w, uint32_t asp
 // MiB of the open world's 1 707 (vr4), and a level 0 is three quarters of its chain. A 6 GB card keeps them: nothing was
 // measured there. Integrated GPUs keep them too: their textures are in the same RAM either way.
 uint32_t vk_default_tex_drop(int discrete, uint64_t vram_mib) { return discrete && vram_mib && vram_mib < 5120 ? 1 : 0; }
+
+// Free system RAM under which an integrated GPU's textures the game let go of are given back (vk_tex_pressure.c
+// tex_ram_low): an eighth of the RAM, 1 to 2 GiB. A 15 GB PC had 543 MiB left when amdgpu could not find memory for a
+// submit and RADV reported the device lost (#13); the cap above bounds the runtime's part alone, not other programs'.
+uint64_t vk_default_ram_low_mib(uint64_t ram_mib) {
+    uint64_t mib = ram_mib / 8;
+    return mib < 1024 ? 1024 : mib > 2048 ? 2048 : mib;
+}
+
+// VMA's blocks: its own 256 MiB on a discrete GPU. A block goes back only once empty, so on an integrated GPU, where the
+// free space inside blocks is RAM other programs lack, 64 (#13).
+uint64_t vk_default_vma_block_mib(int integrated) { return integrated ? 64 : 256; }

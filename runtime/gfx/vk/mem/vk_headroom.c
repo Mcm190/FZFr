@@ -14,6 +14,7 @@
 // Under VRAM pressure no headroom is kept: the spare block counts against the budget that decides whether a pool gets
 // its VRAM mirror (vk_memory.c), so while use plus two blocks passes 85% of the budget the anchor goes and nothing new
 // is allocated.
+// The same while system RAM is short (vk_ram_low).
 // FZFR_VRAM_HEADROOM=0 turns it off.
 
 #include "cfg.h"
@@ -58,7 +59,7 @@ const VmaDeviceMemoryCallbacks *vk_headroom_callbacks(void) {
 
 static VkDeviceSize block_size(const VkCtx *c, uint32_t type) {
     VkDeviceSize heap = c->mem_props.memoryHeaps[c->mem_props.memoryTypes[type].heapIndex].size;
-    return heap <= HR_SMALL_HEAP ? heap / 8 : 256ull << 20;   // VMA's default preferredLargeHeapBlockSize
+    return heap <= HR_SMALL_HEAP ? heap / 8 : c->vma_block;
 }
 
 // VRAM near its budget: what VMA cannot place there spills into system memory, a host-visible type on AMD and Intel,
@@ -104,7 +105,7 @@ static void drop_anchor(const VkCtx *c, uint32_t type) {
 
 static void top_up(const VkCtx *c, uint32_t type) {
     VkDeviceSize block = block_size(c, type);
-    if (!room(c, type, block)) {
+    if (vk_ram_low() || !room(c, type, block)) {
         drop_anchor(c, type);
         return;
     }

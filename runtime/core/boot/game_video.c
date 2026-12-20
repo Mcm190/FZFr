@@ -106,6 +106,17 @@ enum { NSTEPS = sizeof kSteps / sizeof *kSteps };
 static const uint8_t kSpring[16] = {0x81, 4, 0, 9, 0, 118, 0, 12, 0, 0x38, 0xfc, 0xff, 119, 0, 1, 0},
                      kSpringFast[16] = {0x26, 118, 0, 0x91, 0x31, 0xd2, 0x3c, 0x81, 4, 0, 9, 0, 118, 0, 12, 0};   // 0.0256584
 
+// The shadow maps' size (shadowMap.vm). The scripts halve it when the GPU load they read is high: by a share that goes to
+// 0.5 from 90 to 100 % (sShadowCam::sGpuMul), or past 95 % until it is under 85 (resetSize). Until 1.0.12 the load read as
+// infinite, so every PC had the half: 2048 lines at Ultra, where the console's are 4096. They cost 1.1 ms of GPU work in place
+// of 0.35 (RX 9070 XT, Cuevas del Sol, #12). FZFR_SHADOW_SIZE=half, the default: lines any load is over, and
+// the share starts there. console: the scripts as they are.
+static const struct { Const k; float half; } kShadowHalf[] = {
+    {{0x16c6e0, FLT, 0, 0x42c80000}, -1}, {{0x16c6e7, FLT, 1, 0x42b40000}, -2}, {{0x16c75a, FLT, 0, 0x3f800000}, 0.5f},
+    {{0x16caa3, FLT, 0, 0x42be0000}, -1}, {{0x16cabd, FLT, 0, 0x42aa0000}, -2},
+};
+enum { NSHADOW = sizeof kShadowHalf / sizeof *kShadowHalf };
+
 static const Const kSkipOff = {0xd0fe6, INT, 78, 0}, kSkipUltra = {0xd1401, INT, 78, 1};
 
 // The branch that passes over the whole set-up while no setting changed: jz v0 -> end
@@ -159,6 +170,8 @@ static int known_script(void) {
             if (!is_const(k)) return 0;
     for (int i = 0; i < NSTEPS; i++)
         if (!is_const(&kSteps[i].k)) return 0;
+    for (int i = 0; i < NSHADOW; i++)
+        if (!is_const(&kShadowHalf[i].k)) return 0;
     if (!same(SPRING, kSpring, sizeof kSpring)) return 0;
     if (V.base[ROW_PRESS] != 0x2e || strcmp((char *)V.base + STR_INTERVAL + 2, "CGameEngine::SetPresentInterval(int)")) return 0;
     for (size_t i = 0; i < sizeof kPanel / sizeof *kPanel; i++)
@@ -382,6 +395,8 @@ void game_video_file(void *data, uint64_t offset, uint64_t size) {
     put_code(QUALITY_MATHS, kQualitySkip, sizeof kQualitySkip, QUALITY_MATHS + sizeof kQualityMaths);
     put32(PUSH_ONCE + 1, ONCE), put32(PUSH_TWICE + 1, TWICE);
     write_steps(V.base, NSTEPS);
+    if (!strcmp(cfg_value("FZFR_SHADOW_SIZE"), "half"))
+        for (int i = 0; i < NSHADOW; i++) put_const(&kShadowHalf[i].k, bits(kShadowHalf[i].half));
     memcpy(V.base + DT_LOOP, kDtAgain, sizeof kDtAgain);
     patch_row();
     write_row_text(&now_set);

@@ -107,6 +107,7 @@ Graphics* row displays your active PC render settings and opens the menu directl
 - Frame generation, sharpening, anisotropic filtering, and HDR
 - Motion blur, vignette and chromatic aberration, each switchable under *Options → Graphics*
 - Draw distance of trees, rocks and other scenery, from the console's down to 30%
+- Shadow resolution: half by default, or the console's
 - Key and controller button remapping, stick dead zone, audio volume, and menu language
 
 ## Controls

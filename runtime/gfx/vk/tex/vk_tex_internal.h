@@ -200,6 +200,7 @@ void sweep_released(void);
 
 // vk_tex_pressure.c: idle recreatable textures out when VMA's blocks near the live VRAM budget (FZFR_TEX_PRESSURE)
 void tex_pressure(void);   // each submit, the texture lock held
+void tex_ram_low(void);    // the same: textures let go of out when system RAM is short (FZFR_RAM_LOW)
 
 // vk_tex_upload.c: uploads and the freshness checks
 void make_fresh(Tex *e);

@@ -44,6 +44,7 @@ typedef struct VkCtx {
     VkDevice device;
     VkPhysicalDeviceProperties props;
     VkPhysicalDeviceMemoryProperties mem_props;
+    uint64_t vma_block;                     // VMA's block size on heaps over 1 GiB (vk_default_vma_block_mib)
     uint64_t mem_cap_mib;                   // what VMA may allocate (FZFR_GPU_MEM_LIMIT or its default); 0: no cap
     uint32_t gfx_family;                    // graphics + compute + presentation on win32
     uint32_t xfer_family;                   // a transfer-only family when the GPU has one, else gfx_family
@@ -444,6 +445,7 @@ size_t vk_rt_reserve_max_blocks(int discrete, int set_by_user, int blocks);
 // ... and its blocks taken first (a discrete GPU at start): early_blocks from the resolution (vk_default_rt_early_mib).
 size_t vk_rt_reserve_min_blocks(int discrete, int set_by_user, int blocks);
 void vk_headroom_stop(void);   // before vmaDestroyAllocator
+int vk_ram_low(void);          // system RAM is short: no spare blocks (vk_tex_pressure.c tex_ram_low)
 void vk_headroom_drop(void);   // the spare blocks held ahead go (FZFR_TEX_RACE_PURGE)
 int vk_mem_resolve(uint64_t addr, uint64_t size, VkMemSpan *out);   // 1 when all of [addr, addr+size) is backed
 int vk_mem_virt_phys(uint64_t addr, uint64_t *phys);   // virtual pool page at addr: 1 and the GPU address it maps to

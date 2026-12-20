@@ -805,6 +805,10 @@ static int create_device(void) {
                                  .pDeviceMemoryCallbacks = vk_headroom_callbacks()};
     static const VmaVulkanFunctions vf = {.vkAllocateMemory = timed_alloc};   // the rest from VMA's static imports
     ai.pVulkanFunctions = &vf;
+    uint64_t block_mib = vk_default_vma_block_mib(g_vk.props.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU);
+    const char *bl = cfg_get("FZFR_VMA_BLOCK");   // MiB (a measurement)
+    if (bl && mib_setting("FZFR_VMA_BLOCK", bl, NULL) && atoll(bl) >= 16) block_mib = (uint64_t)atoll(bl);
+    g_vk.vma_block = ai.preferredLargeHeapBlockSize = (VkDeviceSize)block_mib << 20;
     // FZFR_GPU_MEM_LIMIT=<MiB>: a cap on what VMA allocates, split over the heaps by size. On an integrated GPU this
     // memory is system RAM outside the process's cgroup (run47: the global OOM killer took other applications), so
     // unset there it is 4096, what every scripted run sets (3072 makes the race black), or more with more RAM, plus the

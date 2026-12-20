@@ -283,7 +283,7 @@ static void row_render_resolution(void) {
     opt_choice_list("FZFR_TEMPORAL_QUALITY", UI_MENU_TEMPORAL_QUALITY, vals, names, 5, UI_MENU_TEMPORAL_QUALITY_DESC);
 }
 
-// Every row here is live: the game's own Graphics option opens this page (core/boot/game_video.c)
+// Every row here but Shadow resolution is live: the game's own Graphics option opens this page (core/boot/game_video.c)
 static void tab_graphics(float scale) {
     opt_begin("##graphics", scale);
     opt_group(UI_MENU_TAB_SCREEN);
@@ -354,6 +354,11 @@ static void tab_graphics(float scale) {
         static const char *const vals[] = {"30", "50", "75", "100"};
         const char *names[4] = {"30 %", "50 %", "75 %", menu_text(UI_MENU_DRAW_DISTANCE_CONSOLE)};
         opt_choice_list("FZFR_DRAW_DISTANCE", UI_MENU_DRAW_DISTANCE, vals, names, 4, UI_MENU_DRAW_DISTANCE_DESC);
+    }
+    {   // from the next start (core/boot/game_video.c kShadowHalf, #12)
+        static const char *const vals[] = {"half", "console"};
+        const char *names[2] = {menu_text(UI_MENU_SHADOW_SIZE_HALF), menu_text(UI_MENU_SHADOW_SIZE_CONSOLE)};
+        opt_choice_list("FZFR_SHADOW_SIZE", UI_MENU_SHADOW_SIZE, vals, names, 2, UI_MENU_SHADOW_SIZE_DESC);
     }
     opt_group(UI_MENU_GROUP_PERFORMANCE);
     {

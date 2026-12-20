@@ -1759,3 +1759,21 @@ msgstr ""
 msgctxt "UI_MENU_DRAW_DISTANCE_CONSOLE"
 msgid "Console (100 %)"
 msgstr ""
+
+msgctxt "UI_MENU_SHADOW_SIZE"
+msgid "Shadow resolution"
+msgstr ""
+
+msgctxt "UI_MENU_SHADOW_SIZE_DESC"
+msgid ""
+"How sharp the shadows are. Half draws a quarter of the shadow pixels: less work for the graphics "
+"card and less video memory, with softer shadow edges."
+msgstr ""
+
+msgctxt "UI_MENU_SHADOW_SIZE_CONSOLE"
+msgid "Console"
+msgstr ""
+
+msgctxt "UI_MENU_SHADOW_SIZE_HALF"
+msgid "Half"
+msgstr ""

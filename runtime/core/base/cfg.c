@@ -105,7 +105,9 @@ static const CfgRow rows[] = {
     S("ANISO", "graphics", "game", "game|2|4|8|16", RESTART),
     S("TEX_QUALITY", "graphics", "full", "full|half|quarter", RESTART),
     S("DETAIL_DISTANCE", "graphics", "2", "1|1.5|2|3|4", RESTART),
-    S("SHADOW_SIZE", "graphics", "console", "console|1024|2048|3072|4096", RESTART),
+    // the shadow maps at the half the game falls back to itself when its GPU load is high, as every PC had them until
+    // 1.0.12, or at the size it gives them else (game_video.c kShadowHalf, #12)
+    S("SHADOW_SIZE", "graphics", "half", "half|console", RESTART),
     // the game's own post effects, each off with a patch set (patches.c kShown, #2): on as the console shows them
     S("MOTION_BLUR", "graphics", "1", "0|1", LIVE),
     S("VIGNETTE", "graphics", "1", "0|1", LIVE),
@@ -333,6 +335,7 @@ static const CfgRow rows[] = {
     K("PUSH_STAGE"),
     K("QUEUE_HOLD_MS"),
     K("QUEUE_WAITS"),
+    K("RAM_LOW"),
     K("RDOC"),
     K("RDOC_DIR"),
     K("RDOC_DLL"),
@@ -408,6 +411,7 @@ static const CfgRow rows[] = {
     K("VK_SSBO_ALIGN"),
     K("VK_SUBGROUP"),
     K("VK_TEX_POOL_MIN"),
+    K("VMA_BLOCK"),
     K("VRAM_HEADROOM"),
     K("VRAM_LOG"),
     K("VRAM_MARGIN"),
