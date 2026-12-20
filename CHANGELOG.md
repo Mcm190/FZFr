@@ -2,7 +2,16 @@
 
 ## 1.0.16
 
-**Lighter shadows by default, less memory on integrated graphics, and automatic setup in RecompLauncher on Linux.**
+**Fixes a Windows setup error, makes shadows lighter by default, uses less memory on integrated graphics, and adds automatic
+setup in RecompLauncher on Linux.**
+
+### Windows setup fixed
+
+- **"Set up failed: the setup stopped" right after pressing Build.** The setup hides a console window when it starts. On some
+  PCs, Windows gave that window an ID too large for the way the setup passed it on, and the setup stopped there. All earlier
+  versions could do this, and it could come and go.
+
+Reported in [#14](https://github.com/Mcm190/FZFr/issues/14). Thank you!
 
 ### Lower GPU use
 

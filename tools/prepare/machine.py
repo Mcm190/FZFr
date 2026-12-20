@@ -182,7 +182,8 @@ def own_children() -> None:
     k32.GetConsoleWindow.restype = wintypes.HWND
     console = k32.GetConsoleWindow()
     if console:
-        ctypes.WinDLL("user32").ShowWindow(console, 0)  # SW_HIDE
+        # As an HWND: a plain number goes as 32 bits, and a handle over that stopped the setup here (#14)
+        ctypes.WinDLL("user32").ShowWindow(wintypes.HWND(console), 0)  # SW_HIDE
     k32.CreateJobObjectW.restype = wintypes.HANDLE
     k32.GetCurrentProcess.restype = wintypes.HANDLE
     job = k32.CreateJobObjectW(None, None)
