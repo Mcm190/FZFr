@@ -12,6 +12,7 @@
 #include <string.h>
 
 #include "cfg.h"
+#include "gamelib.h"
 #include "host.h"
 #include "platform/platform.h"
 #ifdef _WIN32
@@ -1128,8 +1129,12 @@ void cfg_init(void) {
     // RecompLauncher names the folder it keeps a game's data in ({data}, <game>/recompdata) in RECOMPLAUNCHER_DATA,
     // for the game and its setup step, with its Easy Setup or without. With no folder chosen here (FZFR_GAME_DIR, or
     // Choose game folder), the game is built, set and saved there, so one folder holds it however it was started.
+    // Not for a game built in a folder of its own and picked in the launcher as the program to start: its files are
+    // beside it, not there.
     const char *launcher_data = getenv("RECOMPLAUNCHER_DATA");
-    if ((!selected || !*selected) && launcher_data && *launcher_data) selected = launcher_data;
+    char own[sizeof game_dir + sizeof RT_GAME_LIB + 1];
+    snprintf(own, sizeof own, "%s/%s", game_dir, RT_GAME_LIB);
+    if ((!selected || !*selected) && launcher_data && *launcher_data && !plat_file_exists(own)) selected = launcher_data;
     if (selected && *selected) {
         char dir[CFG_GAME_DIR_MAX + 1];
         game_dir_invalid = !resolve_game_dir(selected, dir, sizeof dir);

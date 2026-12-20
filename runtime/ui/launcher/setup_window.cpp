@@ -95,19 +95,32 @@ static SDL_EnumerationResult SDLCALL any_entry(void *any, const char *, const ch
     return SDL_ENUM_SUCCESS;
 }
 
-// The folder to build in: the one picked when it is empty or holds an earlier build, else FZFr inside it, so a click on
+static bool in_folder(const char *name) {
+    char path[1200];
+    join(path, sizeof path, W.folder, name);
+    return SDL_GetPathInfo(path, nullptr);
+}
+
+// The folder to build in. One with a finished game in it has its own copy of the player's exefs/ and romfs/: an update
+// is built from those, so the player does not look for the copy again (another can still be picked).
+static void use_folder(const char *folder) {
+    snprintf(W.folder, sizeof W.folder, "%s", folder);
+    W.built_before = in_folder("setup-state.json");
+    W.fsr4_kept = in_folder(FSR4_LIB);
+    if (!W.source[0] && W.built_before && (in_folder(EXE) || in_folder("setup-ready")) && in_folder("exefs" SEP "main") &&
+        in_folder("romfs"))
+        snprintf(W.source, sizeof W.source, "%s", W.folder);
+}
+
+// A folder the player picked: itself when it is empty or holds an earlier build, else FZFr inside it, so a click on
 // Downloads does not fill Downloads with the game's files.
 static void set_folder(const char *picked) {
-    char state[1200];
-    join(state, sizeof state, picked, "setup-state.json");
+    char path[1200];
+    join(path, sizeof path, picked, "setup-state.json");
     bool used = false;
-    if (!SDL_GetPathInfo(state, nullptr)) SDL_EnumerateDirectory(picked, any_entry, &used);
-    if (used) join(W.folder, sizeof W.folder, picked, "FZFr");
-    else snprintf(W.folder, sizeof W.folder, "%s", picked);
-    join(state, sizeof state, W.folder, "setup-state.json");
-    W.built_before = SDL_GetPathInfo(state, nullptr);
-    join(state, sizeof state, W.folder, FSR4_LIB);
-    W.fsr4_kept = SDL_GetPathInfo(state, nullptr);
+    if (!SDL_GetPathInfo(path, nullptr)) SDL_EnumerateDirectory(picked, any_entry, &used);
+    if (used) join(path, sizeof path, picked, "FZFr");
+    use_folder(used ? path : picked);
 }
 
 // The folder picked for FSR 4: taken when the library is in it (prepare.py checks it is one), else said why not.
@@ -605,8 +618,10 @@ int setup_window_run(void) {
     ImGui_ImplSDL3_InitForSDLRenderer(W.win, W.ren);
     ImGui_ImplSDLRenderer3_Init(W.ren);
     check_gpu();
-    const char *home = SDL_GetUserFolder(SDL_FOLDER_HOME);
-    if (home && *home) {
+    const char *home = SDL_GetUserFolder(SDL_FOLDER_HOME), *launcher = getenv("RECOMPLAUNCHER_DATA");
+    if (launcher && *launcher) {   // started by RecompLauncher without its own setup: the folder it keeps for the game
+        use_folder(launcher);
+    } else if (home && *home) {
         char games[1024];
         join(games, sizeof games, home, "Games" SEP "FZFr");
         set_folder(games);

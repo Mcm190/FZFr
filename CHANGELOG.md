@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.0.16
+
+**RecompLauncher on Linux now sets up, starts and updates FZFr by itself.**
+
+- **Easy Setup.** Pick your copy of the game once. RecompLauncher checks it, builds the game and starts it. You no longer
+  choose a build folder or change the program it starts.
+- **Updates keep everything.** The game, saves and settings stay in `recompdata` inside the launcher's FZFr folder. An
+  update builds from the files kept there, so it does not ask for your copy again. RecompLauncher can also back up your saves.
+- **Settings in the launcher.** Window mode, resolution, aspect ratio, frame rate, VSync, upscaler, render resolution and
+  graphics quality are on the game's page.
+- **Simpler updates without the launcher too.** When the setup finds a finished game in the folder you build in, it uses
+  the game files already there. This works on Windows and Linux.
+
+### If you already use FZFr with RecompLauncher on Linux
+
+The launcher now uses a new folder, so your old saves do not appear there by themselves. Your old folder is not changed.
+
+1. If you picked FZFr under **Manage → Game Executable**, clear that choice. The old program can otherwise say that the
+   game is not in this folder.
+2. Run Easy Setup once.
+3. Before the first **Play**, copy `profile/` and `fzfr.ini` from your old game folder into `recompdata`.
+
+Thanks to the RecompLauncher player who reported this.
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT by running the unpacked AppImage with the arguments and
+variables RecompLauncher uses: a first build, updates with and without new game code, wrong copies, and starting the game.
+
+- Not tested inside the RecompLauncher app itself, or on the Steam Deck.
+- On Windows, RecompLauncher cannot run the setup by itself yet. Use the setup program as before. The Windows setup was
+  compiled but not run for this version.
+
 ## 1.0.15
 
 **Restores the snow on Mori Icepark and Alpine Trust.**

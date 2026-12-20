@@ -1,0 +1,127 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "FAST Fusion (FZFr)",
+  "repo": "Mcm190/FZFr",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your decrypted FAST Fusion 1.4 (.nup, or a folder with exefs and romfs)",
+      "help": "The game with its 1.4 update (v262144).",
+      "formats": [{ "type": "file", "extensions": ["nup"] }, { "type": "folder" }],
+      "check": { "nup_build_id": "e76e60ef4fe21dec", "ids": ["040041E0212AE"] }
+    }
+  ],
+  "start": {
+    "program": ["FZFr-Setup-x86_64.AppImage"]
+  },
+  "prepare": {
+    "program": ["FZFr-Setup-x86_64.AppImage"],
+    "args": ["--recomplauncher", "--game", "{data}", "--source={input:game}"],
+    "label": "Build the game from your copy",
+    "done": ["{data}/setup-ready", "{data}/fzfrgame.so", "{data}/fzfrgame.id", "{data}/exefs/main", "{data}/romfs",
+             "{data}/spirv/shaders.pack"],
+    "keeps_copy": true
+  },
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/fzfr.ini" }] }
+  ],
+  "saves": ["{data}/profile"],
+  "folders": {
+    "game": [{ "path": "{data}/romfs" }],
+    "logs": [{ "path": "{data}/logs" }]
+  },
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Window mode",
+      "choices": [
+        { "label": "Windowed", "set": { "display/fullscreen": "0" } },
+        { "label": "Fullscreen", "set": { "display/fullscreen": "1" } }
+      ],
+      "defaults": { "display/fullscreen": "0" }
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "Automatic follows your screen.",
+      "choices": [
+        { "label": "Automatic", "set": { "display/resolution": "auto" } },
+        { "label": "720p", "set": { "display/resolution": "720" } },
+        { "label": "900p", "set": { "display/resolution": "900" } },
+        { "label": "1080p", "set": { "display/resolution": "1080" } },
+        { "label": "1440p", "set": { "display/resolution": "1440" } },
+        { "label": "4K", "set": { "display/resolution": "2160" } }
+      ],
+      "defaults": { "display/resolution": "auto" }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "help": "Wider than 16:9 shows more of the track on both sides.",
+      "choices": [
+        { "label": "16:9", "set": { "display/aspect": "16:9" } },
+        { "label": "Same as window", "set": { "display/aspect": "window" } },
+        { "label": "21:9", "set": { "display/aspect": "21:9" } },
+        { "label": "32:9", "set": { "display/aspect": "32:9" } }
+      ],
+      "defaults": { "display/aspect": "16:9" }
+    },
+    {
+      "id": "fps",
+      "label": "Frame rate",
+      "choices": [
+        { "label": "30", "set": { "display/fps": "30" } },
+        { "label": "60", "set": { "display/fps": "60" } },
+        { "label": "120", "set": { "display/fps": "120" } }
+      ],
+      "defaults": { "display/fps": "60" }
+    },
+    {
+      "id": "present",
+      "label": "VSync",
+      "help": "Mailbox has low latency without tearing. Immediate may tear.",
+      "choices": [
+        { "label": "Mailbox", "set": { "display/vk_present": "mailbox" } },
+        { "label": "VSync", "set": { "display/vk_present": "fifo" } },
+        { "label": "Immediate", "set": { "display/vk_present": "immediate" } }
+      ],
+      "defaults": { "display/vk_present": "mailbox" }
+    },
+    {
+      "id": "temporal",
+      "label": "Upscaler",
+      "help": "FSR 3.1 works on every graphics card. DLSS needs an NVIDIA RTX card.",
+      "choices": [
+        { "label": "Off", "set": { "display/temporal": "off" } },
+        { "label": "AMD FSR 3.1", "set": { "display/temporal": "fsr3" } },
+        { "label": "NVIDIA DLSS", "set": { "display/temporal": "dlss" } }
+      ],
+      "defaults": { "display/temporal": "fsr3" }
+    },
+    {
+      "id": "temporal_quality",
+      "label": "Render resolution",
+      "help": "Lower modes are faster and softer.",
+      "choices": [
+        { "label": "Native", "set": { "display/temporal_quality": "native" } },
+        { "label": "Quality", "set": { "display/temporal_quality": "quality" } },
+        { "label": "Balanced", "set": { "display/temporal_quality": "balanced" } },
+        { "label": "Performance", "set": { "display/temporal_quality": "performance" } },
+        { "label": "Ultra Performance", "set": { "display/temporal_quality": "ultra" } }
+      ],
+      "defaults": { "display/temporal_quality": "native" }
+    },
+    {
+      "id": "quality",
+      "label": "Graphics quality",
+      "choices": [
+        { "label": "Low", "set": { "graphics/quality": "low" } },
+        { "label": "Medium", "set": { "graphics/quality": "medium" } },
+        { "label": "High", "set": { "graphics/quality": "high" } },
+        { "label": "Ultra", "set": { "graphics/quality": "ultra" } }
+      ],
+      "defaults": { "graphics/quality": "ultra" }
+    }
+  ]
+}

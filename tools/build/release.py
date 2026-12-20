@@ -3,6 +3,8 @@ file the player opens, FZFr-Setup-<version>-x86_64.AppImage on Linux and FZFr-Se
 Only the runtime, its libraries and setup/ go in, never anything of the game (check_no_game).
 
 Linux: the AppRun starts the setup window from the read-only mount; the game is built in the folder the player picks.
+RecompLauncher unpacks the AppImage instead and reads recomplauncher.json in it (launcher_manifest): the same AppRun is
+then its setup step and the game, built and saved in the one folder the launcher keeps through updates.
 The libraries come from the sysroot the release links against (tools/build/sysroot.py), which lets it start on systems as
 old as Debian 11. The packing follows totk-pc-recomp's tools/make_release_linux.py (MIT): appimagetool and the static
 type-2 runtime from release tags (no libfuse2 needed on the player's system), pinned by sha256.
@@ -15,6 +17,7 @@ Usage: uv run tools/build/release.py --target linux|windows [--version 0.1.0]   
 """
 
 import argparse
+import json
 import os
 import shutil
 import struct
@@ -58,6 +61,13 @@ APPRUN = """#!/bin/sh
 # The AppImage's entry (tools/build/release.py): the setup window, from the read-only mount. Its own log and settings go
 # to the user's state folder; the game goes where the player says.
 here=$(dirname "$(readlink -f "$0")")
+if [ "${RECOMPLAUNCHER:-}" = 1 ] && [ -n "${RECOMPLAUNCHER_DATA:-}" ]; then
+    # Unpacked by RecompLauncher, which names the one folder for the game, its settings and saves (cfg.c cfg_init)
+    if [ "${1:-}" = --recomplauncher ]; then   # its setup step, without a window
+        exec "$here/setup/python/bin/python3" -I "$here/setup/src/tools/prepare/prepare.py" --runtime "$here" "$@"
+    fi
+    exec "$here/FZFr" "$@"   # the game once it is built there, else the setup window (main.c)
+fi
 export FZFR_GAME_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/fzfr-setup"
 mkdir -p "$FZFR_GAME_DIR"
 exec "$here/FZFr" "$@"
@@ -113,6 +123,14 @@ def check_no_game(root: Path) -> None:
             sys.exit(f"{p}: game code in the release")
 
 
+def launcher_manifest(version: str) -> str:
+    """recomplauncher.json for this release: the setup step also gets the version it builds for (main.c
+    launcher_game_ready)."""
+    manifest = json.loads((ROOT / "tools/build/recomplauncher.json").read_text(encoding="utf-8"))
+    manifest["prepare"]["args"] += ["--port", version]
+    return json.dumps(manifest, indent=2) + "\n"
+
+
 def check_glibc(exe: Path) -> None:
     text = subprocess.run(["objdump", "-T", str(exe)], capture_output=True, text=True, check=True).stdout
     found = {w.strip("()").removeprefix("GLIBC_") for w in text.split() if w.startswith("(GLIBC_2.")}
@@ -137,6 +155,7 @@ def linux(dist: Path, version: str) -> Path:
     check_no_game(app)
     (app / "AppRun").write_text(APPRUN)
     (app / "AppRun").chmod(0o755)
+    (app / "recomplauncher.json").write_text(launcher_manifest(version), encoding="utf-8")
     (app / "fzfr.desktop").write_text(DESKTOP)
     subprocess.run([sys.executable, str(ROOT / "tools/build/icon.py"), str(app / "fzfr.png")], check=True)
     (app / ".DirIcon").symlink_to("fzfr.png")

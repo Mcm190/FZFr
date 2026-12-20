@@ -23,13 +23,20 @@ import build  # (mem_total_gb, windows_memory_gb)
 # lines of stacks into a healthy 12-minute setup (0.1.14's release check), which read like an error.
 STALL_S = 0
 
+# prepare.py --recomplauncher: turns an event's words into RecompLauncher's line for stdout, None for no line. The log
+# keeps the event itself.
+stdout_line = None
+
 
 def emit(*words: object) -> None:
     """One event for the start screen (stdout) and the same line for logs/setup.log (stderr). A start screen that is
     gone (the player closed the game while an update was set up beside it, prepare.py --next) does not stop the setup:
     its events go on to the log alone, and the next start resumes from the state."""
     try:
-        print(*words, flush=True)
+        if stdout_line is None:
+            print(*words, flush=True)
+        elif line := stdout_line(*words):
+            print(line, flush=True)
     except OSError:  # BrokenPipeError on Linux, EINVAL on Windows
         sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
     print(*words, file=sys.stderr)

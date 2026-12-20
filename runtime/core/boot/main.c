@@ -793,6 +793,22 @@ static int run_setup(void) {
     return setup_window_run();
 }
 
+// Started by RecompLauncher (tools/build/recomplauncher.json): the game built in the folder it names, which is
+// cfg_game_dir, by the setup of this version. The launcher always starts this program, with the tools beside it, so the
+// game plays from here; a folder not finished, or built by another version, goes to the setup window instead.
+static int launcher_game_ready(void) {
+    const char *data = getenv("RECOMPLAUNCHER_DATA");
+    if (!data || !*data || !rt_game_present()) return 0;
+    char path[PLAT_PATH_MAX * 2];
+    snprintf(path, sizeof path, "%s/setup-ready", cfg_game_dir());
+    uint64_t size = 0;
+    char *port = (char *)plat_file_read(path, &size);
+    const size_t n = strlen(rt_port_version);
+    int ok = port && size > n && !memcmp(port, rt_port_version, n) && (port[n] == '\n' || port[n] == '\r');
+    free(port);
+    return ok;
+}
+
 // No game code or files beside the program: said in a box, as a program started from the file manager has no console.
 static int no_game(void) {
     const char *msg = "The game is not in this folder. Start the FZFr setup and build it from your own copy of the game.";
@@ -807,7 +823,7 @@ int main(int argc, char **argv) {
     if (argc >= 2 && !strcmp(argv[1], "--unpack")) return pack_unpack_main(argc - 2, argv + 2);
     // --verify PACKAGE: every file of a packed dump read back and its .zs files decompressed (sdk/fs/pack_verify.c)
     if (argc >= 2 && !strcmp(argv[1], "--verify")) return pack_verify_main(argc - 2, argv + 2);
-    if (argc == 1 && setup_window_wanted()) return run_setup();
+    if (argc == 1 && setup_window_wanted() && !launcher_game_ready()) return run_setup();
     if (argc == 1 && !rt_game_builtin() && !rt_game_present()) return no_game();
     wait_restarted_from();   // before the address space, the profile's lock and the GPU are claimed
 #ifdef __linux__

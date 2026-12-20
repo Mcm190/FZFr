@@ -133,7 +133,7 @@ void setup_start(const char *exe_dir, const char *game_dir, const char *source, 
     // -I: no user site packages or PYTHON* variables, nothing from the working directory
     bool with_fsr4 = fsr4 && *fsr4;
     const char *args[] = {python,   "-I",   script, "--game", game_dir, "--runtime", exe_dir, "--source", source,
-                          with_fsr4 ? "--fsr4" : nullptr, fsr4, nullptr};
+                          "--port", rt_port_version, with_fsr4 ? "--fsr4" : nullptr, fsr4, nullptr};
     rt_log("setup: %s %s --game %s --runtime %s --source %s%s%s", python, script, game_dir, exe_dir, source,
            with_fsr4 ? " --fsr4 " : "", with_fsr4 ? fsr4 : "");
     g_proc = proc_spawn(args, true);

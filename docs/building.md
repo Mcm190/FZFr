@@ -41,6 +41,10 @@ python3 tools/build/release.py --target windows
 Both need the Vulkan Memory Allocator 3.4.0 header in `build/vma/vk_mem_alloc.h`. The results are in `build/release/`.
 Every download these scripts make is checked against a fixed SHA-256.
 
+The AppImage also carries `tools/build/recomplauncher.json`, which
+[RecompLauncher](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md) reads to set the game up. When
+you support another game version, update the build ID and the label in it.
+
 ## The game, for development
 
 ```sh
