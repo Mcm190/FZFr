@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.15
+
+**Restores the snow on Mori Icepark and Alpine Trust.**
+
+The ground under the trees and along the track could appear black. FZFr now finds the snow and rock textures
+when the game requests a folder with a trailing slash. No graphics settings need to change.
+
+Thanks to [CoryBaxterWh](https://github.com/CoryBaxterWh) for reporting [#11](https://github.com/Mcm190/FZFr/issues/11).
+
+| Before · 1.0.14 | After · 1.0.15 |
+| --- | --- |
+| ![Mori Icepark with black ground under the trees](https://github.com/Mcm190/FZFr/releases/download/v1.0.15/mori-icepark-before.png) | ![Mori Icepark with snow under the trees](https://github.com/Mcm190/FZFr/releases/download/v1.0.15/mori-icepark-after.png) |
+| ![Alpine Trust with black slopes beside the starting grid](https://github.com/Mcm190/FZFr/releases/download/v1.0.15/alpine-trust-before.png) | ![Alpine Trust with snow on the slopes beside the starting grid](https://github.com/Mcm190/FZFr/releases/download/v1.0.15/alpine-trust-after.png) |
+
+### Testing
+
+We checked both tracks through the first lap in Time Attack on Linux with a Radeon RX 9070 XT.
+The Windows RTX 5080 configuration from the report remains untested.
+
 ## 1.0.14
 
 **Adds a Draw distance setting for weaker graphics cards.**

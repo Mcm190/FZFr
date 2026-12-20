@@ -1524,6 +1524,21 @@ static uint64_t probe_romfs(void) {
     CHECK(same, "rom:/, rom:// and rom:/// do not open the same file");
     snprintf(path, sizeof path, "rom:/%.*s", (int)(strrchr(sample, '/') - sample), sample);
     CHECK(RES(S_ENTRY_TYPE, U(&type), U(path)) == 0 && type == FS_ENTRY_DIRECTORY, "a sampled file's folder");
+    // Terrain material folders are opened with a trailing slash. Check both lookup and enumeration.
+    for (int slashes = 1; slashes <= 2; slashes++) {
+        snprintf(path, sizeof path, "rom:/%.*s%.*s", (int)(strrchr(sample, '/') - sample), sample, slashes, "//");
+        CHECK(RES(S_ENTRY_TYPE, U(&type), U(path)) == 0 && type == FS_ENTRY_DIRECTORY, "folder with trailing slash");
+        uint64_t dir = 0;
+        int opened = RES(S_OPEN_DIRECTORY, U(&dir), U(path), 2) == 0;
+        CHECK(opened, "OpenDirectory with trailing slash");
+        if (opened) {
+            DirectoryEntry ent = {0};
+            int64_t n = 0;
+            CHECK(RES(S_READ_DIRECTORY, U(&n), U(&ent), dir, 1) == 0 && n == 1 && ent.type == FS_ENTRY_FILE,
+                  "ReadDirectory with trailing slash");
+            CALL(S_CLOSE_DIRECTORY, dir);
+        }
+    }
     snprintf(path, sizeof path, "rom://../%s", sample);
     CHECK(RES(S_OPEN_FILE, U(&h), U(path), FS_OPEN_READ) == FS_R_PATH_NOT_FOUND, "rom://../<file> opens");
     snprintf(path, sizeof path, "rom:/%s.absent", sample);

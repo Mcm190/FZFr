@@ -739,18 +739,25 @@ void romfs_close(uint64_t h) {
     free(mem);
 }
 
+// The index needs exactly one trailing slash. The game already supplies it for terrain materials.
+static size_t folder_prefix(char rel[ROMFS_PATH_CAP + 1]) {
+    size_t n = strlen(rel);
+    if (n && rel[n - 1] != '/') rel[n++] = '/';
+    rel[n] = 0;
+    return n;
+}
+
 uint32_t romfs_entry_type(int *out, const char *path) {
     if (!out) return FS_R_INVALID;
-    char rel[ROMFS_PATH_CAP];
+    char rel[ROMFS_PATH_CAP + 1];
     const char *p = romfs_path_relative(mount_name, path, rel);
     if (!p) return FS_R_PATH_NOT_FOUND;
     if (file_index(p) != UINT64_MAX) {
         *out = FS_ENTRY_FILE;
         return 0;
     }
-    char dir[4096];
-    if (snprintf(dir, sizeof dir, "%s/", p) >= (int)sizeof dir) return FS_R_INVALID;
-    if (folder_exists(dir)) {
+    folder_prefix(rel);
+    if (folder_exists(rel)) {
         *out = FS_ENTRY_DIRECTORY;
         return 0;
     }
@@ -772,12 +779,9 @@ static int list_from(const char *prefix, size_t n, const char *name, uint64_t si
 }
 
 uint32_t romfs_list(const char *path, int (*add)(const char *name, int is_dir, uint64_t size, void *ctx), void *ctx) {
-    char rel[ROMFS_PATH_CAP];
-    const char *p = romfs_path_relative(mount_name, path, rel);
-    if (!p) return FS_R_PATH_NOT_FOUND;
-    char prefix[4096], last[1024] = "";
-    if (snprintf(prefix, sizeof prefix, *p ? "%s/" : "%s", p) >= (int)sizeof prefix) return FS_R_INVALID;
-    size_t n = strlen(prefix);
+    char prefix[ROMFS_PATH_CAP + 1], last[1024] = "";
+    if (!romfs_path_relative(mount_name, path, prefix)) return FS_R_PATH_NOT_FOUND;
+    size_t n = folder_prefix(prefix);
     int found = 0, r = 0;
     for (uint64_t i = lower(prefix); i < file_count && r == 0; i++) {
         Entry e = entry(i);
@@ -786,7 +790,7 @@ uint32_t romfs_list(const char *path, int (*add)(const char *name, int is_dir, u
     last[0] = 0;
     for (size_t k = added_lower(prefix); k < nadded && r >= 0; k++)
         if ((r = list_from(prefix, n, added[k], 0, last, sizeof last, add, ctx, &found)) > 0) break;
-    return found || !*p ? 0 : FS_R_PATH_NOT_FOUND;
+    return found || !n ? 0 : FS_R_PATH_NOT_FOUND;
 }
 
 // ---- overrides
