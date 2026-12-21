@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "achievements.h"
 #include "fs.h"
 #include "hacks.h"
 #include "host.h"
@@ -241,6 +242,7 @@ static void svc_body(Cpu *c, uint32_t imm, uint64_t pc) {
         char at[160];
         rt_log("guest ExitProcess at %s; exiting", ldr_describe(pc, at, sizeof at));
         fs_save_flush();
+        achievements_stop();
         vk_pipeline_save();
         prof_write();
         fflush(NULL);

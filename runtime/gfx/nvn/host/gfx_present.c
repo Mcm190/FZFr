@@ -13,6 +13,7 @@
 // The in-game menu (ui/menu/menu.h) draws over the game image in the present's command buffer, after the blit. The window's
 // size and fullscreen state are the settings FZFR_WINDOW_SIZE and FZFR_FULLSCREEN, which the back end applies at start
 // and whenever a cfg_set changes them (window_settings_live -> gfx_window_apply_settings).
+#include "achievements.h"
 #include "vk_reflex_frame.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -109,6 +110,7 @@ static _Noreturn void window_end(int then) {
     rt_log( then == END_RESTART ? "gfx: window closed; exiting to start the game again (Restart game)"
                                  : "gfx: window closed; exiting");
     fs_save_flush();
+    achievements_stop();
     vk_pipeline_save();
     prof_write();   // plat_exit runs no atexit handlers
     rt_log_sync();  // the process ends with the GPU still busy: a reset there must not take the log with it (#1205)

@@ -14,6 +14,7 @@
 // checked against the known script first; a script that differs is left alone. The script sets the present interval with a
 // marker for a number (ONCE, TWICE, OPEN_MENU), so nvnWindowSetPresentInterval hears of every set-up, with the
 // interpreter's registers: x20 the thread, x23, x24 and x25 where its running function's variables are.
+#include "achievements.h"
 #include "cfg.h"
 #include "cpu.h"
 #include "gamelib.h"
@@ -21,6 +22,8 @@
 #include "host.h"
 #include "menu.h"
 #include "game_video.h"
+#include "race_stats.h"
+#include "achievement_save.h"
 
 #include <math.h>
 #include <stdatomic.h>
@@ -117,6 +120,11 @@ static const struct { Const k; float half; } kShadowHalf[] = {
 };
 enum { NSHADOW = sizeof kShadowHalf / sizeof *kShadowHalf };
 
+// The console path in sShadowCam::resetSize scales the base height by the GPU load factor
+// and copies it to width. Double uses height + height before rounding, independent of load.
+static const uint8_t kScaleShadow[] = {0x47, 1, 0, 12, 0, 0, 0}, kDoubleShadow[] = {0x41, 1, 0, 1, 0, 0, 0};
+#define SCALE_SHADOW 0x16ca3du
+
 static const Const kSkipOff = {0xd0fe6, INT, 78, 0}, kSkipUltra = {0xd1401, INT, 78, 1};
 
 // The branch that passes over the whole set-up while no setting changed: jz v0 -> end
@@ -172,6 +180,7 @@ static int known_script(void) {
         if (!is_const(&kSteps[i].k)) return 0;
     for (int i = 0; i < NSHADOW; i++)
         if (!is_const(&kShadowHalf[i].k)) return 0;
+    if (!same(SCALE_SHADOW, kScaleShadow, sizeof kScaleShadow)) return 0;
     if (!same(SPRING, kSpring, sizeof kSpring)) return 0;
     if (V.base[ROW_PRESS] != 0x2e || strcmp((char *)V.base + STR_INTERVAL + 2, "CGameEngine::SetPresentInterval(int)")) return 0;
     for (size_t i = 0; i < sizeof kPanel / sizeof *kPanel; i++)
@@ -372,6 +381,8 @@ void game_video_file(void *data, uint64_t offset, uint64_t size) {
         rt_log("video: the game's scripts are not the known ones: its own Graphics option stays");
         return;
     }
+    achievement_benchmarks(data, size);
+    achievements_start();
 #ifdef FZFR_DEBUG
     // Keep the camera and HUD on the local ship and let the game's AI drive it.
     // sVehicle::updateStats copies sVehicle::isBot() into sPlayerStats.isBot on each update.
@@ -397,6 +408,8 @@ void game_video_file(void *data, uint64_t offset, uint64_t size) {
     write_steps(V.base, NSTEPS);
     if (!strcmp(cfg_value("FZFR_SHADOW_SIZE"), "half"))
         for (int i = 0; i < NSHADOW; i++) put_const(&kShadowHalf[i].k, bits(kShadowHalf[i].half));
+    else if (!strcmp(cfg_value("FZFR_SHADOW_SIZE"), "double"))
+        memcpy(V.base + SCALE_SHADOW, kDoubleShadow, sizeof kDoubleShadow);
     memcpy(V.base + DT_LOOP, kDtAgain, sizeof kDtAgain);
     patch_row();
     write_row_text(&now_set);
@@ -436,6 +449,9 @@ int game_video_interval(Cpu *c, int interval, int now) {
 void game_video_present(void) {
     rt_patches_follow_cfg();   // the Vignette, Chromatic aberration and Motion blur rows (patches.c)
     if (!V.main) return;
+    uint64_t save = *(const uint64_t *)(uintptr_t)V.saved;
+    achievements_present(save ? *(const int32_t *)(uintptr_t)(save + 24) : 0);   // sSavedata.coins
+    race_stats_present(V.main);
     if (V.forced && atomic_load(&set_up)) memcpy(V.main + UNCHANGED, kUnchanged, sizeof kUnchanged), V.forced = 0;
     unsigned v = cfg_version();
     int lines = 0, width = 0;
@@ -551,6 +567,7 @@ static void host_frame_skip(Cpu *c) {
 
 // A script waits w9 frames: one is the next update, more is a time
 static void host_yield(Cpu *c) {
+    race_stats_yield(c, V.main);
     int32_t n = (int32_t)c->x[9];
     if (n > 1) c->x[9] = (uint32_t)(n * (game_rate() / 60));
 }

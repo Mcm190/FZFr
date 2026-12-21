@@ -53,6 +53,8 @@ OWN = {"FZFr-LICENSE.txt": "LICENSE",
        "totk-pc-recomp-LICENSE.txt": "runtime/LICENSE.totk-pc-recomp",
        "FidelityFX-LICENSE.txt": "runtime/third_party/ffx_sdk/LICENSE.txt",
        "RenHDrum-LICENSE.txt": "runtime/input/renhdrum_LICENSE-MIT",
+       "RecompAchievements-LICENSE.txt": "runtime/third_party/recomp_achievements/LICENSE",
+       "cJSON-LICENSE.txt": "runtime/third_party/recomp_achievements/cjson/LICENSE",
        "NotoSansArabic-OFL.txt": "runtime/ui/fonts/LICENSE-NotoSansArabic.txt",
        "NotoSansDevanagari-OFL.txt": "runtime/ui/fonts/LICENSE-NotoSansDevanagari.txt",
        "THIRD_PARTY_NOTICES.txt": "tools/build/THIRD_PARTY_NOTICES.txt"}  # fmt: skip

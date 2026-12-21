@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "achievements.h"
 #include "cfg.h"
 #include "fs.h"
 #include "gfx.h"
@@ -342,6 +343,7 @@ void rt_frame_presented(const tex_t *t, uint64_t n) {
     fflush(stdout);
     fflush(stderr);
     fs_save_flush();
+    achievements_stop();
     vk_pipeline_save();   // no-op without the Vulkan back end
     prof_write();
     fflush(stderr);

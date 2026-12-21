@@ -1,5 +1,55 @@
 # Changelog
 
+## 1.0.17
+
+**Adds a live Distance fog toggle, a Double shadow resolution option, and Recomp Achievements integration for RecompLauncher.**
+
+### Fog removal option
+
+- **New: Fog toggle.** Under *Options → Graphics* (and on the game's RecompLauncher page), **Fog** stays **On** by
+  default like Motion blur, Vignette and Chromatic aberration. Turn it **Off** to remove distance and volumetric fog
+  live during a race without restarting.
+
+| Fog On (default) | Fog Off |
+| --- | --- |
+| ![Guriin Paaku with distance fog on](https://github.com/Mcm190/FZFr/releases/download/v1.0.17/guriin-paaku-fog-on.png) | ![Guriin Paaku with distance fog off](https://github.com/Mcm190/FZFr/releases/download/v1.0.17/guriin-paaku-fog-off.png) |
+| ![Redwood Forest with distance fog on](https://github.com/Mcm190/FZFr/releases/download/v1.0.17/redwood-forest-fog-on.png) | ![Redwood Forest with distance fog off](https://github.com/Mcm190/FZFr/releases/download/v1.0.17/redwood-forest-fog-off.png) |
+
+### Double shadow resolution
+
+- **New: Double choice for Shadow resolution.** **Half** stays the default under *Options → Graphics → Shadow
+  resolution* (and in RecompLauncher). Choose **Double** for sharper shadows than **Console**; applies after a restart.
+- **Higher memory and GPU cost.** Double renders four times the shadow pixels of Console — up to four `8192 × 8192`
+  shadow maps (~528 MiB of shadow maps alone at *Ultra*) — so use it on graphics cards with plenty of video memory.
+
+Both graphics options were requested in [#15](https://github.com/Mcm190/FZFr/issues/15). Thank you!
+
+### Recomp Achievements
+
+- **RecompLauncher integration.** FZFr now integrates the [Recomp Achievements](https://github.com/elripalda/RecompAchievements)
+  event SDK and ships a 101-achievement catalog (`tools/build/achievements.json`) built against FAST Fusion 1.4's own
+  race results, save data, 45 developer Time Attack benchmarks and 37 Jukebox tracks (the game itself has no built-in
+  achievement list).
+- **Keeps existing and offline progress.** Local progress is stored in `profile/achievements.json` alongside your saves.
+  Existing saves are imported as earlier (Casual) unlocks so players keep credit without treating old records as new
+  ranked races; progress earned outside the launcher carries over on the next connected session.
+- **Launcher popups.** Once the achievement list in `tools/build/achievements.json` is added to RecompLauncher, the
+  launcher handles unlock toasts, syncing and rankings automatically.
+
+### Testing and limits
+
+Tested on Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT:
+
+- **Fog toggle:** Verified live on/off toggling at 1080p with FSR 3.1 on Guriin Paaku, Redwood Forest and Vanilla Haze,
+  confirming fog stays on by default and clears cleanly when turned off.
+- **Double shadow resolution & Vulkan validation:** Verified live on Redwood Forest at *Ultra* with Fog off and FSR 3.1,
+  confirming `8192 × 8192` shadow maps and no new Vulkan validation errors beyond the existing baseline.
+- **Achievements:** Verified all 101 achievement events, persistence, prior-save import and `fusion_legend` ordering over
+  a real `RL_SESSION` socket (`tools/debug/achievements_test.py`), plus live Championship event firing in test mode.
+- **Builds:** Both the Linux runtime and cross-compiled Windows runtime built cleanly.
+- Not tested inside the live RecompLauncher app (waiting on the catalog being hosted), on a real Windows PC, or on
+  NVIDIA and Intel graphics cards.
+
 ## 1.0.16
 
 **Fixes a Windows setup error, makes shadows lighter by default, uses less memory on integrated graphics, and adds automatic

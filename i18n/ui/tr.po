@@ -1764,8 +1764,8 @@ msgstr ""
 
 msgctxt "UI_MENU_SHADOW_SIZE_DESC"
 msgid ""
-"How sharp the shadows are. Half draws a quarter of the shadow pixels: less work for the graphics "
-"card and less video memory, with softer shadow edges."
+"How sharp the shadows are. Half draws a quarter of Console's shadow pixels; Double draws four "
+"times as many (up to 8192 x 8192 at Ultra) and uses much more video memory and GPU time."
 msgstr ""
 
 msgctxt "UI_MENU_SHADOW_SIZE_CONSOLE"
@@ -1774,4 +1774,16 @@ msgstr ""
 
 msgctxt "UI_MENU_SHADOW_SIZE_HALF"
 msgid "Half"
+msgstr ""
+
+msgctxt "UI_MENU_SHADOW_SIZE_DOUBLE"
+msgid "Double"
+msgstr "İki kat"
+
+msgctxt "UI_MENU_FOG"
+msgid "Fog"
+msgstr "Sis"
+
+msgctxt "UI_MENU_FOG_DESC"
+msgid "Distance fog softens faraway scenery. Turn it off for a clearer view of the track."
 msgstr ""

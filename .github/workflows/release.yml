@@ -54,6 +54,7 @@ jobs:
           clang -Wall -Wextra -Werror -Iruntime/core/base -Iruntime/core/hacks -Iruntime/cpu \
             tools/debug/frame_step_test.c runtime/core/boot/game.c -o "$RUNNER_TEMP/frame_step_test"
           "$RUNNER_TEMP/frame_step_test"
+          python3 tools/debug/achievements_test.py
 
   build:
     needs: check

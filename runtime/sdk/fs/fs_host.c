@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "achievements.h"
 #include "cfg.h"
 #include "fs.h"
 #include "host.h"
@@ -554,6 +555,7 @@ static uint32_t save_commit_locked(void) {
     if (crashed()) return FS_R_INVALID_ARGUMENT;
     int waits = swap_in();
     if (tx_dead) return FS_R_INVALID_ARGUMENT;
+    achievements_save(newest_save(), 0);
     rt_log("fs commit save: %d files, %d changed (%.1f MiB written), %d unchanged linked, in %.0f ms%s", nfiles,
            nfiles - linked, bytes / 1048576.0, linked, (plat_now_ns() - t0) / 1e6, waits ? "; waits in save-tx" : "");
     return 0;
@@ -711,6 +713,7 @@ static void storage_init(void *param) {
     make_dirs(p);
     plat_xchg32(&storage_ready, 1);
     rt_log("host save storage: %s", save_root);
+    achievements_save(newest_save(), 1);
     return;
 }
 

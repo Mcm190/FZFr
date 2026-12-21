@@ -107,8 +107,9 @@ static const CfgRow rows[] = {
     S("DETAIL_DISTANCE", "graphics", "2", "1|1.5|2|3|4", RESTART),
     // the shadow maps at the half the game falls back to itself when its GPU load is high, as every PC had them until
     // 1.0.12, or at the size it gives them else (game_video.c kShadowHalf, #12)
-    S("SHADOW_SIZE", "graphics", "half", "half|console", RESTART),
+    S("SHADOW_SIZE", "graphics", "half", "half|console|double", RESTART),
     // the game's own post effects, each off with a patch set (patches.c kShown, #2): on as the console shows them
+    S("FOG", "graphics", "1", "0|1", LIVE),
     S("MOTION_BLUR", "graphics", "1", "0|1", LIVE),
     S("VIGNETTE", "graphics", "1", "0|1", LIVE),
     S("CHROMATIC_ABERRATION", "graphics", "1", "0|1", LIVE),

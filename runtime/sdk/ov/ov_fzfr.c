@@ -2,6 +2,7 @@
 // each opens a console service (svc 0x1f, IPC), which a host process does not have. Call sites are main+offset of v0.
 #include <string.h>
 
+#include "achievements.h"
 #include "cfg.h"
 #include "host.h"
 #include "ov.h"
@@ -113,7 +114,11 @@ static void ov_show_error_code(Cpu *c) {
 }
 HOST_OVERRIDE("_ZN2nn7account12GetUserCountEPi", ov_user_count);
 HOST_OVERRIDE("_ZN2nn7account16LoadProfileImageEPmPvmRKNS0_3UidE", ov_profile_image);
-HOST_OVERRIDE("_ZN2nn5album21SaveCurrentScreenshotENS0_17AlbumReportOptionE", ov_ok);
+static void ov_photo(Cpu *c) {
+    achievements_photo();   // Photo Mode's shutter, independent of the runtime's screen capture keys
+    ov_ok(c);
+}
+HOST_OVERRIDE("_ZN2nn5album21SaveCurrentScreenshotENS0_17AlbumReportOptionE", ov_photo);
 HOST_OVERRIDE("_ZN2nn5audio40SetDeviceOutputVolumeAutoTuneModeEnabledEb", ov_nothing);
 HOST_OVERRIDE("_ZN2nn3err9ShowErrorENS0_9ErrorCodeE", ov_show_error_code);
 

@@ -32,6 +32,8 @@ that project runs, and are kept because they explain why the code is as it is.
 | [AMD FidelityFX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) | `third_party/FidelityFX`, `runtime/third_party/ffx_sdk`, `runtime/shaders/ffx` | MIT |
 | [bc7enc](https://github.com/richgel999/bc7enc_rdo) | `runtime/third_party/bc7enc` | MIT |
 | [NXFormat](https://github.com/fab918/nxformat) | `runtime/third_party/nxformat` | MIT |
+| [Recomp Achievements](https://github.com/elripalda/RecompAchievements) | `runtime/third_party/recomp_achievements` | Recomp Achievements License 1.0 (or GPL-3.0 in FZFr) |
+| [cJSON](https://github.com/DaveGamble/cJSON) | `runtime/third_party/recomp_achievements/cjson` | MIT |
 | Nunito, Roboto, Noto Sans Arabic, Noto Sans Devanagari | `runtime/ui/fonts` | Their licences are beside the files |
 | SDL 3, Opus, libvpx, Zstandard, libusb, Vulkan headers, Vulkan Memory Allocator, xxHash | Linked or used when building; not in this repository | Zlib, BSD, LGPL-2.1 (libusb), Apache-2.0, MIT |
 

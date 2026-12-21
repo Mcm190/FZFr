@@ -357,6 +357,15 @@ def port_version() -> str:
     return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
+def achievement_events() -> str:
+    """Use the List Builder file as the single source of event names. The order is immaterial."""
+    catalog = json.loads((ROOT / "tools/build/achievements.json").read_text(encoding="utf-8"))
+    events = [a["event"] for a in catalog["achievements"]]
+    if len(set(events)) != len(events) or any(not re.fullmatch("[a-z][a-z0-9_]*", e) for e in events):
+        raise ValueError("Invalid or duplicate achievement event")
+    return "".join(f"EVENT({event})\n" for event in events)
+
+
 def defaults_glue(exefs: Path, romfs: Path, dist: bool, profile: Path = ROOT / "build/profile") -> str:
     """defaults.c: the executable's own defaults, the game copy's paths (none in the player's build: the folders next
     to the executable, main.c portable_paths) and the port's version. The player's build gets rt_game_builtin here:
@@ -619,6 +628,7 @@ def main() -> None:
     jobs = args.jobs or max(1, min(os.cpu_count() or 1, int(mem_total_gb() * 0.6 / args.job_mem_gb)))
     (args.out / "rt").mkdir(parents=True, exist_ok=True)
     glue = [
+        (args.out / "rt/achievement_events.inc", achievement_events()),
         (args.out / "rt/defaults.c", defaults_glue(args.exefs, args.romfs, dist is not None,
                                                     ROOT / ("build/profile-debug" if args.debug else "build/profile"))),
     ]

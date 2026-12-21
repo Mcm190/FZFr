@@ -1,0 +1,818 @@
+{
+  "format": 1,
+  "game": "fzfr",
+  "source": "events",
+  "versions": ">=1.0.17",
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Ignition",
+      "description": "Finish your first Championship race",
+      "points": 5,
+      "icon": "trophy",
+      "event": "first_race"
+    },
+    {
+      "id": 2,
+      "title": "On the Box",
+      "description": "Finish a race in the top 3",
+      "points": 5,
+      "icon": "trophy",
+      "event": "first_podium"
+    },
+    {
+      "id": 3,
+      "title": "First Blood",
+      "description": "Win a Championship race",
+      "points": 10,
+      "icon": "trophy",
+      "event": "first_win"
+    },
+    {
+      "id": 4,
+      "title": "Cup Collector",
+      "description": "Win any cup overall",
+      "points": 10,
+      "icon": "trophy",
+      "event": "first_cup",
+      "type": "progression"
+    },
+    {
+      "id": 5,
+      "title": "Mercium Master",
+      "description": "Win the Mercium Cup in any league",
+      "points": 10,
+      "icon": "trophy",
+      "event": "mercium_champion"
+    },
+    {
+      "id": 6,
+      "title": "Subsonic Sweep",
+      "description": "Win all 5 cups on Subsonic",
+      "points": 25,
+      "icon": "trophy",
+      "event": "all_cups_subsonic"
+    },
+    {
+      "id": 7,
+      "title": "Supersonic Sweep",
+      "description": "Win all 5 cups on Supersonic",
+      "points": 25,
+      "icon": "trophy",
+      "event": "all_cups_supersonic"
+    },
+    {
+      "id": 8,
+      "title": "Hypersonic Sweep",
+      "description": "Win all 5 cups on Hypersonic",
+      "points": 50,
+      "icon": "trophy",
+      "event": "all_cups_hypersonic",
+      "type": "win"
+    },
+    {
+      "id": 9,
+      "title": "Flawless",
+      "description": "Win every race of a cup (3/3 firsts)",
+      "points": 25,
+      "icon": "trophy",
+      "event": "perfect_cup"
+    },
+    {
+      "id": 10,
+      "title": "Beyond Flawless",
+      "description": "Win all three races of a Hypersonic cup",
+      "points": 50,
+      "icon": "trophy",
+      "event": "perfect_hypersonic_cup"
+    },
+    {
+      "id": 11,
+      "title": "From the Back",
+      "description": "Win after dropping to 10th once the race is underway",
+      "points": 10,
+      "icon": "rocket",
+      "event": "comeback"
+    },
+    {
+      "id": 12,
+      "title": "Photo Finish",
+      "description": "Win a race by less than 0.1 s",
+      "points": 10,
+      "icon": "timer",
+      "event": "photo_finish"
+    },
+    {
+      "id": 13,
+      "title": "Grand Tour",
+      "description": "Race on all 15 tracks (any mode)",
+      "points": 10,
+      "icon": "map",
+      "event": "tourist"
+    },
+    {
+      "id": 14,
+      "title": "Pure Nostalgia",
+      "description": "Win the Carbium Cup in any league",
+      "points": 10,
+      "icon": "trophy",
+      "event": "carbium_cup"
+    },
+    {
+      "id": 15,
+      "title": "Through the Looking Glass",
+      "description": "Win a race on every mirrored track (Super Hero counts)",
+      "points": 50,
+      "icon": "compass",
+      "event": "mirror_master"
+    },
+    {
+      "id": 16,
+      "title": "Heroic Debut",
+      "description": "Win a Super Hero race",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_first"
+    },
+    {
+      "id": 17,
+      "title": "Seasoned Hero",
+      "description": "Win Super Hero races on 5 different tracks",
+      "points": 25,
+      "icon": "shield:blue",
+      "event": "hero_five"
+    },
+    {
+      "id": 18,
+      "title": "Super Hero",
+      "description": "Win Super Hero races on all 15 tracks",
+      "points": 50,
+      "icon": "shield:blue",
+      "event": "hero_all"
+    },
+    {
+      "id": 19,
+      "title": "Running on Empty",
+      "description": "Win a Super Hero race finishing with under 5% energy",
+      "points": 25,
+      "icon": "shield:blue",
+      "event": "hero_no_boost_finish"
+    },
+    {
+      "id": 20,
+      "title": "Untouchable",
+      "description": "Win a Super Hero race without ever dropping below 50% energy",
+      "points": 25,
+      "icon": "shield:blue",
+      "event": "hero_untouched"
+    },
+    {
+      "id": 21,
+      "title": "Beat the Makers",
+      "description": "Match or beat a developer time on any track/league",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_time_first"
+    },
+    {
+      "id": 22,
+      "title": "Cup of the Makers",
+      "description": "Match or beat dev times on all 3 tracks of one cup (same league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_time_cup"
+    },
+    {
+      "id": 23,
+      "title": "Faster Than Shin'en I",
+      "description": "Match or beat dev times on all 15 tracks on Subsonic",
+      "points": 25,
+      "icon": "timer:cyan",
+      "event": "dev_time_all_subsonic"
+    },
+    {
+      "id": 24,
+      "title": "Faster Than Shin'en",
+      "description": "Match or beat dev times on all 15 tracks in all 3 leagues (45)",
+      "points": 50,
+      "icon": "timer:cyan",
+      "event": "dev_time_all"
+    },
+    {
+      "id": 25,
+      "title": "New Ride",
+      "description": "Buy your first vehicle",
+      "points": 5,
+      "icon": "car",
+      "event": "first_purchase"
+    },
+    {
+      "id": 26,
+      "title": "Full Garage",
+      "description": "Own all 15 base machines",
+      "points": 25,
+      "icon": "car",
+      "event": "garage_complete"
+    },
+    {
+      "id": 27,
+      "title": "Fusion!",
+      "description": "Fuse two machines for the first time",
+      "points": 5,
+      "icon": "trophy",
+      "event": "first_fusion"
+    },
+    {
+      "id": 28,
+      "title": "Mad Scientist",
+      "description": "Create 10 different fusions",
+      "points": 10,
+      "icon": "build:purple",
+      "event": "fusion_ten"
+    },
+    {
+      "id": 29,
+      "title": "Fusion Addict",
+      "description": "Create 50 different fusions",
+      "points": 25,
+      "icon": "build:purple",
+      "event": "fusion_fifty"
+    },
+    {
+      "id": 30,
+      "title": "A+ Student",
+      "description": "Create a fusion rated A+ or better",
+      "points": 10,
+      "icon": "build:purple",
+      "event": "fusion_a_plus"
+    },
+    {
+      "id": 31,
+      "title": "Better Together",
+      "description": "Win a Championship cup using a fused machine",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_with_fusion"
+    },
+    {
+      "id": 32,
+      "title": "Small Fortune",
+      "description": "Hold 10,000 credits at once",
+      "points": 10,
+      "icon": "coins",
+      "event": "credits_10k"
+    },
+    {
+      "id": 33,
+      "title": "Tycoon",
+      "description": "Hold 100,000 credits at once",
+      "points": 25,
+      "icon": "coins",
+      "event": "credits_100k"
+    },
+    {
+      "id": 34,
+      "title": "Completionist's Playlist",
+      "description": "Unlock every Jukebox track",
+      "points": 10,
+      "icon": "music:pink",
+      "event": "jukebox_complete"
+    },
+    {
+      "id": 35,
+      "title": "In Phase",
+      "description": "Hit every boost pad on a lap in the correct phase",
+      "points": 25,
+      "icon": "bolt",
+      "event": "phase_perfect_lap"
+    },
+    {
+      "id": 36,
+      "title": "Wrecking Ball",
+      "description": "Spin out 10 rivals by boosting into / landing on them (cumulative)",
+      "points": 10,
+      "icon": "bomb",
+      "event": "spin_out_ten"
+    },
+    {
+      "id": 37,
+      "title": "Airborne",
+      "description": "Gain a position while airborne from a hyperjump",
+      "points": 10,
+      "icon": "rocket",
+      "event": "hyperjump_shortcut"
+    },
+    {
+      "id": 38,
+      "title": "Clean Sheet",
+      "description": "Finish a whole cup without crashing",
+      "points": 25,
+      "icon": "heart",
+      "event": "no_crash_cup"
+    },
+    {
+      "id": 39,
+      "title": "Couch Rivals",
+      "description": "Finish a split-screen race with 2+ human players",
+      "points": 5,
+      "icon": "together:blue",
+      "event": "split_screen"
+    },
+    {
+      "id": 40,
+      "title": "Say Cheese",
+      "description": "Take a photo in Photo Mode",
+      "points": 5,
+      "icon": "sparkles",
+      "event": "photo_mode"
+    },
+    {
+      "id": 41,
+      "title": "FUSION LEGEND",
+      "description": "Earn every other achievement",
+      "points": 50,
+      "icon": "crown",
+      "event": "fusion_legend"
+    },
+    {
+      "id": 42,
+      "title": "Mercium Subsonic Champion",
+      "description": "Win the Mercium Cup on Subsonic (Guriin Paaku, Cuevas Del Sol, Redwood Forest)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_mercium_subsonic"
+    },
+    {
+      "id": 43,
+      "title": "Mercium Supersonic Champion",
+      "description": "Win the Mercium Cup on Supersonic (Guriin Paaku, Cuevas Del Sol, Redwood Forest)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_mercium_supersonic"
+    },
+    {
+      "id": 44,
+      "title": "Mercium Hypersonic Champion",
+      "description": "Win the Mercium Cup on Hypersonic (Guriin Paaku, Cuevas Del Sol, Redwood Forest)",
+      "points": 25,
+      "icon": "trophy:orange",
+      "event": "cup_mercium_hypersonic"
+    },
+    {
+      "id": 45,
+      "title": "Indigon Subsonic Champion",
+      "description": "Win the Indigon Cup on Subsonic (Vhale Valley, Yama Crest, Tempesta)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_indigon_subsonic"
+    },
+    {
+      "id": 46,
+      "title": "Indigon Supersonic Champion",
+      "description": "Win the Indigon Cup on Supersonic (Vhale Valley, Yama Crest, Tempesta)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_indigon_supersonic"
+    },
+    {
+      "id": 47,
+      "title": "Indigon Hypersonic Champion",
+      "description": "Win the Indigon Cup on Hypersonic (Vhale Valley, Yama Crest, Tempesta)",
+      "points": 25,
+      "icon": "trophy:orange",
+      "event": "cup_indigon_hypersonic"
+    },
+    {
+      "id": 48,
+      "title": "Argium Subsonic Champion",
+      "description": "Win the Argium Cup on Subsonic (Kuiper Outpost, Port Genkai, Nensho Crater)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_argium_subsonic"
+    },
+    {
+      "id": 49,
+      "title": "Argium Supersonic Champion",
+      "description": "Win the Argium Cup on Supersonic (Kuiper Outpost, Port Genkai, Nensho Crater)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_argium_supersonic"
+    },
+    {
+      "id": 50,
+      "title": "Argium Hypersonic Champion",
+      "description": "Win the Argium Cup on Hypersonic (Kuiper Outpost, Port Genkai, Nensho Crater)",
+      "points": 25,
+      "icon": "trophy:orange",
+      "event": "cup_argium_hypersonic"
+    },
+    {
+      "id": 51,
+      "title": "Iridigon Subsonic Champion",
+      "description": "Win the Iridigon Cup on Subsonic (Mori Icepark, Chuoku Circuit, Vanilla Haze)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_iridigon_subsonic"
+    },
+    {
+      "id": 52,
+      "title": "Iridigon Supersonic Champion",
+      "description": "Win the Iridigon Cup on Supersonic (Mori Icepark, Chuoku Circuit, Vanilla Haze)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_iridigon_supersonic"
+    },
+    {
+      "id": 53,
+      "title": "Iridigon Hypersonic Champion",
+      "description": "Win the Iridigon Cup on Hypersonic (Mori Icepark, Chuoku Circuit, Vanilla Haze)",
+      "points": 25,
+      "icon": "trophy:orange",
+      "event": "cup_iridigon_hypersonic"
+    },
+    {
+      "id": 54,
+      "title": "Carbium Subsonic Champion",
+      "description": "Win the Carbium Cup on Subsonic (Zenshoh Habitat, Alpine Trust, Sunahara Plains)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_carbium_subsonic"
+    },
+    {
+      "id": 55,
+      "title": "Carbium Supersonic Champion",
+      "description": "Win the Carbium Cup on Supersonic (Zenshoh Habitat, Alpine Trust, Sunahara Plains)",
+      "points": 10,
+      "icon": "trophy:orange",
+      "event": "cup_carbium_supersonic"
+    },
+    {
+      "id": 56,
+      "title": "Carbium Hypersonic Champion",
+      "description": "Win the Carbium Cup on Hypersonic (Zenshoh Habitat, Alpine Trust, Sunahara Plains)",
+      "points": 25,
+      "icon": "trophy:orange",
+      "event": "cup_carbium_hypersonic"
+    },
+    {
+      "id": 57,
+      "title": "Guriin Paaku Winner",
+      "description": "Win a Championship race on Guriin Paaku (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_guriin_paaku"
+    },
+    {
+      "id": 58,
+      "title": "Guriin Paaku Hero",
+      "description": "Win a Super Hero race on Guriin Paaku",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_guriin_paaku"
+    },
+    {
+      "id": 59,
+      "title": "Guriin Paaku Dev-Beater",
+      "description": "Match or beat the developer time on Guriin Paaku (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_guriin_paaku"
+    },
+    {
+      "id": 60,
+      "title": "Cuevas Del Sol Winner",
+      "description": "Win a Championship race on Cuevas Del Sol (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_cuevas_del_sol"
+    },
+    {
+      "id": 61,
+      "title": "Cuevas Del Sol Hero",
+      "description": "Win a Super Hero race on Cuevas Del Sol",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_cuevas_del_sol"
+    },
+    {
+      "id": 62,
+      "title": "Cuevas Del Sol Dev-Beater",
+      "description": "Match or beat the developer time on Cuevas Del Sol (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_cuevas_del_sol"
+    },
+    {
+      "id": 63,
+      "title": "Redwood Forest Winner",
+      "description": "Win a Championship race on Redwood Forest (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_redwood_forest"
+    },
+    {
+      "id": 64,
+      "title": "Redwood Forest Hero",
+      "description": "Win a Super Hero race on Redwood Forest",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_redwood_forest"
+    },
+    {
+      "id": 65,
+      "title": "Redwood Forest Dev-Beater",
+      "description": "Match or beat the developer time on Redwood Forest (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_redwood_forest"
+    },
+    {
+      "id": 66,
+      "title": "Vhale Valley Winner",
+      "description": "Win a Championship race on Vhale Valley (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_vhale_valley"
+    },
+    {
+      "id": 67,
+      "title": "Vhale Valley Hero",
+      "description": "Win a Super Hero race on Vhale Valley",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_vhale_valley"
+    },
+    {
+      "id": 68,
+      "title": "Vhale Valley Dev-Beater",
+      "description": "Match or beat the developer time on Vhale Valley (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_vhale_valley"
+    },
+    {
+      "id": 69,
+      "title": "Yama Crest Winner",
+      "description": "Win a Championship race on Yama Crest (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_yama_crest"
+    },
+    {
+      "id": 70,
+      "title": "Yama Crest Hero",
+      "description": "Win a Super Hero race on Yama Crest",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_yama_crest"
+    },
+    {
+      "id": 71,
+      "title": "Yama Crest Dev-Beater",
+      "description": "Match or beat the developer time on Yama Crest (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_yama_crest"
+    },
+    {
+      "id": 72,
+      "title": "Tempesta Winner",
+      "description": "Win a Championship race on Tempesta (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_tempesta"
+    },
+    {
+      "id": 73,
+      "title": "Tempesta Hero",
+      "description": "Win a Super Hero race on Tempesta",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_tempesta"
+    },
+    {
+      "id": 74,
+      "title": "Tempesta Dev-Beater",
+      "description": "Match or beat the developer time on Tempesta (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_tempesta"
+    },
+    {
+      "id": 75,
+      "title": "Kuiper Outpost Winner",
+      "description": "Win a Championship race on Kuiper Outpost (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_kuiper_outpost"
+    },
+    {
+      "id": 76,
+      "title": "Kuiper Outpost Hero",
+      "description": "Win a Super Hero race on Kuiper Outpost",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_kuiper_outpost"
+    },
+    {
+      "id": 77,
+      "title": "Kuiper Outpost Dev-Beater",
+      "description": "Match or beat the developer time on Kuiper Outpost (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_kuiper_outpost"
+    },
+    {
+      "id": 78,
+      "title": "Port Genkai Winner",
+      "description": "Win a Championship race on Port Genkai (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_port_genkai"
+    },
+    {
+      "id": 79,
+      "title": "Port Genkai Hero",
+      "description": "Win a Super Hero race on Port Genkai",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_port_genkai"
+    },
+    {
+      "id": 80,
+      "title": "Port Genkai Dev-Beater",
+      "description": "Match or beat the developer time on Port Genkai (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_port_genkai"
+    },
+    {
+      "id": 81,
+      "title": "Nensho Crater Winner",
+      "description": "Win a Championship race on Nensho Crater (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_nensho_crater"
+    },
+    {
+      "id": 82,
+      "title": "Nensho Crater Hero",
+      "description": "Win a Super Hero race on Nensho Crater",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_nensho_crater"
+    },
+    {
+      "id": 83,
+      "title": "Nensho Crater Dev-Beater",
+      "description": "Match or beat the developer time on Nensho Crater (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_nensho_crater"
+    },
+    {
+      "id": 84,
+      "title": "Mori Icepark Winner",
+      "description": "Win a Championship race on Mori Icepark (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_mori_icepark"
+    },
+    {
+      "id": 85,
+      "title": "Mori Icepark Hero",
+      "description": "Win a Super Hero race on Mori Icepark",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_mori_icepark"
+    },
+    {
+      "id": 86,
+      "title": "Mori Icepark Dev-Beater",
+      "description": "Match or beat the developer time on Mori Icepark (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_mori_icepark"
+    },
+    {
+      "id": 87,
+      "title": "Chuoku Circuit Winner",
+      "description": "Win a Championship race on Chuoku Circuit (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_chuoku_circuit"
+    },
+    {
+      "id": 88,
+      "title": "Chuoku Circuit Hero",
+      "description": "Win a Super Hero race on Chuoku Circuit",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_chuoku_circuit"
+    },
+    {
+      "id": 89,
+      "title": "Chuoku Circuit Dev-Beater",
+      "description": "Match or beat the developer time on Chuoku Circuit (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_chuoku_circuit"
+    },
+    {
+      "id": 90,
+      "title": "Vanilla Haze Winner",
+      "description": "Win a Championship race on Vanilla Haze (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_vanilla_haze"
+    },
+    {
+      "id": 91,
+      "title": "Vanilla Haze Hero",
+      "description": "Win a Super Hero race on Vanilla Haze",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_vanilla_haze"
+    },
+    {
+      "id": 92,
+      "title": "Vanilla Haze Dev-Beater",
+      "description": "Match or beat the developer time on Vanilla Haze (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_vanilla_haze"
+    },
+    {
+      "id": 93,
+      "title": "Alpine Trust Winner",
+      "description": "Win a Championship race on Alpine Trust (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_alpine_trust"
+    },
+    {
+      "id": 94,
+      "title": "Alpine Trust Hero",
+      "description": "Win a Super Hero race on Alpine Trust",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_alpine_trust"
+    },
+    {
+      "id": 95,
+      "title": "Alpine Trust Dev-Beater",
+      "description": "Match or beat the developer time on Alpine Trust (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_alpine_trust"
+    },
+    {
+      "id": 96,
+      "title": "Sunahara Plains Winner",
+      "description": "Win a Championship race on Sunahara Plains (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_sunahara_plains"
+    },
+    {
+      "id": 97,
+      "title": "Sunahara Plains Hero",
+      "description": "Win a Super Hero race on Sunahara Plains",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_sunahara_plains"
+    },
+    {
+      "id": 98,
+      "title": "Sunahara Plains Dev-Beater",
+      "description": "Match or beat the developer time on Sunahara Plains (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_sunahara_plains"
+    },
+    {
+      "id": 99,
+      "title": "Zenshoh Habitat Winner",
+      "description": "Win a Championship race on Zenshoh Habitat (any league)",
+      "points": 10,
+      "icon": "flag:green",
+      "event": "win_zenshoh_habitat"
+    },
+    {
+      "id": 100,
+      "title": "Zenshoh Habitat Hero",
+      "description": "Win a Super Hero race on Zenshoh Habitat",
+      "points": 10,
+      "icon": "shield:blue",
+      "event": "hero_zenshoh_habitat"
+    },
+    {
+      "id": 101,
+      "title": "Zenshoh Habitat Dev-Beater",
+      "description": "Match or beat the developer time on Zenshoh Habitat (any league)",
+      "points": 10,
+      "icon": "timer:cyan",
+      "event": "dev_zenshoh_habitat"
+    }
+  ]
+}

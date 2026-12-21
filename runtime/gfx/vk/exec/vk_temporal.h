@@ -30,8 +30,8 @@ void vk_tmp_device_exts(VkInstance inst, VkPhysicalDevice phys, const VkExtensio
 void vk_tmp_device_init(void);
 void vk_tmp_shutdown(void);   // before the device goes
 
-// The replay (vk_exec_*.c). vk_tmp_draw: each draw once its shaders are known, 0 when the draw is to be skipped (the
-// upscaler took its place). vk_tmp_dispatch: each dispatch, 1 when the upscaler replaced it. vk_tmp_viewport: the
+// The replay (vk_exec_*.c). vk_tmp_draw: each draw once its shaders are known, 0 when the draw is skipped (fog off
+// or the upscaler took its place). vk_tmp_dispatch: each dispatch, 1 when the upscaler replaced it. vk_tmp_viewport: the
 // viewport a draw records, with this frame's jitter when the draw is the scene's.
 int vk_tmp_draw(VkExec *ex, const GfxShader *vs, const GfxShader *fs);
 int vk_tmp_dispatch(VkExec *ex, const GfxShader *cs);

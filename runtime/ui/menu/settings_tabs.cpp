@@ -347,6 +347,7 @@ static void tab_graphics(float scale) {
         opt_choice_list("FZFR_ANISO", UI_MENU_ANISO, vals, names, 5, UI_MENU_ANISO_DESC);
     }
     // the game's post effects, live (core/boot/patches.c, #2)
+    opt_toggle("FZFR_FOG", UI_MENU_FOG, UI_MENU_FOG_DESC);
     opt_toggle("FZFR_MOTION_BLUR", UI_MENU_MOTION_BLUR, UI_MENU_MOTION_BLUR_DESC);
     opt_toggle("FZFR_VIGNETTE", UI_MENU_VIGNETTE, UI_MENU_VIGNETTE_DESC);
     opt_toggle("FZFR_CHROMATIC_ABERRATION", UI_MENU_CHROMATIC, UI_MENU_CHROMATIC_DESC);
@@ -356,9 +357,10 @@ static void tab_graphics(float scale) {
         opt_choice_list("FZFR_DRAW_DISTANCE", UI_MENU_DRAW_DISTANCE, vals, names, 4, UI_MENU_DRAW_DISTANCE_DESC);
     }
     {   // from the next start (core/boot/game_video.c kShadowHalf, #12)
-        static const char *const vals[] = {"half", "console"};
-        const char *names[2] = {menu_text(UI_MENU_SHADOW_SIZE_HALF), menu_text(UI_MENU_SHADOW_SIZE_CONSOLE)};
-        opt_choice_list("FZFR_SHADOW_SIZE", UI_MENU_SHADOW_SIZE, vals, names, 2, UI_MENU_SHADOW_SIZE_DESC);
+        static const char *const vals[] = {"half", "console", "double"};
+        const char *names[3] = {menu_text(UI_MENU_SHADOW_SIZE_HALF), menu_text(UI_MENU_SHADOW_SIZE_CONSOLE),
+                                menu_text(UI_MENU_SHADOW_SIZE_DOUBLE)};
+        opt_choice_list("FZFR_SHADOW_SIZE", UI_MENU_SHADOW_SIZE, vals, names, 3, UI_MENU_SHADOW_SIZE_DESC);
     }
     opt_group(UI_MENU_GROUP_PERFORMANCE);
     {

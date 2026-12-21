@@ -59,6 +59,7 @@
 #include "vk_draw_internal.h"
 #include "vk_exec.h"
 #include "vk_rec.h"
+#include "vk_reuse.h"
 #include "vk_temporal.h"
 #include "vk_seg.h"
 
@@ -567,6 +568,7 @@ static struct {
     int asked;                   // the engine FZFR_TEMPORAL asked for at the last read_cfg
     int fsr4_failed;             // FSR 4 did not run on a frame: FSR 3.1 in its place until FZFR_TEMPORAL changes
     int kart;                    // FZFR_TEMPORAL_KART
+    int no_fog;                  // FZFR_FOG=0, including with the upscaler off
     int debug;                   // FZFR_TEMPORAL_DEBUG: 1 motion vectors, 2 depth, 3 jitter off
     float jsign[2];              // FZFR_TEMPORAL_JSIGN: the jitter handed to the upscaler, x and y signs
     float sharp;                 // FZFR_TEMPORAL_SHARPNESS / 100
@@ -628,6 +630,21 @@ static uint64_t prog_key(const GfxShader *s) {
     return v;
 }
 
+// FAST Fusion 1.4 (#15). Omit only the draws blending fog over the scene. Keep the sky and the volume's
+// history running so switching fog back on during a race immediately gives the current view.
+static int fog_pass(const GfxShader *fs) {
+    switch (prog_key(fs)) {
+    case 0x9bec012dddb832ceull:   // volumetricfogapply
+    case 0x10b9b2ec1a56669aull:   // volumetricfog_screenspace
+    case 0xf22b926455d82460ull:   // deferred_fog
+    case 0x27a51d96ba38e9c7ull:   // deferred_fog with cubemap
+    case 0x3b9f1dc88ff3db34ull:   // deferred_fog_y
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 // 0 not an SMAA pass, else 1 the edges, 2 the weights, 3 the blend
 static int smaa_pass(const GfxShader *fs) {
     uint64_t k = prog_key(fs);
@@ -672,6 +689,8 @@ static void read_cfg(void) {
     // main, so only once an engine runs (it stays on after)
     if (T.engine != VK_TMP_OFF) vk_usnap_host_wanted = 1;
     T.kart = cfg_bool("FZFR_TEMPORAL_KART");
+    int no_fog = !cfg_bool("FZFR_FOG");
+    if (no_fog != T.no_fog) T.no_fog = no_fog, T.reset = 1;
     const char *d = cfg_get("FZFR_TEMPORAL_DEBUG");
     T.debug = !d ? 0 : !strcmp(d, "mv") ? 1 : !strcmp(d, "depth") ? 2 : !strcmp(d, "nojitter") ? 3 : 0;
     const char *js = cfg_get("FZFR_TEMPORAL_JSIGN");   // "xy", "-xy", "x-y", "-x-y"
@@ -778,6 +797,12 @@ float vk_tmp_mv_scale[2] = {1.f, 1.f};
 static int splits_views(int engine) { return engine == VK_TMP_DLSS || (FSR_SPLIT && engine == VK_TMP_FSR3); }
 
 int vk_tmp_draw(VkExec *ex, const GfxShader *vs, const GfxShader *fs) {
+    if (fs && (T.no_fog || ru_cap || seg_cap) && fog_pass(fs)) {
+        // A cached recording would keep drawing the fog after a change in the menu.
+        if (ru_cap) ru_note_bad(RUB_VOLATILE);
+        if (seg_cap) seg_bad(SEGB_SKIP);
+        if (T.no_fog) return 0;
+    }
     int jit = 0;
     if (T.engine != VK_TMP_OFF && vs) {
         const p_bind_buf *u = &ex->ubo[0][1];

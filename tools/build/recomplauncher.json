@@ -122,6 +122,25 @@
         { "label": "Ultra", "set": { "graphics/quality": "ultra" } }
       ],
       "defaults": { "graphics/quality": "ultra" }
+    },
+    {
+      "id": "fog",
+      "label": "Distance fog",
+      "choices": [
+        { "label": "On", "set": { "graphics/fog": "1" } },
+        { "label": "Off", "set": { "graphics/fog": "0" } }
+      ],
+      "defaults": { "graphics/fog": "1" }
+    },
+    {
+      "id": "shadow_size",
+      "label": "Shadow resolution",
+      "choices": [
+        { "label": "Half", "set": { "graphics/shadow_size": "half" } },
+        { "label": "Console", "set": { "graphics/shadow_size": "console" } },
+        { "label": "Double", "set": { "graphics/shadow_size": "double" } }
+      ],
+      "defaults": { "graphics/shadow_size": "half" }
     }
   ]
 }
