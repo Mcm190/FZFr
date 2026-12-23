@@ -29,7 +29,7 @@ program — **no emulator, no JIT, and no external emulator host**.
 
 ![FAST Fusion running natively on PC at 4K through FZFr](docs/images/gameplay.png)
 
-## Features 
+## Features
 
 - **Native performance**: Static ARM64-to-C recompilation with native Vulkan 1.3 rendering — up to native **4K**, at 30, 60 or **120 fps**.
 - **Ultrawide**: 21:9, 32:9 or the exact shape of your window, with more of the track on both sides.
