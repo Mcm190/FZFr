@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.18
+
+**Corrects what FZFr tells DLSS about the race's picture, which should fix the blown-out highlights with models L and M.**
+
+- **The problem.** With DLSS model L or M, bright areas clipped more and more over a race. Model K and native rendering
+  looked right. *Default* could show it too: it stands for M at *Performance* and L at *Ultra Performance*.
+- **The likely cause.** The game upscales its picture before tone mapping, when bright spots are still far above normal
+  white, on SDR and HDR displays alike. FZFr told DLSS that this was a finished SDR picture. It also left out the
+  automatic exposure that the game asks for on the console.
+- **The change.** DLSS now gets the picture as HDR, with automatic exposure. This applies to every DLSS model, so J and K
+  may look slightly different too. FSR 3.1 and FSR 4 are unchanged, and there is nothing to set.
+- **Sky trails with model L.** These may have the same cause, but that is not certain.
+
+Reported in [#16](https://github.com/Mcm190/FZFr/issues/16). Thank you!
+
+### Testing and limits
+
+- **DLSS itself is not tested.** It needs an NVIDIA RTX card, and the test PC has a Radeon RX 9070 XT. The change follows
+  NVIDIA's DLSS programming guide and a captured race frame, whose colours reached 74 where SDR ends at 1. If DLSS looks
+  wrong in 1.0.18, please say so in #16 with your model, render resolution and `logs/fzfr.log`.
+- On Linux with a Ryzen 7 5800X and that Radeon, a Championship race with FSR 3.1 ran without upscaler errors. Only part
+  of one race was run.
+- Both the Linux and Windows runtimes compiled cleanly with `--werror`.
+- Not tested with this version: playing on Windows, the Steam Deck, NVIDIA and Intel graphics cards, split screen and
+  online races.
+
 ## 1.0.17
 
 **Adds a live Distance fog toggle, a Double shadow resolution option, and Recomp Achievements integration for RecompLauncher.**

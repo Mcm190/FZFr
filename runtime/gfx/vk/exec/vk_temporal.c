@@ -1478,7 +1478,7 @@ static void mul4(const double a[16], const double b[16], double o[16]) {   // ro
 typedef struct {
     NgxHandle *feat;
     uint32_t w, h, ow, oh;   // render size it was created for (the largest it takes), output size
-    int q, preset, hdr;
+    int q, preset, flags;    // flags: DLSS_* below
     unsigned view;         // 0 for the full screen, otherwise the split upscale's index
     uint64_t last_frame;
 } Feat;
@@ -1491,6 +1491,8 @@ static int fcur;
 static uint64_t fused[FEATS], ftick;
 #define F (FC[fcur])
 
+enum { DLSS_HDR = 1 << 0, DLSS_MV_LOW_RES = 1 << 1, DLSS_AUTO_EXPOSURE = 1 << 6 };   // NVSDK_NGX_DLSS_Feature_Flags
+
 static int perf_quality(uint32_t w, uint32_t ow) {   // NVSDK_NGX_PerfQuality_Value from the area's ratio
     float r = (float)w / (float)ow;
     return r >= 0.95f ? 5 /* DLAA */ : r >= 0.64f ? 2 /* quality */ : r >= 0.55f ? 1 /* balanced */
@@ -1502,7 +1504,8 @@ static void feat_release(void *f) { N.release((NgxHandle *)f); }   // completion
 // sw x sh: the game's screen target, which the setting's share is of; ow x oh: the upscaler's output, larger when
 // retargeted (retarget_wanted).
 static int dlss_feature(VkCommandBuffer cb, uint32_t w, uint32_t h, uint32_t sw, uint32_t sh, uint32_t ow, uint32_t oh,
-                        int hdr, unsigned view) {
+                        int flags, unsigned view) {
+    flags |= DLSS_MV_LOW_RES;   // the motion vectors are at the render size
     // created for the largest render size the setting gives (the game's dynamic resolution only goes below it), so a
     // smaller frame runs on the same feature with its render subrectangle. The share is of the game's screen: of the
     // retargeted output, Quality on a 2560x1440 game drawn into 3940x2216 made a 2628x1479 feature, whose range
@@ -1524,7 +1527,7 @@ static int dlss_feature(VkCommandBuffer cb, uint32_t w, uint32_t h, uint32_t sw,
     for (int i = 0; i < FEATS; i++) {
         Feat *e = &FC[i];
         if (e->feat && e->view == view && e->ow == ow && e->oh == oh && w <= e->w && h <= e->h &&
-            e->preset == T.preset && e->hdr == hdr) {
+            e->preset == T.preset && e->flags == flags) {
             if (e->last_frame + 1 != T.frame) T.reset = 1;
             fcur = i, fused[i] = ftick;
             return 1;
@@ -1551,8 +1554,7 @@ static int dlss_feature(VkCommandBuffer cb, uint32_t w, uint32_t h, uint32_t sw,
     p_setu(p, "OutWidth", ow);
     p_setu(p, "OutHeight", oh);
     p_seti(p, "PerfQualityValue", q);
-    // MVLowRes (motion vectors at the render size) | IsHDR when the scene's colours go above 1
-    p_seti(p, "DLSS.Feature.Create.Flags", (1 << 1) | (hdr ? 1 << 0 : 0));
+    p_seti(p, "DLSS.Feature.Create.Flags", flags);
     p_seti(p, "DLSS.Enable.Output.Subrects", 0);
     static const char *const presets[] = {"DLSS.Hint.Render.Preset.DLAA", "DLSS.Hint.Render.Preset.UltraQuality",
                                           "DLSS.Hint.Render.Preset.Quality", "DLSS.Hint.Render.Preset.Balanced",
@@ -1566,11 +1568,11 @@ static int dlss_feature(VkCommandBuffer cb, uint32_t w, uint32_t h, uint32_t sw,
         rt_log("temporal: DLSS feature %ux%u -> %ux%u (quality %d) could not be created (%08x)", w, h, ow, oh, q, (unsigned)r);
         return 0;
     }
-    F.w = w, F.h = h, F.ow = ow, F.oh = oh, F.q = q, F.preset = T.preset, F.hdr = hdr;
+    F.w = w, F.h = h, F.ow = ow, F.oh = oh, F.q = q, F.preset = T.preset, F.flags = flags;
     F.view = view, F.last_frame = 0;
     T.reset = 1;
-    rt_log("temporal: DLSS feature %ux%u -> %ux%u, quality %d, preset %d%s, view %u", w, h, ow, oh, q, T.preset,
-           hdr ? ", HDR" : "", view);
+    rt_log("temporal: DLSS feature %ux%u -> %ux%u, quality %d, preset %d%s%s, view %u", w, h, ow, oh, q, T.preset,
+           flags & DLSS_HDR ? ", HDR" : "", flags & DLSS_AUTO_EXPOSURE ? ", auto exposure" : "", view);
     return 1;
 }
 
@@ -1772,7 +1774,7 @@ static int run_upscaler(VkExec *ex, const Img *color, const Img *out, unsigned v
     } else if (T.engine == VK_TMP_DLSS) {
         // the share of the game's screen when retargeted; without it, of the scene-shaped picture as before (#893:
         // above 16:9 the screen target is wider than that picture, and a share of it is untested there)
-        if (dlss_feature(cb, w, h, big ? out->w : uw, big ? out->h : uh, uw, uh, hdr, view)) {
+        if (dlss_feature(cb, w, h, big ? out->w : uw, big ? out->h : uh, uw, uh, hdr ? DLSS_HDR : 0, view)) {
             NgxParam *p = NULL;
             if (NGX_OK(N.alloc_params(&p)) && p) {
                 NgxResourceVK rc = res_image(cview, color->image, color->format, w, h, VK_IMAGE_ASPECT_COLOR_BIT, 0);
@@ -1935,7 +1937,13 @@ int vk_tmp_game_upscale(VkExec *ex, const VkTexImage *color, uint32_t w, uint32_
     float jx = T.debug == 3 ? 0.f : jitter[0] * T.jsign[0], jy = T.debug == 3 ? 0.f : jitter[1] * T.jsign[1];
     ok = 0;
     if (T.engine == VK_TMP_DLSS) {
-        if (dlss_feature(cb, w, h, ow, oh, ow, oh, 0, 0)) {
+        // FAST Fusion upscales before its tone curve: the colour is linear and goes far above 1 (74 in a race), whatever
+        // the display, which DLSS takes only as HDR. The game's own network asks for auto exposure too (flags 0x42,
+        // nvn_dlss.c). Called SDR, presets L and M clipped the highlights and K did not (#16; RTX 4090, not
+        // reproduced here). FZFR_TEMPORAL_HDR=0 goes back to SDR without auto exposure, to compare.
+        const char *e = cfg_get("FZFR_TEMPORAL_HDR");
+        int flags = e && !strcmp(e, "0") ? 0 : DLSS_HDR | DLSS_AUTO_EXPOSURE;
+        if (dlss_feature(cb, w, h, ow, oh, ow, oh, flags, 0)) {
             NgxParam *p = NULL;
             if (NGX_OK(N.alloc_params(&p)) && p) {
                 NgxResourceVK rc = res_image(cview, color->image, color->format, w, h, VK_IMAGE_ASPECT_COLOR_BIT, 0);
