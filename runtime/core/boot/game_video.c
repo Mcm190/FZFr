@@ -565,11 +565,18 @@ static void host_frame_skip(Cpu *c) {
     *(uint32_t *)(timer + 0x68) = frame_step_draw(*(uint32_t *)(timer + 0x64), (uint32_t)c->x[8]);
 }
 
-// A script waits w9 frames: one is the next update, more is a time
+// A script waits w9 frames: one is the next update, more is a time. Two or three is how the scripts wait for a picture:
+// they switch a camera on, wait and switch it off. The track's static shadow map, all the shadow there is beyond the
+// cascades' 120 units, is drawn this way once as a race loads (sStaticShadowMap::renderOneFrame), as are the terrain's
+// height map and the ships' pictures. The updates of such a wait all draw: while the runtime caught up after slow
+// pictures none of them might, and the far track stayed without shadow for the whole race (#17).
 static void host_yield(Cpu *c) {
     race_stats_yield(c, V.main);
     int32_t n = (int32_t)c->x[9];
-    if (n > 1) c->x[9] = (uint32_t)(n * (game_rate() / 60));
+    if (n <= 1) return;
+    int updates = n * (game_rate() / 60);
+    if (n <= 3) frame_step_draw_next(updates - 1);   // the script goes on in the last one, before its picture
+    c->x[9] = (uint32_t)updates;
 }
 
 // The share of its speed a ship keeps is for 1/60 s

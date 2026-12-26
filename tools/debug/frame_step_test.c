@@ -40,6 +40,32 @@ static void run(int interval, int fps) {
     assert(frame_step_ticks() - ticks == 600);
 }
 
+// Slow pictures of fps a second, and scripts that wait two frames for one (#17), starting in any update: the updates
+// before the script goes on have to draw. The game keeps its speed but for what a wait's pictures owe past the catch-up's limit.
+static void waits(uint32_t mode, int fps) {
+    int wait = 2 * rate / 60, left = 0, drawn = 0, updates = 0, count = 0, begun = 0;
+    now += 1000000000;
+    while (!(frame_step_draw(mode, 5) & 2)) {}
+    frame_step_present(now, 1);
+    uint64_t start = now;
+    for (int i = 1; i <= 20 * fps;) {
+        if (!count) now = start + i * 1000000000ull / fps;
+        int draw = !!(frame_step_draw(mode, 5) & 2);
+        updates++, count++;
+        assert(count <= 4 * rate / 60);
+        if (left) {   // an update after the one it began in; the last is the one it goes on in
+            if (--left) drawn += draw;
+            else assert(drawn == wait - 1);
+        } else if (updates % 97 == 0) {
+            frame_step_draw_next(wait - 1);
+            left = wait, drawn = 0, begun++;
+        }
+        if (draw) frame_step_present(now, 1), count = 0, i++;
+    }
+    int most = 4 * rate / 60, owed = (wait - 1) * (rate / fps + 1) - most;
+    assert(updates <= 20 * rate + most && updates >= 20 * rate - most - begun * (owed > 0 ? owed + most : most));
+}
+
 int main(void) {
     for (int interval = 1; interval <= 2; interval++) {
         run(interval, 60 / interval);
@@ -94,5 +120,9 @@ int main(void) {
         assert(updates == 1200);
         assert(frame_step_ticks() - ticks >= 599 && frame_step_ticks() - ticks <= 601);
     }
+    for (rate = 60; rate <= 120; rate += 60)
+        for (int fps = 20; fps <= 43; fps++) waits(0, fps);
+    rate = 60;
+    for (int fps = 20; fps <= 28; fps++) waits(4, fps);
     return 0;
 }

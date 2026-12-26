@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.19
+
+**Fixes distant shadows that could be missing for a whole race.**
+
+- **The problem.** On some tracks the shadows could stop a short way ahead, with everything behind that line brightly lit.
+  It looked like a short shadow distance, but it was a bug in FZFr.
+- **The cause.** The game draws moving shadows near the ship all the time. The shadows of the distant track are drawn only
+  once, while the race loads. If your PC was briefly slow at that moment, FZFr skipped that picture to keep the game at full
+  speed. The distant shadows then stayed missing until the next race loaded.
+- **The fix.** FZFr no longer skips the pictures the game draws only once. There is nothing to set, and no added GPU work
+  during a race.
+
+| Before | After |
+| --- | --- |
+| ![Kuiper Outpost with the distant track lit by mistake](https://github.com/Mcm190/FZFr/releases/download/v1.0.19/kuiper-outpost-shadows-before.png) | ![Kuiper Outpost with the distant track in shadow](https://github.com/Mcm190/FZFr/releases/download/v1.0.19/kuiper-outpost-shadows-after.png) |
+
+Reported in [#17](https://github.com/Mcm190/FZFr/issues/17). Thank you!
+
+### Testing and limits
+
+- On Linux with a Ryzen 7 5800X and a Radeon RX 9070 XT, leaving that one picture out on purpose gave the same view as the
+  report, on Kuiper Outpost. With the fix, a race loaded at only 18 pictures a second had its distant shadows.
+- The race timing test now covers this at 60 and 120 updates a second. The old code fails it.
+- Only Kuiper Outpost was checked in the game, in Time Attack.
+- Not tested with this version: playing on Windows, the Steam Deck, NVIDIA and Intel graphics cards, split screen and
+  online races.
+
 ## 1.0.18
 
 **Corrects what FZFr tells DLSS about the race's picture, which should fix the blown-out highlights with models L and M.**

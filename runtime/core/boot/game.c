@@ -9,6 +9,11 @@ static _Atomic uint64_t ticks;       // game time since the first present, in 60
 static _Atomic uint64_t first_ns;    // when the first present was
 static _Atomic int last_interval = 1;
 static _Atomic unsigned updates;
+static _Atomic int to_draw;          // of the next updates, how many draw whatever the catch-up says
+
+void frame_step_draw_next(int n) {
+    if (atomic_load_explicit(&to_draw, memory_order_relaxed) < n) atomic_store_explicit(&to_draw, n, memory_order_relaxed);
+}
 
 // The engine calls this once per update, before it decides whether to build a picture. Mode 0 draws every
 // update and mode 4 every other one. Keep those minimums, carrying fractions of a tick between pictures.
@@ -43,6 +48,12 @@ uint32_t frame_step_draw(uint32_t mode, uint32_t flags) {
         last = now;
         previous = base;
         previous_rate = rate;
+    }
+    int due = atomic_load_explicit(&to_draw, memory_order_relaxed);
+    if (due > 0) {   // a picture of its own: the updates it would have covered too are still owed
+        atomic_store_explicit(&to_draw, due - 1, memory_order_relaxed);
+        credit += (remaining - 1) * tick;
+        remaining = 1;
     }
     atomic_fetch_add_explicit(&updates, 1, memory_order_relaxed);
     return --remaining ? flags & ~2u : flags | 2u;
