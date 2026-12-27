@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/logo.svg" width="128" alt="FZFr logo">
+  <img src="docs/images/logo.svg" width="128" alt="FZFr logo"> 
   <h1>FZFr</h1>
   <p><strong>A 100% native PC static recompilation of FAST Fusion — no emulator, no JIT</strong></p>
   <p>
